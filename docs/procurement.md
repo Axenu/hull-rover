@@ -107,10 +107,13 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 ## Motor pods (D051)
 | # | Part | Qty | Notes |
 |---|---|---|---|
-| P1 | Beam or jaw shaft coupler **6 mm → 8 mm, OD ≤ 18 mm, length ≤ 23 mm** | 4 (+1) | Inside the TM-14 cage (2 drive + 2 brush) |
+| P1 | Shaft coupler **6 mm → 8 mm, clamp hubs (not set screws), OD ≤ 18 mm, length ≤ 23 mm** | 4 (+1) | Inside the TM-14 cage (2 drive + 2 brush). Holds the drive shaft outward (D053) |
 | P2 | M3 × 6 screws (A2/A4) for the gearbox face | 12 | 3 per motor, through the cage disc |
-| P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 2 × 143.5 + 2 × 125 mm (~0.6 m) | Pod tubes, offset 7 mm from the shaft |
-| P4 | O-rings for the Ø46.4 bore, 2 per cap end | 8 + rear caps | Size them on the measured tube |
+| P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 2 × 135.5 + 2 × 125 mm (~0.55 m) | Pod tubes, offset 7 mm from the shaft |
+| P4 | O-ring 40×3 NBR for the Ø46.4 bore | 3 per pod (12) + spares | 2 on TM-14, 1 on TM-10 (D053). Re-check on the measured tube |
+| P5 | **M12×1.5 IP68 cable gland**, nylon, 3–6.5 mm cable | 4 (+1) | Screws into TM-10's printed thread (D053) |
+| P6 | M3 × 8 self-tapping screws, A2/A4 | 16 | Tube retention, 4 per pod (D053) |
+| P7 | M12×1.5 tap (optional) | 1 | Chases the printed gland thread |
 
 ## Clamp sleeves, shims and inserts (D052)
 | # | Part | Qty (rover) | Notes |
@@ -120,5 +123,13 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | H3 | 10×1 316 tube cut to **11 mm** | 2 | Slider sleeve (same stock as the road-wheel tubes) |
 | H4 | **M4 heat-set inserts, short (L 4, Ø5.6 hole)**, stainless preferred | 32 | Plates 20, carriages 8, strip 4 |
 | H5 | M4×10 socket head A4 | 32 | Replaces the M4×16 countersunk + nuts |
-| H6 | M8 washer 8.4×16×1.6 A4 + **M8 nyloc A4** | 2 + 2 | Drive shaft ends (TM-13 needs an M8 thread on the outer end) |
+| H6 | M8 washer 8.4×16×1.6 A4 + **shaft collar Ø8, stainless (DIN 705 A, Ø16×8)** | 2 + 2 | Drive shaft outer ends (D053: replaces thread + nyloc, so the drive shafts need no M8 die) |
 | H7 | M5×40 socket head A4 | 1 | Left tension screw (right stays M5×35) |
+
+## Bench test fixture (D053, one module)
+| # | Part | Qty | Notes |
+|---|---|---|---|
+| B1 | S608-2RS (spare from item 8) | 1 | Castor on TS-01 |
+| B2 | M8×25 hex bolt + M8 washer + M8 nut (A2 is fine, dry use) | 1 each | Castor axle |
+| B3 | M4×20 SHCS + M4 nut | 1 each | TS-01 clamp |
+

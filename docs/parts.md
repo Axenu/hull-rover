@@ -18,11 +18,13 @@
 | TM-15 | Bearings 608 | Bought | Stainless (S608-2RS) | Chosen (D008) | 22×8×7. See `procurement.md` |
 | TM-08 | Module-to-chassis mount | Designed | TBD | Not started | Quick release |
 | TM-09 | Drive gearmotor | Bought | – | Chosen (D009) | JGB37-520 12 V with Hall encoder. Test ~60 and ~30 rpm versions |
-| TM-10 | Motor pod (tube + rear cap) | Bought + designed | PVC/acrylic tube + FDM cap | Not started | On the drive axis, sticking ~130 mm inboard (D014). Waits for a real motor to measure |
-| TM-14 | Pod front cap + motor cage | Designed | FDM | **v2.0, STL ready** (D051) | `cad/TM-14_pod-front-cap.sc`. Eccentric pod (tube 7 mm off the shaft). 2× 608 + 8×22×7 seal, Ø29.8 spigot, Ø74 flange with 4× M4 (2 at r30/±135°, 2 at r33/±60°). Merged motor cage: 32 mm with coupler windows, disc with Ø14 boss hole + 6× M3 on Ø31. Prints standing on the disc, with supports under the flange. Same part for both drives and both brushes |
+| TM-10 | Motor pod: tube + **rear cap** | Bought + designed | PVC tube Ø50×1.8 + FDM cap | **v1.0, STL ready** (D053) | `cad/TM-10_pod-rear-cap.sc`. Tube **135.5 mm**. Cap: 14 mm O-ring spigot (40×3), Ø50 × 16 rim, radial **M12×1.5 gland** thread pointing +X, 2 tube pilot holes. Print end-face down, 100 % infill. Same part left/right |
+| TM-14 | Pod front cap + motor cage | Designed | FDM | **v2.1, STL ready** (D051, D053: 2 tube pilot holes) | `cad/TM-14_pod-front-cap.sc`. Eccentric pod (tube 7 mm off the shaft). 2× 608 + 8×22×7 seal, Ø29.8 spigot, Ø74 flange with 4× M4 (2 at r30/±135°, 2 at r33/±60°). Merged motor cage: 32 mm with coupler windows, disc with Ø14 boss hole + 6× M3 on Ø31. Prints standing on the disc, with supports under the flange. Same part for both drives and both brushes |
 | TM-11 | Shaft seal | Bought | NBR | Proposed | 8×22×7 double lip on the stub shaft in the front cap (D014) |
-| TM-12 | Cable gland + connector | Bought | Nylon / – | Proposed | Cable gland potted in epoxy + IP68 M12 8-pin |
-| TM-13 | Drive shaft | Made | 8 mm 316 rod | Not started | **104.1 mm** (D051, D052): from 13 mm behind the pod cap (in the coupler) through the outer-plate 608 + washer + M8 nyloc. The pulley is NOT clamped axially. 0.5 mm flat filed over ~40 mm at the pulley end, M8 thread (die) on the last ~15 mm. Pulley floats on the D-flat between the plates |
+| TM-12 | Cable gland + connector | Bought | Nylon / – | Chosen: gland (D053) | M12×1.5 IP68 gland (3–6.5 mm cable) into TM-10's printed thread. IP68 M12 8-pin connector later for module removal (R2) |
+| TM-13 | Drive shaft | Made | 8 mm 316 rod | Not started | **103.6 mm** (D053): from 13 mm behind the pod cap (in a clamp-hub coupler) through the outer-plate 608 + washer + **shaft collar Ø16×8**. No thread. 0.5 mm flat over the outer ~56 mm (pulley + collar). The pulley floats on the flat between the plates |
+| TS-01 | Bench outrigger (test fixture) | Designed | FDM | **v1.0, STL ready** (D053) | `cad/TS-01_bench-outrigger.sc`. Clamps on the pod tube; spare 608 castor on M8×25. Bench assembly `cad/TS-ASM_bench-module.sc` |
+| TS-02 | Fit coupon | Designed | FDM | **v1.0, STL ready** (D053) | `cad/TS-02_fit-coupon.sc`. All critical fits (A–H), see `build-TM.md` §2. Print first |
 
 ## Brush units (×2 per rover)
 | ID | Part | Type | Material | Status | Notes |

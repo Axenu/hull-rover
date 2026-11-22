@@ -16,7 +16,8 @@ Fill in the **Result** columns and commit this file, so the numbers end up in th
 | ☐ | Inline 7.5 A fuse + a switch you can reach (your E-stop for now) |
 | ☐ | Raspberry Pi Pico with MicroPython + `main.py` + `fw_logic.py` (see `software/README.md`) |
 | ☐ | 2× DRV8874 carrier, 100 µF 50 V cap at each VM pin |
-| ☐ | 2× JGB37-520 30 rpm encoder motors, couplers, 8 mm shafts, 608s, printed module parts |
+| ☐ | 2× JGB37-520 30 rpm encoder motors, couplers, 8 mm shafts, 608s, printed module parts. One module first: print list, hardware and assembly order in `build-TM.md` |
+| ☐ | Bench outrigger TS-01 on the pod tube (castor level with the track), so the single module stands and can drive (D053) |
 | ☐ | Luggage scale (≥ 5 kg), tape measure, phone stopwatch, finger/IR thermometer |
 | ☐ | `pip install pyserial pygame` on the laptop |
 
@@ -64,7 +65,7 @@ Fill in the **Result** columns and commit this file, so the numbers end up in th
 | 2.2 | Friction | `sweep --motor 1` with the track fitted | No-load current ≤ 2 × I₀ from 1.7 (more = binding: check alignment, bearings, the slider) | I = |
 | 2.3 | Tracking | `spin --duty 1.0 --time 120` each way | Track stays centred; no climbing the flanges; no clicking | |
 | 2.4 | Pulley on its shaft | Mark the pulley and shaft with a pen line, then run 2.3 and 2.5 | Marks stay aligned (the D-flat holds) | |
-| 2.5 | **Drive force** | Module on the floor, loaded with ~3 kg. Luggage scale from the frame to a fixed point, `stall --duty 1.0 --time 3` | **≥ 20 N** (target 20–25 N, D011). < 15 N → rethink the motor | F = |
+| 2.5 | **Drive force** | Module on the floor on its track + the TS-01 castor, loaded with ~3 kg over the track (strap the weight to the plates). Luggage scale from the frame to a fixed point, `stall --duty 1.0 --time 3` | **≥ 20 N** (target 20–25 N, D011). < 15 N → rethink the motor | F = |
 | 2.6 | No tooth skip | During 2.5 | No jump or click of the belt over the pulley teeth. If it jumps, add tension | |
 | 2.7 | Ground speed | Unloaded track, 100 %: 30 rpm × 248 mm = **0.124 m/s** expected | Within 80–105 % of rated rpm | v = |
 | 2.8 | Heat | 10 min at 50 %, then touch | Motor < 60 °C, driver < 70 °C, printed parts not soft near the motor | |

@@ -381,7 +381,7 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
   - **Coupler:** a beam or jaw coupler, **6 → 8 mm, Ø ≤ 18 × ≤ 23 mm**. The stub shaft sticks out 13 mm behind the cap, and each shaft engages ~10.75 mm.
 - **Lengths:**
   - Drive shaft (TM-13) now 93.5 mm: 13 mm behind the cap up to the outer 608.
-  - Drive pod tube 143.5 mm (`pod_l`) → the tube ends 10.5 mm from the rover centre line (21 mm between the left and right tubes). **The rear caps must stick out ≤ 8 mm, with the cable leaving radially.**
+  - Drive pod tube 143.5 mm (`pod_l`) → the tube ends 10.5 mm from the rover centre line (21 mm between the left and right tubes). **The rear caps must stick out ≤ 8 mm, with the cable leaving radially.** *(Revised in D053: tube 135.5, cap rim 16 mm, 5 mm between the caps.)*
   - Brush pod tube 125 mm (`bpod_l`).
 - **Top strip:** the brush tube holes move +7 mm in X (v3.3). The carriages use `pod_dir` = +1 (offset toward +X); set it to −1 to flip.
 - **Collision check:** RV-00, TM-ASM and TM-ASM-L show only the known overlaps (the simplified track, countersunk heads 0.1 mm proud, the shaft inside the coupler).
@@ -391,7 +391,7 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Status:** Accepted (user request, 2026-11-22). TM-02 v2.1, TM-03 v1.1, TM-04A v1.3, TM-05/05L v0.8, BR-02 v1.3, RV-03 v3.4, RV-08 v1.2. TM-ASM, TM-ASM-L and RV-00 hardware updated (`cad/scripts/_hw_v2_*.json`).
 - **Pulley halves (squish):** each M3 bolt now runs inside a **stainless sleeve Ø5 × 0.9 wall, 26.8 mm long** in a Ø5.2 hole. The halves clamp metal-to-metal; the plastic sees ≤ 0.2 mm squeeze. The sleeves also act as dowels between the halves. The **nuts sit in hex pockets** (5.7 AF × 3), so one 2.5 mm hex key does the job; the halves are still identical. The old Ø6.5 counterbores let the nuts spin and no wrench fitted inside them.
 - **Drive pulley is no longer clamped axially.** It rides on the D-flat with ~1 mm side clearance between the plates. The shaft is located by its bearings instead:
-  - **Inward:** an M8 washer + nyloc on the outer-plate 608 inner race.
+  - **Inward:** an M8 washer + nyloc on the outer-plate 608 inner race. *(Superseded by D053: washer + shaft collar, no thread.)*
   - **Outward:** the coupler pushed against the rear cap 608 inner race.
   - So the M8 nut no longer crushes the pulley. TM-13: 104.1 mm.
 - **Idler stack:** 2× 8×14×1 shim washers close the 1 mm gaps between the bearing races and the plates. A **10×1 stainless sleeve (11 mm)** goes through the slider. The M8 clamps plate–shim–race–spacer–race–shim–plate–sleeve–nut, metal all the way except the two plates. **The M8 nut is captive** in a hex pocket in the slider (13.2 AF × 2.8).
@@ -407,3 +407,30 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Tools after this change:** 2.5 mm key (pulleys), 3 mm key (all M4), 4 mm key (M5 tension), 13 mm wrench (M8 axles, drive nut).
 - **Inserts in seawater:** brass works but slowly dezincifies. Use stainless heat-set inserts if you can get them, or check the brass ones each season.
 - **Collision check:** TM-ASM, TM-ASM-L and RV-00 are clean apart from the simplified track (and 0.006 mm³ of rounding).
+
+## D053 – Complete track module for the first print: rear cap, shaft collar, bench outrigger, fit coupon
+- **Status:** Accepted (user, 2026-11-22). TM-10 v1.0 (new), TM-14 v2.1, TM-13 103.6 mm, TS-01 v1.0, TS-02 v1.0, TS-ASM (new). TM-ASM, TM-ASM-L and RV-00 updated. Collision checks clean (only the 0.006 mm³ insert rounding and the known overlaps).
+- **Why:** the user prints one right module first to run the motor. That module should be complete and buildable.
+- **Rear cap TM-10 v1.0** (`cad/TM-10_pod-rear-cap.sc`, module coordinates, same part left/right):
+  - Ring spigot (14 mm, one 40×3 O-ring, same groove as TM-14) with an open bore Ø37.2. The motor can (Ø33) and encoder can reach into it.
+  - Outer rim Ø50 × 16 with a 3 mm end wall and the engraved label.
+  - **Radial M12×1.5 gland boss** pointing +X (toward the rover front), modelled thread. The cable leaves sideways, so nothing points at the other pod.
+  - 2 Ø2.5 pilot holes for M3 self-tappers through the tube, 3.5 mm from the tube end, on the wet side of the O-ring. TM-14 v2.1 gets the same 2 holes 3.5 mm from the flange.
+  - Rated at 100 % infill.
+- **Pod tube 143.5 → 135.5 mm** (`pod_l`). The rim sticks out 16 mm instead of ≤ 8 (D051). Each pod is 8 mm shorter, so the two rear caps still clear each other by **5 mm** at the rover centre line, and the glands by 3.6 mm.
+  - 9.8 mm is left between the motor's back (assumed `enc_len` 15) and the tube end, plus 22.8 mm of cavity inside the cap for the encoder plug and wires.
+- **Drive shaft retention:** the M8 thread + nyloc (D052) becomes a **stainless shaft collar Ø16 × 8** on a washer outside the outer-plate 608. No die needed. TM-13 is 103.6 mm, and the D-flat runs over the outer 56 mm so the collar screw bites on the flat.
+  - A second collar behind the rear 608 (the user's first choice) does not fit: the motor shaft tip sits only 1.5 mm behind the stub. Adding it would move the motor back ~8 mm and close the gap between the pods.
+  - Outward, the shaft is held by the coupler against the rear 608 inner race. Use a **clamp-hub coupler**: set screws slip on stainless. Revisit once the real motor and coupler are measured.
+- **Bench outrigger TS-01 v1.0** (test fixture, not part of the rover):
+  - A split clamp ring on the pod tube near the rear cap: M4×20 + captive nut.
+  - A spare 608 as a **castor** on an M8×25, with its bottom level with the track cleats.
+  - The module stands on track + castor and can drive along the floor for land-test 2.5–2.7.
+  - Bench assembly: `cad/TS-ASM_bench-module.sc`.
+- **Fit coupon TS-02 v1.0:** 120 × 44 × 8 plate with every critical fit at its exact modelled size: 608 pockets 22.15/22.10, D-bore, Ø8.4, Ø10.2, Ø10.4, Ø5.2 + M3 hex, M4 insert, M8 hex. Print it first; any misfit changes one parameter.
+- **Not changed (user):** single shaft seal for now. A bucket/pressure test of one pod comes before the wet build.
+- **Still open:**
+  - The brush pods (`bpod_l` 125) also need a rear cap. Check their clearance under the top strip before reusing TM-10.
+  - Measure the real `enc_len`, `mh_ang`, coupler, and tube ID.
+- **Build sheet:** `docs/build-TM.md`.
+
