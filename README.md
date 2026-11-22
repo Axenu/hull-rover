@@ -16,6 +16,7 @@ An underwater rover that drives along the underside of boat hulls to inspect and
 | `docs/parts.md` | Parts list: designed parts, bought parts, status |
 | `docs/track.md` | Measurements of the existing rubber track, the basis for the fit |
 | `docs/rover-concept.md` | Whole-rover layout, force and power budget, open questions |
+| `docs/land-test.md` | Land-test checklist with pass/fail values (drivetrain + control chain) |
 | `docs/electronics.md` | Electronics, power, tether, ground station, pin map |
 | `software/` | Firmware (Pico), rover service (Pi 5), ground app, tests |
 | `docs/buoyancy.md` | Weight vs. volume budget and foam plan |

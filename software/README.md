@@ -7,7 +7,9 @@ firmware/                 Pico (RP2040) MicroPython: motors, encoders, ESC, LEDs
 rover/                    Pi 5 service: supervisor (safety), Pico link, I2C sensors, telemetry
   deploy/                 systemd unit, MediaMTX camera config, static-IP profile
 ground/                   laptop app: gamepad, two video views, telemetry, arming
-tests/test_all.py         25 tests for everything that runs without hardware
+tools/motor_test.py       bench/land-test tool: drives the Pico directly (monitor, spin, sweep, stall, watchdog)
+tools/fake_pico.py        simulated Pico on a virtual serial port, to try the tools without hardware
+tests/test_all.py         29 tests for everything that runs without hardware
 ```
 Architecture, pin map and wiring: `../docs/electronics.md`.
 
@@ -21,6 +23,14 @@ cd software && python3 -m unittest discover -s tests -v
 2. `pip install mpremote` then `mpremote cp firmware/fw_logic.py firmware/main.py :` and reset.
 3. Check with `mpremote` (REPL): it prints `T,...` telemetry lines at 20 Hz. Typing
    `C,1,300,0,0,0,1500,0` (Enter) spins motor 1 slowly for 0.3 s and then stops (watchdog).
+
+## Land test without a Pi
+See `../docs/land-test.md`. The laptop drives the Pico over USB:
+```
+python3 -m tools.motor_test sweep --motor 1 --cpr <counts per output turn>
+python3 -m rover.rover_service --serial /dev/ttyACM0 --ground 127.0.0.1   # + ground app with --rover 127.0.0.1
+```
+Encoder sign per side: `ENC_REVERSE` in `firmware/main.py` (forward must count up).
 
 ## Rover Pi 5 (Raspberry Pi OS Bookworm Lite, 64-bit)
 ```

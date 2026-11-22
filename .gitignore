@@ -5,3 +5,4 @@ cad/_work_*.sc
 __pycache__/
 *.pyc
 .venv/
+land-test-log.csv

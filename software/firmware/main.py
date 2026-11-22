@@ -29,6 +29,7 @@ PIN_LEAK = 22
 ADC_IPROPI = (26, 27)
 TELEMETRY_PERIOD_MS = 50
 REVERSE = (False, True, False, True)             # flip a motor's direction in software
+ENC_REVERSE = (False, True)                      # flip encoder sign (L, R): forward must count up
 
 # ---------- hardware setup ----------
 nsleep = Pin(PIN_NSLEEP, Pin.OUT, value=0)
@@ -59,11 +60,13 @@ enc_counts = [0, 0]
 
 
 def _make_enc_irq(idx, pin_b):
+    step = -1 if ENC_REVERSE[idx] else 1
+
     def handler(pin_a):
         if pin_b.value():
-            enc_counts[idx] -= 1
+            enc_counts[idx] -= step
         else:
-            enc_counts[idx] += 1
+            enc_counts[idx] += step
     return handler
 
 

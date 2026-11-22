@@ -15,6 +15,7 @@ from common.protocol import Command, Telemetry, clamp, seq_newer  # noqa: E402
 from ground.mapping import ControlMapper, arcade_to_tank, deadzone, expo, trigger01  # noqa: E402
 from rover.pico_link import format_command, parse_telemetry  # noqa: E402
 from rover.supervisor import PicoCommand, SensorState, Supervisor, SupervisorConfig  # noqa: E402
+from tools.motor_test import Sample, counts_to_rpm, motor_tuple, ramp_duty, stop_time, summarize  # noqa: E402
 
 
 class TestProtocol(unittest.TestCase):
@@ -212,6 +213,42 @@ class TestMapping(unittest.TestCase):
         c = m.update({"ly": -1.0, "rx": 0.0}, set())
         self.assertAlmostEqual(c.drive_l, 1.0)
         self.assertAlmostEqual(c.drive_r, 1.0)
+
+
+class TestMotorTestTool(unittest.TestCase):
+    def test_rpm(self):
+        self.assertAlmostEqual(counts_to_rpm(3000, 2.0, 3000), 30.0)
+        self.assertIsNone(counts_to_rpm(100, 1.0, None))
+
+    def test_ramp(self):
+        self.assertEqual(ramp_duty(1.0, -0.1, 2), 0.0)
+        self.assertAlmostEqual(ramp_duty(1.0, 0.25, 2), 0.5)
+        self.assertEqual(ramp_duty(-0.6, 1.0, 2), -0.6)
+        self.assertAlmostEqual(ramp_duty(1.0, 2.75, 2), 0.5)
+        self.assertEqual(ramp_duty(1.0, 3.1, 2), 0.0)
+
+    def test_motor_tuple(self):
+        self.assertEqual(motor_tuple(2, -0.5), (0, -500, 0, 0))
+        self.assertEqual(motor_tuple(4, 3.0), (0, 0, 0, 1000))
+        with self.assertRaises(ValueError):
+            motor_tuple(5, 0.1)
+
+    def test_stop_time_and_summary(self):
+        # 100 counts per 0.05 s until sample 20 (t=1.0), coasting 20/sample to 23, still from 24
+        samples, enc = [], 0
+        for i in range(40):
+            if i <= 20:
+                enc += 100
+            elif i <= 23:
+                enc += 20
+            samples.append(Sample(i * 0.05, enc, 1.0 + (0.5 if i == 5 else 0), False))
+        st = stop_time(samples, 1.0)
+        self.assertAlmostEqual(st, 0.2, places=6)
+        s = summarize(samples[:20], cpr=2000)
+        self.assertAlmostEqual(s["counts_per_s"], 2000.0, places=6)
+        self.assertAlmostEqual(s["rpm"], 60.0, places=6)
+        self.assertEqual(s["i_peak"], 1.5)
+        self.assertFalse(s["fault"])
 
 
 if __name__ == "__main__":
