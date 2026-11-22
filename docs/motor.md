@@ -31,13 +31,13 @@ Drive pulley pitch radius 39.47 mm (31T × 8 mm), so **1 kg·cm = 2.48 N per tra
   - Ratio 56: 140 rpm at 6.5 kg·cm (0.64 N·m), better if the brushes bog down on fouling.
 - **Current:** 12 V stall is 2.3 A, at the DRV8874's 2.1 A continuous rating (6 A peak). That's fine because stalls are short and the drivers limit current. Never stall for long.
 
-## Supply voltage: check what was bought
+## Supply voltage: **24 V versions bought** (2026-11-22)
 
 The table only lists 6 V and 12 V, while the system is 24 V (D025/D034).
 - **24 V version:** the usual pattern is the same rpm and torque at about half the current (stall ~1.2 A). Nothing changes.
 - **12 V version on 24 V:** it would run ~2× faster and draw ~2× the current (stall ~4.6 A), and it overheats. **Cap the PWM duty at 50 %** in the firmware (that's an average of 12 V). The DRV8874 still sees 24 V peaks, which it is rated for.
 
-## Pod problem: the 7 mm offset doesn't fit the Ø46.4 tube centred on the shaft
+## Pod problem: the 7 mm offset doesn't fit the Ø46.4 tube centred on the shaft → **solved with option B (D051)**
 
 - With the output shaft on the pod axis, the Ø37 gearbox reaches 7 + 18.5 = **25.5 mm** from the axis. The tube's inner radius is 23.2. **It doesn't fit.** The largest offset that fits is 4.7 mm.
 - **Option A, bigger tube:** inner diameter ≥ 52 mm, e.g. Ø63 PVC (ID ~57) or Ø60×3 acrylic (ID 54).
@@ -47,7 +47,7 @@ The table only lists 6 V and 12 V, while the system is 24 V (D025/D034).
   - The cap's tube spigot moves off-centre.
   - The 4 flange bolts clash with the tube OD unless the flange grows to r ≈ 40 with bolts at r ≈ 35, which also changes the TM-05 holes.
   - The pod also moves 7 mm sideways near the track. That needs a collision check.
-- **Recommendation: A.** It has fewer special cases, the brush pods use the same cap, and the extra lift helps.
+- ~~Recommendation: A.~~ **Chosen: B (user).** It's done in TM-14 v2.0: the flange stays at r 37, the two bolts on the offset side moved to r 33 / ±60°, and the motor cage is merged into the cap. See D051.
 
 ## Still to measure on the real motor
 

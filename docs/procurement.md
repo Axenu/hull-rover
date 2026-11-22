@@ -103,3 +103,11 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | G8 | Gamepad (Xbox-style, USB/wireless) | 1 | 30 | |
 | G9 | USB-Ethernet adapter for the laptop (if it has no port) | 1 | 15 | |
 | G10 | Option instead of G2+G3: 24 V LiFePO4 battery ≥ 20 Ah + charger | 1 | 200+ | Fully portable |
+
+## Motor pods (D051)
+| # | Part | Qty | Notes |
+|---|---|---|---|
+| P1 | Beam or jaw shaft coupler **6 mm → 8 mm, OD ≤ 18 mm, length ≤ 23 mm** | 4 (+1) | Inside the TM-14 cage (2 drive + 2 brush) |
+| P2 | M3 × 6 screws (A2/A4) for the gearbox face | 12 | 3 per motor, through the cage disc |
+| P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 2 × 143.5 + 2 × 125 mm (~0.6 m) | Pod tubes, offset 7 mm from the shaft |
+| P4 | O-rings for the Ø46.4 bore, 2 per cap end | 8 + rear caps | Size them on the measured tube |

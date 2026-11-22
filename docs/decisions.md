@@ -366,7 +366,23 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Buoyancy:** the box displaces ~0.67 L more than the placeholder. The tray and deck add ~0.05 kg net in water. Net ≈ 0.5 kg less sinking than D038, so the foam drops to roughly 0.6–0.9 L (re-trim in the tub).
 
 ## D050 – Motor specs received (JGB37-520): torque is ample, pod tube too small for the shaft offset
-- **Status:** Specs recorded (2026-11-22), details in `motor.md`. **Open:** the voltage bought (the sheet only lists 6/12 V), and the pod fix (A: bigger tube, recommended; B: eccentric pod).
+- **Status:** Specs recorded (2026-11-22), details in `motor.md`. **Resolved:** **24 V motors** were bought (no duty cap needed); the pod fix is **B, the eccentric pod** (user), see D051.
 - **Torque:** ratio 270 ("30 rpm") gives 28 rpm and 30 kg·cm at the rated load → 0.116 m/s and ~75 N per track. That's ~3× the need, so the torque concern in D009/D011 is closed. The pulley, D-flat and belt teeth are now the weak links.
 - **Geometry:** 6× M3 on Ø31, shaft offset 7 mm (confirmed). Concentric in the Ø46.4 tube it needs a radius of 25.5 against 23.2 available → does not fit.
 - **If 12 V motors were bought:** cap the PWM duty at 50 % on the 24 V bus.
+
+## D051 – Eccentric motor pod; motor cage merged into the front cap. TM-14 v2.0
+- **Status:** Accepted (user chose "off-centre", 2026-11-22). TM-14 v2.0, TM-05/TM-05L v0.7, BR-02 v1.2, RV-03 v3.3. TM-ASM, TM-ASM-L and RV-00 updated.
+- **Pod:** the Ø50 × 1.8 tube (ID 46.4) and the O-ring body are offset **7 mm toward +X** (parameter `pod_off`), so the gearbox is centred in the tube. The shaft, spigot, bearings and seal stay on the drive axis.
+- **Flange bolts:** two stay at r 30 / ±135°. The two on the offset side move to **r 33 / ±60°** (`bolt_r2`, `bolt_a2`), so the nuts clear the tube. The holes in TM-05/05L and BR-02 follow. The pattern is symmetric in Z, so the same cap fits both sides (the left cap is turned 180° about X).
+- **Motor cage merged into the cap (−1 part per pod, no separate motor holder):**
+  - A 32 mm cage plus a 4 mm disc behind the rear 608. The gearbox bolts to the disc with 3 of the 6 **M3** holes (Ø31 circle, at 30° + n·60° from the shaft side; `mh_ang`). The boss goes through a Ø14 hole.
+  - Two side windows give access to the coupler screws and the motor screws.
+  - **Coupler:** a beam or jaw coupler, **6 → 8 mm, Ø ≤ 18 × ≤ 23 mm**. The stub shaft sticks out 13 mm behind the cap, and each shaft engages ~10.75 mm.
+- **Lengths:**
+  - Drive shaft (TM-13) now 93.5 mm: 13 mm behind the cap up to the outer 608.
+  - Drive pod tube 143.5 mm (`pod_l`) → the tube ends 10.5 mm from the rover centre line (21 mm between the left and right tubes). **The rear caps must stick out ≤ 8 mm, with the cable leaving radially.**
+  - Brush pod tube 125 mm (`bpod_l`).
+- **Top strip:** the brush tube holes move +7 mm in X (v3.3). The carriages use `pod_dir` = +1 (offset toward +X); set it to −1 to flip.
+- **Collision check:** RV-00, TM-ASM and TM-ASM-L show only the known overlaps (the simplified track, countersunk heads 0.1 mm proud, the shaft inside the coupler).
+- **Assumed, measure on arrival:** the encoder adds 15 mm to the motor (`enc_len`), the mounting-hole angle (`mh_ang`), and the coupler size.
