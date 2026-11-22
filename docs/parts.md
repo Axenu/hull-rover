@@ -41,9 +41,9 @@
 | RV-00 | Rover layout | Layout | – | v0 | `cad/RV-00_rover-layout.sc` |
 | RV-01 | End plate with shelf (front + rear, same part) | Designed | FDM | v2.3, **STL ready** (key-access holes, lip removed, D041/D042) | `cad/RV-01_end-plate.sc`. L-shape: plate + ears + lip + 127 mm shelf (D036). Print ×2, shelf-down. v1.0 archived |
 | RV-03 | Top strip (ribbed, raised) | Designed | FDM | v3.2, **STL ready**, side lips + thruster clamp holes (D037, D039, D043) | `cad/RV-03_top-strip.sc`. 140 × 332, ribs, rod sockets, thruster + shaft holes (D035) |
-| RV-07 | Electronics box cradle/straps | Designed | FDM | Not started | Holds the box on the front shelf; design once the box is chosen (D036) |
+| RV-07 | Electronics box cradle/straps | Designed | FDM | Next | Box chosen (D049): bolt through the 1554U's 4 internal Ø4 mounting holes (base, rear-facing) into a back wall on the front end plate's shelf, ideally merged into RV-01 |
 | RV-06 | ~~Splice clip~~ | – | – | Merged | Part of the top strip RV-03 v3.0 (D039) |
-| RV-04 | Electronics box | Bought | IP68 polycarbonate, clear lid | Not chosen | ~200×100×75, on its side on the front shelf, lid forward (D036) |
+| RV-04 | Electronics box | Bought | **Hammond 1554U2GYCL** (PC, clear lid, IP68 / NEMA 6P) | Chosen (D049) | 200 × 120 × 90.5 (base 75.5 + lid 15), on its side on the front shelf, lid forward, X 264.5–355, Z 46–166 |
 | RV-05 | Thruster | Bought | – | Chosen | 1× ApisQueen U5, centre (D034) |
 | RV-08 | Thruster clamp collar | Designed | FDM | v1.1, **STL ready** | `cad/RV-08_thruster-clamp.sc`. Measure the U5 housing first (`thr_d`) (D043) |
 
@@ -52,5 +52,6 @@
 |---|---|---|---|---|
 | EL-01 | Rover electronics set (Pi 5, Pico, 4× DRV8874, buck, sensors, LEDs) | Bought | Listed | D044–D046 |
 | EL-02 | Ground station box + PSU + E-stop | Bought | Listed | D047 |
-| RV-09 | Electronics tray for the IP68 box | Designed | Not started | Holds the boards, cameras and LEDs behind the clear lid |
+| RV-09A | Electronics tray (power layer) | Designed | FDM PETG | v1.0 (D049) | `cad/RV-09_electronics-tray.sc` + STL. Replaces the 1554UPL steel panel: 189.5 × 105.6 × 3, 4× M3 into the box's brass inserts (171.4 × 67.23). Standoffs for the IO perfboard (90×70) and power perfboard (50×70), 2 rows of M3 rail holes (fuse block, ESC, shunt), 2 end walls (40 tall, M3 heat inserts) carry the deck. 89.5 cm³ |
+| RV-09B | Electronics deck (computer/vision layer) | Designed | FDM PETG | v1.0 (D049) | Same file + STL. Screws onto the tray walls (4× M3). Pi 5 standoffs (M2.5), forward-camera tower, hull-camera tower with a 45° face, 2 LED towers that double as glare shrouds, cable slot. 99.3 cm³. Prints plate-down, no supports |
 | SW-01 | Software (`software/`) | Written | v0.1, tests pass | Hardware bring-up pending (D048) |

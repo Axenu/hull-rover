@@ -353,3 +353,14 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 ## D048 – Software
 - Python 3 on the Pi and laptop, MicroPython on the Pico. Code in `software/`, 25 unit tests (protocol, firmware logic, supervisor, mapping) passing, plus a live loopback smoke test (the service stays in failsafe without a Pico).
 - **Not yet verified on hardware:** pin-level behaviour, encoder direction, ESC direction, sensor drivers. See the bench checklist in `software/README.md`.
+
+## D049 – Electronics box Hammond 1554U2GYCL + two-layer printed tray RV-09
+- **Status:** Accepted (2026-11-22). RV-09A/B v1.0, RV-00 updated (`eb_d` 90.5, `eb_h` 120)
+- **Box:** Hammond 1554U2GYCL, polycarbonate with clear PC lid, 200 × 120 × 90.5 (base 75.5 + lid 15), IP68 / NEMA 6P, M3 brass inserts for an inner panel, 4 internal Ø4 mounting holes outside the gasket. Bigger than the 200 × 100 × 75 placeholder, because one layer of boards did not fit (~19 000 mm² of parts for ~17 000 mm² of floor). It still fits the front shelf: X 264.5–355, Z 46–166. **Collision check clean.** Source: Hammond drawing 1554U (REV 28.02.2020).
+- **Tray RV-09A (power layer):** replaces the steel panel and uses its 4 inserts. It holds the IO perfboard (Pico + 4× DRV8874 + BNO085), the power perfboard (buck, INA226, 2× LDD-700H, BME280), and the fuse block, ESC and shunt on an M3 hole rail. Two end walls carry the deck.
+- **Deck RV-09B (vision layer):** 40 mm above the tray. It carries the Pi 5 (Ethernet end toward the cable slot) and the forward camera at the top. The hull camera sits on a 45° face looking down and forward; it sees the hull ~12 cm ahead of the nose. The 2 LEDs sit in tower shrouds that stop light leaking sideways into the cameras.
+- **Clearances (as modelled):** Pi stack top 7 mm below the lid. Hull camera ~3.6 mm below the lid. Camera and LED faces 2–4 mm behind the lid.
+- **Service:** lid off → 4 screws → the deck lifts out with the Pi and cameras attached → the power layer is open.
+- **Placeholder sizes to check on arrival:** perfboard hole patterns (`io_hx/hy`, `pw_hx/hy`), the boss height under the panel (assumed 6 mm above the floor), ESC and fuse block size. All are parameters in `RV-09_electronics-tray.sc`.
+- **LED heat:** a 3 W star in a printed pocket runs hot in air. Fit a small aluminium heatsink in the Ø22 pocket and keep lights ≤ 50 % out of the water.
+- **Buoyancy:** the box displaces ~0.67 L more than the placeholder. The tray and deck add ~0.05 kg net in water. Net ≈ 0.5 kg less sinking than D038, so the foam drops to roughly 0.6–0.9 L (re-trim in the tub).

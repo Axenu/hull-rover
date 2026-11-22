@@ -22,7 +22,7 @@ Status: **proposal, nothing ordered yet**. Prices are rough (Nov 2026). Check se
 | 2f | Closed-cell foam (XPS or PVC sheet, 30 mm) | ~1.5 L (e.g. 300 × 200 × 30 ×1 + offcuts) | Flotation, see `buoyancy.md` (D038). Straps to hold it |
 | 2g | Raspberry Pi 5 + 2 camera modules (with long flex cables) | 1 + 2 | D028. Forward + hull-facing |
 | 2h | White LED modules (12–24 V or with driver) | 2 | D028 |
-| 2i | **IP68 polycarbonate box, clear lid, ~200 × 100 × 75 mm** (e.g. RS PRO ZP200 transparent lid, or Hammond 1554 clear lid) | 1 | Electronics (D036). Pressure-test at 2 m first |
+| 2i | **Hammond 1554U2GYCL** polycarbonate box, clear lid, 200 × 120 × 90.5, IP68 / NEMA 6P (D049) | 1 | Electronics. The inner steel panel 1554UPL is NOT needed (the printed RV-09A replaces it). Spare gasket 1554UGASKET. Pressure-test at 2 m first |
 | 2i2 | IP68 cable glands (M12/M16, nylon) + desiccant bags | ~8 + pack | Motor ×4, thruster, LEDs, tether |
 | 2k | **Box joints (D033)**, A4: 12× M4×16 DIN 7991 countersunk + 12× M4 wing/knurled nuts (4 end-plate ears + 2 strip lips per module, D039) | 1 set | Module bolts countersunk from the track side |
 | 2k2 | 8 mm shaft collars, stainless | 4 (+2) | Spring stops at the brush guide-rod tops (D032) |
@@ -76,7 +76,9 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | E13 | Capacitors: 4× 100 µF 50 V low-ESR, 1× 470 µF 50 V | 1 set | 5 | At driver VM pins / fuse block |
 | E14 | Leak probes: 2× stainless screws + wire (DIY), or Blue Robotics SOS probe | 1 | 2 | Pico GP22 |
 | E15 | Wago 221 connectors, JST-XH, 0.5 / 1.5 / 2.5 mm² silicone wire, heat shrink | 1 set | 25 | |
-| E16 | Printed electronics tray (to design: RV-09) | 1 | – | Mounts everything in the box |
+| E16 | Printed tray + deck RV-09A/B, plus M3 heat inserts ×4, M3×8 ×8, M2.5×6 ×4 (Pi), M2×5 self-tapping ×8 (cameras), M3×6 self-tapping ×8 (perfboards) | 1 set | 8 | Mounts everything in the box (D049) |
+| E17 | Perfboards 90×70 and 50×70 (2.54 mm), pin headers/sockets for the Pico and the DRV8874s | 1 + 1 | 6 | IO board and power board |
+| E18 | IP68 cable glands for the 1554U: M16 ×4 (motor cables), M20 ×2 (tether power, Ethernet), M16 ×1 (thruster) + lock nuts; leak probe screws | 1 set | 20 | Glands on the end walls and top wall, not the lid |
 | (2d) | ApisQueen U5 + its bi-directional ESC | 1 | – | Already listed |
 | (2i) | IP68 polycarbonate box, clear lid | 1 | – | Already listed |
 

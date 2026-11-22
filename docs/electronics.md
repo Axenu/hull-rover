@@ -94,6 +94,19 @@ Encoders run at 3.3 V (powered from the Pico 3V3 pin) so their outputs are safe 
 - **Mains safety:** always plug into a **30 mA RCD**-protected outlet (or a portable RCD). The 24 V side is SELV and isolated from mains by the PSU.
 - **Battery option:** a 24 V LiFePO4 pack (≥ 20 Ah) can replace mains+PSU: plug it into the same main switch input.
 
+## Rover box layout (RV-09, D049)
+Box: Hammond 1554U2GYCL on its side, lid forward. In the tray's frame, x runs along the rover's Y and y along the rover's Z (up, away from the hull).
+| Layer | Item | Position (x, y), mm |
+|---|---|---|
+| Tray (power) | IO perfboard 90×70: Pico, 4× DRV8874, BNO085, connectors | centre (−39, 17) |
+| | Power perfboard 50×70: buck, INA226, 2× LDD-700H, BME280 | centre (40, 17) |
+| | Fuse block, ESC, 50 A shunt | M3 rail, y −28 / −44 |
+| Deck (vision) | Pi 5, Ethernet end toward the cable slot | centre (−43.5, 24) |
+| | Forward camera (flat) | (45, 22) |
+| | Hull camera (45° down) | (45, −24) |
+| | LEDs in shroud towers | (−55, −28), (75, −10) |
+Glands: motor cables (L on the −Y wall, R on the +Y wall), tether + thruster through the top wall (+Z). No penetrations in the lid.
+
 ## Wiring rules
 - Separate thick 24 V wiring (thruster, 2.5 mm²) from signal wiring; star-ground at the fuse block.
 - Twisted pairs for encoder lines; keep the camera ribbons away from the ESC.
