@@ -364,3 +364,9 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Placeholder sizes to check on arrival:** perfboard hole patterns (`io_hx/hy`, `pw_hx/hy`), the boss height under the panel (assumed 6 mm above the floor), ESC and fuse block size. All are parameters in `RV-09_electronics-tray.sc`.
 - **LED heat:** a 3 W star in a printed pocket runs hot in air. Fit a small aluminium heatsink in the Ø22 pocket and keep lights ≤ 50 % out of the water.
 - **Buoyancy:** the box displaces ~0.67 L more than the placeholder. The tray and deck add ~0.05 kg net in water. Net ≈ 0.5 kg less sinking than D038, so the foam drops to roughly 0.6–0.9 L (re-trim in the tub).
+
+## D050 – Motor specs received (JGB37-520): torque is ample, pod tube too small for the shaft offset
+- **Status:** Specs recorded (2026-11-22), details in `motor.md`. **Open:** the voltage bought (the sheet only lists 6/12 V), and the pod fix (A: bigger tube, recommended; B: eccentric pod).
+- **Torque:** ratio 270 ("30 rpm") gives 28 rpm and 30 kg·cm at the rated load → 0.116 m/s and ~75 N per track. That's ~3× the need, so the torque concern in D009/D011 is closed. The pulley, D-flat and belt teeth are now the weak links.
+- **Geometry:** 6× M3 on Ø31, shaft offset 7 mm (confirmed). Concentric in the Ø46.4 tube it needs a radius of 25.5 against 23.2 available → does not fit.
+- **If 12 V motors were bought:** cap the PWM duty at 50 % on the 24 V bus.

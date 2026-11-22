@@ -44,7 +44,7 @@ Fill in the **Result** columns and commit this file, so the numbers end up in th
 | # | Test | How | Pass | Result |
 |---|---|---|---|---|
 | 1.1 | Pico alive | `python3 -m tools.motor_test monitor` | Updating line, `link=ok`, `fault=0` | |
-| 1.2 | Encoder counts per output turn (**cpr**) | `monitor`, mark the shaft, turn it **10 turns** by hand, divide the count by 10 | ≈ 11 × gear ratio (firmware counts A rising edges = 11/motor turn) | cpr = |
+| 1.2 | Encoder counts per output turn (**cpr**) | `monitor`, mark the shaft, turn it **10 turns** by hand, divide the count by 10 | ≈ 11 × gear ratio (firmware counts A rising edges = 11/motor turn): **2970 for ratio 270**, 1848 for 168 (`motor.md`) | cpr = |
 | 1.3 | Encoder sign | Same, turning in the "forward" direction | Count goes **up** (else flip `ENC_REVERSE` in `firmware/main.py`) | |
 | 1.4 | Slow spin | `spin --motor 1 --duty 0.3 --time 5 --cpr <cpr>` | Turns smoothly, rpm ≈ 0.3 × rated | rpm = |
 | 1.5 | Direction | Positive duty | Turns the way that drives the rover **forward** (else `REVERSE`) | |
