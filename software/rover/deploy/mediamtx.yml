@@ -1,0 +1,22 @@
+# MediaMTX on the rover Pi 5: two CSI cameras -> RTSP (H.264).
+# rtsp://192.168.50.2:8554/cam_fwd   and   rtsp://192.168.50.2:8554/cam_hull
+# Note: some MediaMTX 1.9.x releases could swap camera IDs between boots
+# (bluenviron/mediamtx#3994): use a current release and check after reboot.
+rtspAddress: :8554
+paths:
+  cam_fwd:
+    source: rpiCamera
+    rpiCameraCamID: 0          # CAM/DISP0, looking forward
+    rpiCameraWidth: 1280
+    rpiCameraHeight: 720
+    rpiCameraFPS: 30
+    rpiCameraBitrate: 2500000
+    rpiCameraAfMode: continuous
+  cam_hull:
+    source: rpiCamera
+    rpiCameraCamID: 1          # CAM/DISP1, tilted 45 deg toward the hull
+    rpiCameraWidth: 1280
+    rpiCameraHeight: 720
+    rpiCameraFPS: 30
+    rpiCameraBitrate: 2500000
+    rpiCameraAfMode: continuous

@@ -1,0 +1,14 @@
+# NetworkManager profile for the tether Ethernet (Raspberry Pi OS Bookworm).
+# Install: sudo cp eth0-static.nmconnection /etc/NetworkManager/system-connections/
+#          sudo chmod 600 ... && sudo nmcli connection reload
+[connection]
+id=tether
+type=ethernet
+interface-name=eth0
+
+[ipv4]
+method=manual
+address1=192.168.50.2/24
+
+[ipv6]
+method=disabled

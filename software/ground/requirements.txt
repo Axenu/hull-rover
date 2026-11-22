@@ -1,0 +1,3 @@
+pygame>=2.5          # gamepad + window
+opencv-python>=4.8   # RTSP video (optional: the app runs without video)
+numpy>=1.24

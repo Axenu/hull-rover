@@ -1,0 +1,7 @@
+# SolidCraft temp/backup copies
+*.bak
+cad/_work_*.sc
+# Python
+__pycache__/
+*.pyc
+.venv/

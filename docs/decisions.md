@@ -1,0 +1,355 @@
+# Decision log
+
+Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
+
+---
+
+## D001 – Each track side is a self-contained module
+- **Status:** Accepted (user requirement, 2026-11-21)
+- **Decision:** a track side (frame, drive sprocket, idler, tensioner, support wheels, track) is one unit that attaches to the central chassis.
+- **Why:** easy maintenance and swap-out. One spare module keeps the rover running.
+
+## D002 – Where the drive motor lives
+- **Status:** Accepted, option 1 (user, 2026-11-21). See D007 for where it sits
+- **Options:**
+  1. *Motor inside the module* (sealed motor pod). The module is fully independent and connects through one wet-mate connector. Easiest to remove. Each module costs more.
+  2. *Motor in the central hull*, driving the module through a shaft or coupling. The modules are simpler, but the drive shaft must be separated at the interface.
+  3. *Magnetic coupling* through the wall of a sealed hull. Nothing passes through the wall and nothing seals a rotating shaft, but it adds parts.
+- **Leaning:** option 1, with a brushless motor that runs wet (flooded) or sits in a sealed gearmotor pod. Decide once the track and torque are known.
+
+## D003 – Units and coordinates in CAD
+- **Status:** Accepted
+- **Decision:** millimetres. Z is up in the module's design frame. X runs along the direction of travel. Y is outward from the rover centreline.
+
+## D004 – Drive pulley: HTD-style toothed pulley, pitch settled by a test print
+- **Status:** Accepted (2026-11-21)
+- **Decision:** the drive sprocket is a toothed pulley with rounded grooves that fits the track's inner teeth. All of it is parametric (`cad/TM-02_drive-pulley.sc`): pitch, tooth count, tooth width and height, FDM clearance, pitch-line offset, width, bore.
+- **Why:** the track looks like a thick-backed HTD-8M-style belt with no markings. The measured pitch (8.2 mm) and the photo (~8.0 mm) disagree, and a 0.2 mm error adds up to 2 mm over 10 teeth in mesh. Printing both versions and trying them on the belt is the fastest reliable way to tell.
+- **Test parameters:** 20 teeth, clearance 0.25 mm per side, 12 mm wide, 8 mm bore, `pld` 0.686 mm (assumed).
+- **Groove profile (v1):** a U-shape with parallel sides, 5.7 wide × 4.05 deep with a full round bottom. A true HTD involute-like flank can come later if the fit needs it.
+- **Tip rounding (v1.1, 2026-11-21):** the groove mouths are rounded with `tip_r` = 0.75 mm, matching the belt's root radius. v1 had sharp corners there that would cut into the belt. Delete any v1 prints.
+
+## D005 – FDM printing is the main manufacturing method
+- **Status:** Accepted (user, 2026-11-21)
+- **Consequence:** start with 0.2–0.3 mm clearances. Avoid steep overhangs. Print pulleys flat (axis vertical) so the teeth come out accurate in X/Y. Filament choice for seawater is TBD (PETG or ASA are likely candidates).
+
+## D006 – Every part carries its marking, and files are named to match
+- **Status:** Accepted (user, 2026-11-21)
+- **Marking on the part:** an engraved label with the part ID and revision (`TM-02 v1.1`), plus a second line with the key variant values when a part comes in variants (`P8.2 Z20`).
+  - Built from text parameters `part_id` and `rev` and the design's own parameters, so every exported variant labels itself correctly.
+  - Engraved, not embossed, 0.6 mm deep (`label_d`), bold sans (Noto Sans Bold), ≥ 3.5 mm cap height (`label_h`). It goes on a face with no fit or sealing role, ideally the face that prints facing up.
+- **Part IDs** come from `parts.md` (e.g. `TM-02`). New parts get an ID there before they are modelled.
+- **Revision:** `vMAJOR.MINOR`. Raise the minor number when fit or shape changes, and the major number when the part's concept changes. Adding the label alone did not raise the revision.
+- **File names:**
+  - Design: `cad/<ID>_<name>.sc`
+  - Prints: `cad/<ID>_<name>_<variant>_<rev>.stl`, for example `TM-02_drive-pulley_p8.2-z20_v1.1.stl`.
+
+## D007 – Module layout: flat, 2 × 20T pulleys, motor pod inboard on the drive axis
+- **Status:** Accepted (user, 2026-11-21)
+- **Layout:** drive pulley at the rear (origin), idler at the front, the same 20T pulley at both ends. Axle spacing `C = (109 − 20) × pitch / 2` = **364.9 mm** at 8.2 pitch (356.0 at 8.0). Envelope ≈ 446 × 81 × 27 mm. Master file: `cad/TM-00_module-layout.sc`.
+- **Motor pod:** the gap between the upper and lower belt runs is only ~43 mm, too small for a sealed housing. The pod therefore sits **inboard, on the drive pulley's axis**, mounted to the module's inner frame plate. Placeholder: Ø57 × 130 mm.
+- **Load path:** the pulley runs on its own 608 bearings in the frame. The motor drives it through a coupling, so the gearbox never carries the belt load.
+- **Open:** a 365 mm span needs **road wheels** on the lower run to press the track onto the hull, plus a tensioner with roughly ±5 mm travel on the idler.
+
+## D008 – Axle hardware: 8 mm 316 stainless + 608 bearings
+- **Status:** Accepted (user, 2026-11-21)
+- **Decision:** 608 bearings (22×8×7), stainless (S608-2RS) or all-plastic, on 8 mm 316 rod or M8 A4 screws. Every pulley and wheel uses this.
+
+## D009 – Motor: cheap brushed gearmotor in a home-made dry pod (option A)
+- **Status:** Accepted (user, 2026-11-21). Refines D002.
+- **Decision:** a JGB37-520 class 12 V brushed gearmotor with Hall encoder (37 mm, 6 mm D-shaft, same size as the Pololu 37D) in a pod made from PVC or acrylic tube with printed O-ring end caps. Two 6×16×5 lip seals in series on the shaft, and a cable gland potted in epoxy. About €20–35 per module.
+- **Why:** cost. The Pololu + Blue Robotics route costs about €150–200 per module.
+- **Torque concern (user):** buy two gear ratios for testing (~60 rpm and ~30 rpm) and measure the pull per track. 1 N·m at the pulley ≈ 38 N per track.
+- **Planned upgrades:**
+  - **B (next):** a magnetic coupling through a closed end cap, which removes the shaft seal and adds slip protection. The pod's front end cap is designed as a separate part so B can replace it.
+  - **C (later):** a brushless motor running in water with a printed reduction gearbox. The user is interested; revisit once the rover works.
+- **Rejected for now:** D (oil-filled, messy to service, against R2) and E (waterproof servos rated IP67, not for continuous submersion).
+
+## D010 – Pulleys have side flanges and print as two identical halves
+- **Status:** Accepted (2026-11-21)
+- **Why:** the track has no centre guide, so flanges keep it on the pulleys. A pulley with flanges on both sides can't be printed flat, because the top flange would hang over the grooves.
+- **Decision:** each pulley is two identical halves. Each half prints with its flange on the bed and has a 608 pocket in its outer face. The halves are flipped and bolted together with 3× M3 at r = 16 mm (120° apart, so they line up after flipping).
+- **Values:** flange 2.5 mm thick, 3.5 mm above the tooth land. 0.5 mm side clearance per side to the 27 mm belt (28 mm between flanges). Total pulley width 33 mm.
+- **Hardware per pulley:** 2× 608, 3× M3×30 A4 + nuts, and an 8 mm ID spacer tube 19 mm long between the inner races, so that clamping the axle doesn't squeeze the bearings.
+- **Applies to:** TM-03 idler now. The drive pulley (TM-02 final) uses the same halves, with a coupling to the motor on its inboard side.
+
+## D011 – Pulleys grow to 31 teeth (~80 mm OD). Supersedes the 20T size in D007
+- **Status:** Accepted (user, 2026-11-21)
+- **Why:** the track is 18.8 mm thick including cleats. A ~51 mm pulley bends it too tightly, which shortens belt life.
+- **New values (8.2 pitch):** tooth-land OD 79.5 mm, flange OD 86.5 mm. Axle spacing `C = (109 − 31) × 8.2 / 2` = **319.8 mm** (312.0 at 8.0). Module envelope ≈ 429 × 110 × 27 mm. Gap between the belt runs **72 mm** (was 43).
+- **Consequences:**
+  - 1 N·m at the pulley now gives **~25 N per track** (was 38). The ~30 rpm motor becomes the main candidate (≈ 0.13 m/s).
+  - The 72 mm gap means a Ø50 pod would now fit **inside** the track loop (see open question in D012).
+  - Idler halves gain 6× Ø12 lightening and flushing holes (R8): ~60 cm³ per half.
+  - The TM-02 z20 test pulleys still answer the pitch question. Only the final pulleys change size.
+
+## D012 – Motor along the track (inboard side), bevel gear head into the drive pulley
+- **Status:** Accepted (user, 2026-11-21). Replaces the "pod on the drive axis" placement in D007.
+- **Layout:** the pod tube lies along X on the inboard side of the track, with its axis at the pulley-axis height (Z = 0), Y = `pod_y` (−53.5 mm). A gear head at x = 0 turns the drive 90° into the drive pulley's axis. Module ≈ 95 mm wide (Y −81.5…+16.5), no inboard bulge. Pod bottom is ~27 mm above the cleat tips.
+- **Why not a worm gearmotor (considered, rejected):** cheap worm motors (JGY370 30 rpm) are rated ~0.5 N·m (stall ~1 N·m), only ~13 N per track on the 31T pulley. Worm efficiency at high ratios is ~40–60%, worse when starting. Larger worm boxes (~58 mm) don't fit.
+- **Correction:** an earlier note said the pod could sit "inside the loop", making the module ~45 mm wide. Wrong: the space inside the loop is only belt-wide (27 mm) across the track, too narrow for a 37 mm motor in a tube.
+- **Gear head:** a metal bevel pair (module ~1, 1:1, or 2:1 for more torque) in a greased, dry, printed end cap. The output shaft (8 mm 316) runs in 608 bearings and leaves through an 8×22×7 lip seal into the drive pulley, which is clamped on the shaft. The gear head is the separate end cap planned in D009, so the magnetic coupling (B) can still replace the seal later.
+- **Not self-locking:** hold position with the motor driver's brake mode (motor terminals shorted). The motor's high gearing and the jet's push help.
+
+## D013 – Side frame: one inboard plate, cantilevered axles
+- **Status:** Accepted (2026-11-21), v0.1
+- **Decision:** a single 6 mm plate on the inboard side (Y −17.5…−23.5). Pulleys and road wheels sit on 8 mm axles cantilevered from it. Nothing on the outboard side.
+- **Why:** the track can be slid off outward after loosening the tensioner, with nothing else taken apart (R3). Half the frame weight. Axles are short (~33 mm), so a one-sided mount is fine.
+- **Values:** plate 409.8 × 80 mm, 15 mm corner radius. Bottom edge at Z −40, ~15 mm above the cleat tips. 4 road wheels Ø24, axles at Z −24, between the pulleys. Idler slot ±6 mm.
+- **Open:** ~~the plate needs splitting~~ prints diagonally on the Prusa XL (D015). Tensioner screw block. Chassis mount (quick release). The left/right modules are mirror images.
+
+## D014 – Motor straight out from the drive pulley (back to coaxial). Supersedes D012
+- **Status:** Accepted (user, 2026-11-21)
+- **Why:** simpler and better for a first prototype. No bevel stage, gear head or extra alignment. No gearing loss. One plain tube with one seal. €5–10 cheaper per module. The cost is ~130 mm of pod sticking inboard at the rear of each module, which the body has to make room for (rear corners, can be wrapped in flotation).
+- **Drive train:**
+  - Motor (6 mm D-shaft) → 6→8 mm coupling inside the dry pod → 8 mm 316 stub shaft in 2× 608 in the pod's **front cap** → 8×22×7 lip seal at the wet end → through the frame plate → drive pulley clamped on the stub (D-flat).
+  - The gearbox never sees belt load. The front cap carries it and bolts to the frame plate.
+- **Note:** the JGB37 output shaft is off-centre on the gearbox (~7 mm), so the motor sits off-centre in the tube. Measure it on arrival.
+- **Still possible later:** magnetic coupling in place of the seal (B, D009), by replacing the front cap.
+
+## D015 – Printer: Prusa XL (360 × 360 mm bed)
+- **Status:** Fact (user, 2026-11-21)
+- **Consequence:** the 410 × 80 mm side frame prints in one piece laid **diagonally** (needs ~347 mm at 45°). No split needed. Long parts up to ~480 mm can still print diagonally if they're narrow.
+
+## D016 – Road wheels: plain rollers on bolt shanks, no flanges
+- **Status:** Accepted (2026-11-21), TM-06 v1.0
+- **Decision:** Ø24 × 28 mm rollers on the inner teeth of the lower belt run (axle Z = −24). The bore (8.4 mm printed) runs on the smooth shank of an M8×60 DIN 931 A4 bolt cantilevered from the frame. 1.5 mm hub bosses keep the rim off the plate and the washer.
+- **Why:** no bearing to corrode, tolerates sand, cheap. ~100 rpm at 0.13 m/s is gentle for a plastic-on-stainless bushing. No flanges, because the pulley flanges and the frame plate guide the belt. Wheel flanges would have needed > 33 mm total width.
+- **Watch:** if the belt walks outward between the pulleys under side load, add small conical flanges (v1.1).
+
+## D017 – Tensioner: slider + anchor with a pull screw, clamped by the idler axle nut
+- **Status:** Accepted (2026-11-21), TM-04 v1.0
+- **Decision:** the idler axle (M8×70 DIN 931) clamps the idler, the frame slot and the slider block (TM-04A, 24×14×30) together. An M5 screw from the fixed anchor block (TM-04B, 12×14×32, 2× countersunk M4 through the frame) pulls the slider toward the idler end via a captive nut.
+- **To adjust:** loosen the axle nut → turn the M5 screw → retighten. Track change: loosen the screw fully → idler moves 12 mm toward the drive → slide the track off outward (R3).
+- **Why countersunk anchor screws:** the idler flange passes within 1 mm of the plate's track side.
+
+## D018 – Drive pulley: idler halves with a D-bore, clamped by collar + nut
+- **Status:** Accepted (2026-11-21), TM-02 v2.0
+- **Decision:** the same flanged two-half design as TM-03 (D010), but with an 8.15 mm bore whose flat sits 3.55 mm from centre (0.5 mm flat on the shaft). Torque goes through the flat. A shaft collar on the inboard side and an M8 nyloc nut on the threaded stub end hold it axially. No bearings in the pulley; the front cap carries the load.
+
+## D019 – Pod front cap carries the drive shaft and locates on the frame
+- **Status:** Accepted (2026-11-21), TM-14 v1.0
+- **Layout (module Y, from the frame outward):**
+  - Ø29.8 locating step in the frame's Ø30.3 hole (wet face Y −18)
+  - seal 8×22×7 + front 608 in one Ø22.1 pocket (14 deep)
+  - Ø14 shoulder bore
+  - rear 608 in a Ø22.15 pocket at the tube end (Y −55)
+  - bearing centres 23 mm apart
+- **Mounting:** Ø74 × 6 flange with 4× M4 at r = 30, countersunk on the frame's track side (the pulley flange passes within 1 mm).
+- **Tube:** slides over the Ø45.6 body and seals on 2× O-ring 40×3 (groove bottom Ø41.2) for 46.4 mm ID pipe. The tube end butts the flange.
+- **Printing:** stand it on the tube end, with supports under the flange. The bearing pockets stay round and coaxial.
+- **Waits for:** the actual pipe ID (`pipe_id`), and the motor holder at the other end (rear cap, TM-10).
+
+## D020 – Assembly check, 2026-11-21
+- `cad/TM-ASM_track-module.sc` links every part file (update with `component.update_links` after a part changes).
+- **Collision check:** no collisions between real parts. The only overlaps are the simplified track body (solid down to its tooth tips) against the pulley teeth, as expected.
+- **Found and fixed:** `TM-03_idler-pulley.sc` on disk was still the 20-tooth version without lightening holes. The 31T edits had only ever existed in the app's memory. Fixed and checked on disk. All part files now read z = 31, pitch 8.2.
+- **Plastic total per module** (solid-volume basis): ~531 cm³ (frame 169, front cap 58, drive pulley 126, idler 119, 4 road wheels 45, tensioner 13). Real mass depends on infill. Needed for the buoyancy budget later.
+
+## D021 – Two frame plates, outer one removable. Supersedes the single plate in D013
+- **Status:** Accepted (user, 2026-11-21)
+- **Why (user):** bolts in printed holes would tilt as the plastic creeps. A check also showed the single 6 mm plate bending flatwise under belt tension (≈18 mm bow / 13° pulley tilt at 100 N per run, ≈4.5 mm / 3° at 50 N). With both ends supported, the steel axles carry the loads between the two plates.
+- **Decision:** add an outer plate TM-07 (mirror of TM-05 at Y +17.5…+23.5: same road-wheel holes, idler slot and windows). It has a Ø30 × 2 mm boss with a 608 pocket for the outer end of the drive shaft (1 mm lip on the track side).
+- **Spacing without extra standoffs:** each road wheel turns on a **10×1 mm 316 tube, 35 mm long**, clamped between the plates by its M8 bolt. The tube is the spacer, and the wheel bore (10.4) runs on it. The idler's bearings + 19 mm inner spacer + shims clamp the same way.
+- **Track change:** undo 4 road-wheel nuts + the idler nut (+ the drive-shaft retainer) → lift off the outer plate → slide the track off. M8 A4 wing nuts make it tool-free. The axle bolts stay in the inner plate (heads inboard).
+- **Consequences:** road wheel → v1.1 (bore 10.4). The ribs proposed for the single plate are not needed. The drive shaft lengthens to reach the outer bearing.
+
+## D022 – Both track modules identical; the left one is turned 180°
+- **Status:** Proposed (2026-11-21), used in RV-00
+- **Decision:** both sides use the same TM module. The left one is rotated 180° about Z, so its drive and motor pod are at the front-left, the right one's at the rear-right.
+- **Why:** no mirrored parts, one spare fits either side (R7), and the two inboard pods no longer face each other across the rear. The left drive just runs reversed in software.
+
+## D023 – Brushes: 2× Drillbrush 5" Marine, counter-rotating, side by side in the middle
+- **Status:** Proposed (user direction, 2026-11-21)
+- **Decision:** Ø127 (5") nylon disc brushes, 1/4" hex shank, ~$11–14 each. Axes perpendicular to the hull, at X 160 / Y ±70. Each is driven by its own motor pod, the same design as the drive pods (JGB37 class, ~150–300 rpm).
+- **Why counter-rotating:** the reaction torques and sideways drag cancel. Spinning brushes also add some suction toward the hull.
+
+## D024 – Water jet: 2 thrusters in the diagonal free corners
+- **Status:** Proposed (2026-11-21)
+- **Decision:** two vertical thrusters at (45, −80) and (275, +80), pushing water away from the hull. Target ~4–5 kgf each (see `rover-concept.md` force budget). Type not chosen (cheap ApisQueen class vs T200).
+
+## D025 – 24 V tethered power, electronics in a Ø75 tube on the centreline
+- **Status:** Proposed (2026-11-21)
+- **Why:** ~200 W peak. At 12 V the tether drop is too large; at 24 V it's ~8 A. **Order the 24 V versions of the JGB37 motors.**
+- **Decision:** 75 mm PVC pipe + printed end caps, X 40–280 on the centreline: MCU, 4 motor drivers, 2 thruster ESCs (if not built in), 5 V buck.
+
+## D026 – User choices for the rover systems (2026-11-21)
+- **Thrusters: cheap → ApisQueen U5 pair (CW + CCW)**: 12–24 V, 800 W max, rated 7 kgf (plan for ~4–5 kgf real), ~97 × 97 × 96 mm, ~290 g. The CW/CCW pair cancels the thrusters' reaction torque. Run on the 24 V bus at partial throttle. **Risk:** a retailer lists the set as fresh water only → rinse with fresh water after every dive, coat exposed metal. Updates D024.
+- **Tether: Ethernet + camera.** Power pair (24 V) + Ethernet in the tether. The camera goes on the Ethernet (IP camera / SBC camera). Camera direction and lights still open.
+- **Flotation: closed-cell foam** (PVC/XPS, fine at 2 m), shaped blocks on top. Sized from the mass/volume budget.
+- **Brushes: spring-loaded** so they keep contact on curved hulls. Needs a mount on the body frame (next).
+- **Layout change:** U5 size forced `w_in` 300 → **320 mm** (rover ≈ 418 mm wide), thrusters at Y ±90. The module positions now follow `mod_y` in RV-00. Collision check: clean.
+
+## D027 – Body frame: 2020 aluminium deck above everything, with drop brackets to the modules
+- **Status:** Accepted (user chose aluminium extrusion, 2026-11-21), layout v0 in RV-00
+- **Why up there:** below Z ≈ 83 everything is taken (modules, pods, thrusters, electronics tube). The deck at **Z 85–105** crosses over all of it.
+- **Members (2020, anodised 6063):**
+  - 2 cross beams at X = C/2 ± 100, 300 mm long
+  - 2 side rails at Y ±115, 180 mm
+  - 2 bridges at X = C/2 ± 50, 210 mm, for the spring-loaded brush units
+  - Total ≈ 1.4 m of profile
+- **Module mounts (TM-08):** 4 drop brackets from the beam ends down to the inner plates' upper band (Z 26–40, above the windows). They sit at X = C/2 ± 100, symmetric about the module's middle, so the same holes fit the normal and the 180°-turned module (D022). Quick-release detail still to design.
+- **Corrosion:** aluminium + stainless in seawater → nylon washers / Tef-Gel between them, fresh-water rinse after every dive.
+- **Collision check:** clean.
+
+## D028 – Cameras and lights: two cameras on a Raspberry Pi 5, in a clear acrylic electronics tube
+- **Status:** Proposed (user: "both" directions, white LEDs, 2026-11-21)
+- **Decision:** the Pi 5 (2 camera connectors, Ethernet to the tether) sits in the electronics tube, which becomes **clear acrylic Ø75**. One camera looks forward through the front cap. The other looks down at the hull through the tube wall just ahead of the brushes (X ≈ 240–280 is clear between the front thruster and the left pod). 2 white LED modules beside them.
+- **Surface side:** 24 V supply + control station, to be designed later (user).
+
+## D029 – Box frame: front/rear end plates between the modules. Supersedes the cross beams and drop brackets in D027
+- **Status:** Accepted (user, 2026-11-21), layout in RV-00
+- **Why (user):** the deck-only frame was weak lower down. The modules could twist relative to each other, and the frame could shear into a parallelogram on the thin drop brackets. Two module inner plates + two end plates make a closed ring, and with the deck on top a box: much stiffer in torsion and racking.
+- **End plates (printed, 6 mm):** 320 × 145 mm (Y ±160, Z −40…+105), flush with the module plate ends (rear X −45…−39, front X C+39…C+45). They clear the motor-pod flanges and tensioner blocks by 2–3 mm. Need lightening windows, a cutout in front for the forward camera, and the tether entry at the rear.
+- **Deck:** 2 rails at Y ±115 now run the full length between the end plates (~398 mm) and bolt to them. The 2 brush bridges stay (X = C/2 ± 50, 210 mm). Cross beams and drop brackets removed.
+- **Module attachment (TM-08):** 4 corner joints per module, between the inner plate and the end plates. They sit at X −35 / C+35 and Z ±32, symmetric about the module middle, so the turned module fits too. They clear the pod flange (needs Z > 22 at X −30) and the tensioner anchor (Z ≤ 16). The module plates' 15 mm corner radius may need to shrink there. To pull a module: undo its 4 corner joints → slide it out sideways (the pod slides along inside the box).
+- **Collision check:** clean.
+
+## D030 – Pitch confirmed: 8.0 mm
+- **Status:** Accepted (user test print, 2026-11-21)
+- **Result:** the 8.2 test pulley only fitted when forced; 8.0 fits (HTD 8M standard). Set in every part and assembly file; checked on disk.
+- **New values:** pulley tooth-land OD 77.6 mm, flange OD 84.6 mm. Axle spacing **C = 312.0 mm**. Module/track length ≈ 420 mm. Hull plane Z −53.8. Frame plates 402 mm long. Deck rails 390 mm.
+- **Placements now parametric:** in TM-ASM (idler, road wheels) and RV-00 (C, hull plane, left module), so a future belt-value change moves everything.
+- **STLs ready:** TM-02 drive pulley v2.0, TM-03 idler v1.0 (both p8.0 z31, print ×2 halves each per module). Frame plates wait for the corner-joint holes (D029).
+
+## D031 – Spring-loaded brush units: reuse the drive front cap on a sliding carriage
+- **Status:** Accepted (2026-11-21), BR-02 v1.0 + layout in RV-00
+- **Decision per brush:**
+  - Motor tube (Ø50 pipe, ~100 mm) + **the same front cap TM-14** (2× 608, seal, 8 mm stub shaft), turned to point at the hull.
+  - The cap bolts to a **carriage plate BR-02** (120 × 74 × 6, the same Ø30.3 locating hole and 4× countersunk M4 pattern as the frame plate).
+  - The carriage slides on **2 vertical 8 mm 316 rods** (X = C/2 ± 50, under the deck bridges). The bore is 8.4 in 20 mm printed bosses (plain bushing).
+  - Compression springs on the rods, between the carriage bosses and the bridges, push the brush toward the hull. A collar or nut on each rod end is the bottom stop.
+  - The brush's 1/4" hex shank goes into a hex socket coupler on the stub shaft. 27 mm free between the cap's wet face and the brush top.
+- **Layout changes:** brushes moved to **Y ±77** (at ±70 the cap flange would hit the electronics tube). Thrusters to **X 43 / C−43** to stay clear of the brushes. Nominal carriage height Z 15 (`carr_z`).
+- **Commonality:** 4 identical motor pods per rover (2 drive + 2 brush), only the motor speed differs.
+- **Collision check:** clean.
+- **To do:** rod top clamps on the bridges (BR-03), spring choice (rate / travel ~15 mm), hex coupler source, brush motor speed.
+
+## D032 – Closed box with an HDPE top plate (variant A). Supersedes the 2020 deck in D027/D029
+- **Status:** Accepted (user, 2026-11-21), layout in RV-00
+- **Structure:** a closed box made of the two module inner plates (Z ±40), two printed end plates (320 × 80 × 6) and a **top plate of 8 mm HDPE** (402 × 332) resting on the inner plates at Z 40–48. The belts stay uncovered: the top run rises to Z +54, above the plate. Joined with angle brackets along the edges (to design).
+- **Why (user):** easy to print and build, very rigid: the top plate takes torsion as a skin, not a few rails. Removes all 2020 profile and the aluminium/stainless corrosion issue. HDPE: marine-proof, jigsaw-cut, density 0.95 (slightly buoyant).
+- **Top plate holes:** 2× thruster Ø99 (thrusters mounted through it, blowing up through the plate), 2× brush shaft Ø20, 4× guide rod Ø8.2, hull camera Ø30 at X = C−60 (nothing below it).
+- **Brush units flipped above the plate:**
+  - The guide rods stand up from the plate (Z 40–105).
+  - The carriage (BR-02, unchanged) rides above it at Z 62 nominal. **The top plate is the bottom stop**, giving 7 mm of drop.
+  - The springs sit on the rods above the carriage bosses, under collars at the rod tops.
+  - The stub shaft reaches ~74 mm from the cap's wet face down through the plate to the brush coupler.
+  - The whole unit is serviceable from the top.
+- **Electronics tube** sits on top of the plate (Z 48–123). The hull camera looks down through the Ø30 hole.
+- **Height:** hull plane −54 → brush pod tops +174 (shorten the brush tubes if the motor allows). Foam fills around on top.
+- **Collision check:** clean.
+
+## D033 – Box joints: end plates with ears and a top lip, plus top clips. Module fastening
+- **Status:** Accepted (2026-11-21). RV-01 v1.0, RV-06 v1.0, TM-05 v0.4
+- **End plate RV-01** (one part, used front and rear, the front one turned 180°): 320 × 80 × 6 with
+  - 4 **ears** (16 × 6 × 10) at Z 30–40 / −40…−30, lying flat on the module inner plates. They avoid the pod flange (needs Z > 29 at X −23) and the tensioner anchor.
+  - A **top lip** (14 × 6 along the top edge) that the HDPE top plate bolts to: 4× M4 at X −32 / C+32, Y ±40, ±120.
+  - 2 lightening windows (110 × 36).
+- **Top clip RV-06** (×4): L-bracket 30 long. Its vertical leg is bolted to the inner plate at (C/2 ± 35, Z 27), in the gaps between the windows. Its horizontal leg sits under the top plate and is bolted through it at Y ±147.
+- **Module inner plate TM-05 v0.4:** 6 countersunk M4 from the track side, heads flush (the belt passes within ~1 mm): ears at (−31 / C+31, Z ±35), clips at (C/2 ± 35, Z 27). All symmetric about the module middle → the turned module fits.
+- **Module removal:** 6 nuts per module (4 ears + 2 clips), reached from underneath (the box is open toward the hull). Use M4 A4 wing nuts or knurled nuts for tool-free removal. Then slide the module out sideways (plus unplug its cable).
+- **Collision check:** clean. All holes line up (checked positions in RV-00).
+
+## D034 – One central thruster, 24 V, neutral buoyancy. Supersedes the thruster pair in D024/D026
+- **Status:** Accepted (user, 2026-11-21), layout in RV-00 (the two-thruster version is kept as `cad/RV-00_rover-layout_2thrusters.sc.bak`)
+- **Decision:**
+  - **One ApisQueen U5** at the rover centre (C/2, 0), raised to Z +5…+101, so its inlet is ~59 mm off the hull and it clears the brushes even at their full 15 mm rise. It blows away from the hull through a Ø99 hole in the top plate.
+  - Brushes moved to **Y ±87** (they clear the module plates by 9.5 mm).
+  - The electronics tube moved **crosswise to the front** of the top plate (X = C+5), with the hull camera hole under it.
+- **Power: stay at 24 V** (user). **Buoyancy: neutral** (user).
+- **Correction to the earlier estimate (rover-concept force/power):** the old target of 80–100 N with ~120 W of thruster power was inconsistent. By U5 scaling (7 kgf at 800 W, thrust ∝ P^2/3), one U5 gives ~22 N at 150 W, ~36 N at 300 W, ~50 N at 500 W. Revised realistic need ≈ 50 N (2 brush springs ~15 N each + traction margin); the user expects the thrust to be fine. Verify in water.
+- **Consequences:** at 24 V, thruster current can reach ~20 A. Size the tether power conductors generously (≥ 2.5 mm², preferably 4 mm², for ~20 m) and set the ESC/current limit to what the tether and supply can deliver. A single thruster's torque is unbalanced; the tracks' grip on the hull resists it.
+
+## D035 – Printed ribbed top strip instead of the HDPE top plate. Supersedes the plate in D032
+- **Status:** Accepted (user idea, 2026-11-21). RV-03 v1.0. The full-plate layout is kept as `cad/RV-00_rover-layout_fullplate.sc.bak`
+- **Decision:** a printed strip across the middle, between the modules: 140 × 332 × 6 mm with **two 20 mm ribs** underneath, running inner plate to inner plate (X = C/2 ± 67). It rests on the inner plates' top edges (Z 40) and bolts down with the 4 existing top clips (RV-06). Fits the Prusa XL; print top face down.
+- **Built in:** thruster hole Ø99 (centre), 2 brush-shaft holes Ø20 (Y ±87), **4 guide-rod sockets** (Ø18 × 12 below the strip, rod hole 8.0) — **replaces the separate rod foot BR-03**.
+- **Structure:** a ladder frame (2 end plates of 80 mm + ribbed middle beam + module plates) instead of a closed box. Somewhat less torsionally stiff than a full skin; add a second strip if it flexes.
+- **Electronics tube** moves onto the **front end plate's top lip** (X = C+32, Z 40–115), held by saddles on the lip's 4 bolt holes. It overhangs the front by ~25 mm, so the hull camera looks down just ahead of the rover. The rear end plate's lip holes are free (tether strain relief, foam).
+- **Brush carriages:** nominal Z 60 (top_t 6), still 7 mm of drop onto the strip.
+- **No HDPE sheet needed.** Collision check: clean.
+
+## D036 – L-shaped end plates with a shelf; ready-made IP68 electronics box. Supersedes the acrylic tube (D028/D035)
+- **Status:** Accepted (user idea, 2026-11-21). RV-01 v2.0
+- **End plate RV-01 v2.0** (still one part, front and rear): adds a **shelf** 127 × 332 × 6 at Z 40–46, level with the top strip, resting on the module plates' top edges. 3 lightening windows. With the strip, the top is now almost closed again (4 mm gaps), so it's stiffer than the ladder frame of D035. Prints shelf-down on the XL with no overhangs. 329 cm³ solid each. The old lip bolt holes were removed (the shelf is integral).
+- **Electronics:** a **ready-made IP68 polycarbonate box with a clear lid**, ~200 × 100 × 75 mm (candidates: RS PRO ZP200 200×100×75 IP68 transparent lid; Hammond 1554 series clear lid). It stands **on its side on the front shelf, lid facing forward**, X 280–355, Z 46–146.
+  - Cameras behind the lid: one looking forward, one tilted ~45° down to see the hull just ahead of the rover (over the front end plate).
+  - White LEDs behind the lid too, baffled to avoid glare.
+- **Risk:** IP68 depth is manufacturer-specific and not stated for these. **Pressure-test the box at 2 m** (paper towel inside) before trusting it. Use IP68 cable glands, few penetrations, and a desiccant bag.
+- **Rear shelf** (X −45…82) is free: tether strain relief, thruster ESC (if not inside the box), foam.
+- **Collision check:** clean.
+
+## D037 – Raised top strip; carriages hang below it; splice clips
+- **Status:** Accepted (user, 2026-11-21). RV-03 v2.0, RV-06 v2.0, BR-02 v1.1
+- **Strip RV-03 v2.0:** plate raised to Z 60–66. Legs at both ends (140 × 6 × 20) stand on the module plates' top edges. Ribs Z 40–60. Holes: brush tube Ø56 ×2, thruster Ø99. Rod bushings Ø18 × 12 on top (bore 8.4, sliding). 321 cm³.
+- **Brush units:** the carriage is back down at Z 15 (cap wet face 15.5, 27 mm to the brush top). **Rods are fixed in the carriage** (BR-02 v1.1, bore 8.0, press/epoxy) and slide up through the strip bushings. Springs sit on the rods between the carriage bosses (Z 28) and the strip underside (Z 60): 32 mm nominal, 17 mm at full 15 mm rise. A collar on each rod top above the bushing is the bottom stop (7 mm drop). Rod ~84 mm.
+- **Splice clip RV-06 v2.0:** 30 × 6 × 40 plate on the inner plate's inboard face, M4 at Z 27 (module plate, existing hole) and Z 50 (strip leg).
+- **Collision check:** clean. Superseded STLs (RV-03 v1.0, RV-06 v1.0, BR-02 v1.0) moved to `cad/archive/`.
+
+## D038 – Buoyancy budget v1: ~1.0–1.4 kg to float off, foam mainly on the rear shelf
+- **Status:** Estimate (2026-11-21), details in `docs/buoyancy.md`
+- **Result:** net ≈ +1.04 kg (50 % infill) to +1.36 kg (solid prints) in seawater. The electronics box gives ~0.64 kg of lift at the front; stainless is the biggest sinker (~0.8 kg).
+- **Decision:** 1.1–1.4 L of closed-cell foam (XPS or PVC), mostly as a ~120 × 300 × 30 mm block on the **rear shelf** (balances the box at the front), plus strapped trim pieces. Weigh the parts and trim in a tub.
+
+## D039 – Merge the brackets: fewer parts (user: keep the part count low)
+- **Status:** Accepted (user, 2026-11-21)
+- **Splice clips RV-06 (×4) removed → merged into the top strip RV-03 v3.0:** each end leg gets a lip (140 × 6 × 20, Z 20–40) down the inboard face of the module plate, bolted through the existing hole at (C/2 ± 35, Z 27). The upper leg holes are gone. 355 cm³.
+- **Tensioner anchor TM-04B (×2) removed → merged into the inner plate TM-05 v0.5:** block 12 × 14 × 32 at X C+24…C+36 on the inboard face (prints standing up from the flat plate). Its 2 countersunk anchor holes are gone.
+- **Bug fixed with it:** the pull screw's head used to sit on the anchor's outer face, only 3 mm from the end plate (added later), so it couldn't be fitted or turned. Now **reversed**: head on the slider's inner face (reachable from inside the box), through the slider (TM-04A v1.1, through-hole Ø5.5 at Z +10, nut slot removed), into a **captive M5 nut pocket** in the merged anchor (open at the top). Raised to Z +10 to clear the idler axle hole. End plates RV-01 v2.1 get **Ø7 holes at Y ±153, Z 10** so the screw tip can pass at high tension.
+- **Result:** −6 printed parts and −12 screws per rover. Collision check clean. Superseded STLs are in `cad/archive/`.
+
+## D040 – Mirrored track modules (left = mirror of right). Supersedes D022
+- **Status:** Accepted (user, 2026-11-22)
+- **Decision:** the left module is a true mirror, so **both drives and motor pods are at the rear**. The pods end 48 mm apart in the middle (Y ±24); no collision.
+- **Left-hand parts:** `TM-05L_inner-frame-L.sc` and `TM-07L_outer-frame-L.sc` (mirrored bodies, labels re-engraved so they read correctly). Assembly `TM-ASM-L_track-module-L.sc`.
+- **Still shared left/right:** pulleys, road wheels, slider, pod caps, end plates, top strip, all hardware. The cost is 2 extra printed part designs; a spare module is now side-specific.
+
+## D041 – Belt tension adjusted from outside through the front end plate
+- **Status:** Accepted (user: screws not reachable, 2026-11-22)
+- **Decision:** the M5 tension screw now enters **from the front**:
+  - The head sits in a counterbore (Ø9.5 × 6) in the anchor built into the inner plate (TM-05/05L v0.6).
+  - The screw passes the gap into a **captive nut in the slider** (TM-04A v1.2, pocket 5.0 × 8.3 AF, deep enough for the corners).
+  - The front end plate has **Ø10 Allen-key access holes at Y ±153, Z 10** (RV-01 v2.3), in line with both screws.
+  - Turning the screw pulls the slider and idler forward and tensions the belt.
+- **Screw:** M5×35 socket head A4.
+
+## D042 – All hardware modelled in the assemblies
+- **Status:** Done (user request, 2026-11-22). Standard parts from SolidCraft's library (ISO screws, nuts, 608 bearings), plus simple bodies for the tubes, seals, shafts, springs, collars and couplers. Generated by `cad/scripts/_hw_*.json`.
+- **Per module (TM-ASM / TM-ASM-L):** 4 road-wheel M8×60 + nuts + 10×1 spacer tubes; idler M8×80 + nut + 2× 608 + spacer; drive shaft (with D-flat) + seal + 3× 608 (cap ×2, outer plate ×1); 6× M3×30 + nuts (pulley halves); 4× M4×16 countersunk + nuts (cap); M5×35 + nut (tension).
+- **Rover (RV-00):** 12× M4×16 countersunk + nuts (end-plate ears 8, strip lips 4); per brush unit: 4× M4×16 + nuts, 2× 608, seal, shaft, hex coupler, 2 springs, 2 rod collars.
+- **End plate v2.3:** the old top lip was removed. It clashed with the upper ear bolts and was redundant (the shelf replaced it).
+- **Known small overlap:** library M4 countersunk heads are Ø8.96 vs Ø8.8 countersinks, so heads sit ~0.1 mm proud. Harmless.
+- **Collision check:** clean apart from the intended fits (shaft in coupler, track model vs pulley teeth).
+
+## D043 – Thruster mount: one printed clamp collar on the top strip
+- **Status:** Done (2026-11-22). RV-08 v1.1, top strip RV-03 v3.2
+- **Clamp RV-08:** a ring Ø97.5 bore (`thr_d` 97 + 0.5) × 20 tall, 6 mm wall, sitting on the strip (Z 66–86).
+  - 4 diagonal pads bolt to the strip with **M4×16 + nuts** at r = 60 mm (45°). Diagonal, so they clear the brush-tube holes and rod bushings.
+  - A **split with lugs and one M4×20 + nut** clamps the ring around the thruster housing.
+- **Strip v3.2:** 4 × Ø4.5 holes at r = 60.
+- **Fixes during fitting:** the bolt heads touched the ring at r = 58, so the bolts moved to r = 60. The clamp nut grazed the ring, so the screw moved +1.5 mm and the lugs lengthened to 14 mm.
+- **To measure on arrival:** the U5 housing diameter and the clamping height. `thr_d` updates the bore.
+- **Collision check (thruster area):** clean.
+
+## D044 – Electronics architecture: Pi 5 + Pico, Ethernet tether, 24 V
+- **Status:** Accepted (2026-11-22), details in `electronics.md`
+- **Pi 5:** cameras (MediaMTX RTSP), network, I²C sensors, safety supervisor, telemetry.
+- **Pico (RP2040):** motor PWM, encoders, ESC pulse, LED dimming, leak and fault inputs. Its own 300 ms command watchdog plus a hardware WDT, so the rover stops even if the Pi crashes.
+- **Link:** UDP JSON over the Ethernet tether (control 5600 at 20 Hz, telemetry 5601 at 10 Hz). Pi↔Pico: USB serial line protocol.
+
+## D045 – Motor drivers: 4× Pololu DRV8874 (PH/EN mode)
+- 4.5–37 V, 2.1 A continuous / 6 A peak, current-sense output to the Pico ADC, small enough for the IP68 box. One per motor (2 drive, 2 brush). A shared nSLEEP line acts as the hardware kill for all four.
+
+## D046 – Safety layers
+- **Ground app:** disarms on gamepad loss / quit; arming only with the thrust trigger released.
+- **Rover service:** 0.5 s link timeout → stop. Leak / driver fault → stop, latched until the operator disarms. Thrust ramp-up limit. Bus-current limiter (default 18 A) scales the thrust.
+- **Pico:** 300 ms command watchdog → motors asleep + ESC neutral; hardware WDT 1 s.
+- **Hardware:** fuses per branch, ground-station E-stop cuts tether power, RCD on mains.
+
+## D047 – Ground station: IP65 hinged box + external IP65 PSU, laptop as the UI
+- Rose Mini-Polyglas 300 × 250 × 170 (or similar): main switch, breaker, E-stop + relay, V/A meter, tether power + RJ45 bulkheads. Mean Well HEP-600-24 (fanless, IP65) outside the box. Laptop runs `ground_station.py` with a gamepad. A battery option is listed.
+
+## D048 – Software
+- Python 3 on the Pi and laptop, MicroPython on the Pico. Code in `software/`, 25 unit tests (protocol, firmware logic, supervisor, mapping) passing, plus a live loopback smoke test (the service stays in failsafe without a Pico).
+- **Not yet verified on hardware:** pin-level behaviour, encoder direction, ESC direction, sensor drivers. See the bench checklist in `software/README.md`.

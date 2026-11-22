@@ -1,0 +1,17 @@
+[Unit]
+Description=Hull rover onboard service (control, safety, telemetry)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=rover
+WorkingDirectory=/opt/hull-rover/software
+ExecStart=/usr/bin/python3 -m rover.rover_service --serial /dev/ttyACM0
+Restart=always
+RestartSec=1
+# Stop the motors immediately if the service is stopped
+KillSignal=SIGTERM
+TimeoutStopSec=3
+
+[Install]
+WantedBy=multi-user.target
