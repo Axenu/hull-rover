@@ -1,0 +1,1767 @@
+{
+ "commands": [
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 R x-31 z35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 R x-31 z35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     -31,
+     154,
+     35
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Ear screw M4x10 R x-31 z35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     -31,
+     160,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_R_x-31_z35_insert",
+    "name": "Ear_screw_M4x10_R_x-31_z35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     -31,
+     159,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_R_x-31_z35_insert"
+    ],
+    "name": "Ear_screw_M4x10_R_x-31_z35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 R x-31 z-35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 R x-31 z-35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     -31,
+     154,
+     -35
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Ear screw M4x10 R x-31 z-35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     -31,
+     160,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_R_x-31_z-35_insert",
+    "name": "Ear_screw_M4x10_R_x-31_z-35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     -31,
+     159,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_R_x-31_z-35_insert"
+    ],
+    "name": "Ear_screw_M4x10_R_x-31_z-35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 R x343 z35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 R x343 z35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     343,
+     154,
+     35
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Ear screw M4x10 R x343 z35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     343,
+     160,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_R_x343_z35_insert",
+    "name": "Ear_screw_M4x10_R_x343_z35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     343,
+     159,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_R_x343_z35_insert"
+    ],
+    "name": "Ear_screw_M4x10_R_x343_z35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 R x343 z-35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 R x343 z-35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     343,
+     154,
+     -35
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Ear screw M4x10 R x343 z-35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     343,
+     160,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_R_x343_z-35_insert",
+    "name": "Ear_screw_M4x10_R_x343_z-35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     343,
+     159,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_R_x343_z-35_insert"
+    ],
+    "name": "Ear_screw_M4x10_R_x343_z-35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip bolt M4x16 R x121"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip nut M4 R x121"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     121,
+     154,
+     27
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Strip lip screw M4x10 R x121"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     121,
+     160,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Strip_lip_screw_M4x10_R_x121_insert",
+    "name": "Strip_lip_screw_M4x10_R_x121_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     121,
+     159,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Strip_lip_screw_M4x10_R_x121_insert"
+    ],
+    "name": "Strip_lip_screw_M4x10_R_x121_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip bolt M4x16 R x191"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip nut M4 R x191"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     191,
+     154,
+     27
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Strip lip screw M4x10 R x191"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     191,
+     160,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Strip_lip_screw_M4x10_R_x191_insert",
+    "name": "Strip_lip_screw_M4x10_R_x191_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     191,
+     159,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Strip_lip_screw_M4x10_R_x191_insert"
+    ],
+    "name": "Strip_lip_screw_M4x10_R_x191_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 R1"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 R1"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     172.5,
+     115.5788,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 R1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     172.5,
+     115.5788,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_R1",
+    "name": "BrushCapInsert_R1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     172.5,
+     115.5788,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_R1"
+    ],
+    "name": "BrushCapInsert_R1Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 R2"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 R2"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     134.787,
+     108.213,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 R2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     134.787,
+     108.213,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_R2",
+    "name": "BrushCapInsert_R2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     134.787,
+     108.213,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_R2"
+    ],
+    "name": "BrushCapInsert_R2Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 R3"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 R3"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     134.787,
+     65.787,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 R3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     134.787,
+     65.787,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_R3",
+    "name": "BrushCapInsert_R3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     134.787,
+     65.787,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_R3"
+    ],
+    "name": "BrushCapInsert_R3Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 R4"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 R4"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     172.5,
+     58.4212,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 R4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     172.5,
+     58.4212,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_R4",
+    "name": "BrushCapInsert_R4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     172.5,
+     58.4212,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_R4"
+    ],
+    "name": "BrushCapInsert_R4Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 L x-31 z35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 L x-31 z35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     -31,
+     -154,
+     35
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Ear screw M4x10 L x-31 z35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     -31,
+     -164,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_L_x-31_z35_insert",
+    "name": "Ear_screw_M4x10_L_x-31_z35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     -31,
+     -165,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_L_x-31_z35_insert"
+    ],
+    "name": "Ear_screw_M4x10_L_x-31_z35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 L x-31 z-35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 L x-31 z-35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     -31,
+     -154,
+     -35
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Ear screw M4x10 L x-31 z-35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     -31,
+     -164,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_L_x-31_z-35_insert",
+    "name": "Ear_screw_M4x10_L_x-31_z-35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     -31,
+     -165,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_L_x-31_z-35_insert"
+    ],
+    "name": "Ear_screw_M4x10_L_x-31_z-35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 L x343 z35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 L x343 z35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     343,
+     -154,
+     35
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Ear screw M4x10 L x343 z35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     343,
+     -164,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_L_x343_z35_insert",
+    "name": "Ear_screw_M4x10_L_x343_z35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     343,
+     -165,
+     35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_L_x343_z35_insert"
+    ],
+    "name": "Ear_screw_M4x10_L_x343_z35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear bolt M4x16 L x343 z-35"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Ear nut M4 L x343 z-35"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     343,
+     -154,
+     -35
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Ear screw M4x10 L x343 z-35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     343,
+     -164,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ear_screw_M4x10_L_x343_z-35_insert",
+    "name": "Ear_screw_M4x10_L_x343_z-35_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     343,
+     -165,
+     -35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Ear_screw_M4x10_L_x343_z-35_insert"
+    ],
+    "name": "Ear_screw_M4x10_L_x343_z-35_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip bolt M4x16 L x121"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip nut M4 L x121"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     121,
+     -154,
+     27
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Strip lip screw M4x10 L x121"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     121,
+     -164,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Strip_lip_screw_M4x10_L_x121_insert",
+    "name": "Strip_lip_screw_M4x10_L_x121_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     121,
+     -165,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Strip_lip_screw_M4x10_L_x121_insert"
+    ],
+    "name": "Strip_lip_screw_M4x10_L_x121_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip bolt M4x16 L x191"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Strip lip nut M4 L x191"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     191,
+     -154,
+     27
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Strip lip screw M4x10 L x191"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     191,
+     -164,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Strip_lip_screw_M4x10_L_x191_insert",
+    "name": "Strip_lip_screw_M4x10_L_x191_insert"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     191,
+     -165,
+     27
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "Strip_lip_screw_M4x10_L_x191_insert"
+    ],
+    "name": "Strip_lip_screw_M4x10_L_x191_insertBore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 L1"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 L1"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     172.5,
+     -115.5788,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 L1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     172.5,
+     -115.5788,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_L1",
+    "name": "BrushCapInsert_L1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     172.5,
+     -115.5788,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_L1"
+    ],
+    "name": "BrushCapInsert_L1Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 L2"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 L2"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     134.787,
+     -108.213,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 L2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     134.787,
+     -108.213,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_L2",
+    "name": "BrushCapInsert_L2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     134.787,
+     -108.213,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_L2"
+    ],
+    "name": "BrushCapInsert_L2Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 L3"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 L3"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     134.787,
+     -65.787,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 L3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     134.787,
+     -65.787,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_L3",
+    "name": "BrushCapInsert_L3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     134.787,
+     -65.787,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_L3"
+    ],
+    "name": "BrushCapInsert_L3Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap bolt M4x16 L4"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Brush cap nut M4 L4"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     172.5,
+     -58.4212,
+     27
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Brush cap screw M4x10 L4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     172.5,
+     -58.4212,
+     17
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "BrushCapInsert_L4",
+    "name": "BrushCapInsert_L4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     172.5,
+     -58.4212,
+     16
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "BrushCapInsert_L4"
+    ],
+    "name": "BrushCapInsert_L4Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp bolt M4x16 #1"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp nut M4 #1"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     198.426,
+     42.426,
+     72
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Thruster clamp screw M4x10 #1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     198.426,
+     42.426,
+     62
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "ThrClampInsert1",
+    "name": "ThrClampInsert1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     198.426,
+     42.426,
+     61
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "ThrClampInsert1"
+    ],
+    "name": "ThrClampInsert1Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp bolt M4x16 #2"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp nut M4 #2"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     113.574,
+     42.426,
+     72
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Thruster clamp screw M4x10 #2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     113.574,
+     42.426,
+     62
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "ThrClampInsert2",
+    "name": "ThrClampInsert2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     113.574,
+     42.426,
+     61
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "ThrClampInsert2"
+    ],
+    "name": "ThrClampInsert2Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp bolt M4x16 #3"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp nut M4 #3"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     113.574,
+     -42.426,
+     72
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Thruster clamp screw M4x10 #3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     113.574,
+     -42.426,
+     62
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "ThrClampInsert3",
+    "name": "ThrClampInsert3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     113.574,
+     -42.426,
+     61
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "ThrClampInsert3"
+    ],
+    "name": "ThrClampInsert3Bore"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp bolt M4x16 #4"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Thruster clamp nut M4 #4"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     198.426,
+     -42.426,
+     72
+    ],
+    "direction": [
+     0,
+     0,
+     1
+    ],
+    "name": "Thruster clamp screw M4x10 #4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     198.426,
+     -42.426,
+     62
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "new",
+    "body_name": "ThrClampInsert4",
+    "name": "ThrClampInsert4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     198.426,
+     -42.426,
+     61
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "ThrClampInsert4"
+    ],
+    "name": "ThrClampInsert4Bore"
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "Thruster clamp screw nut M4:1",
+    "translate": [
+     0,
+     3,
+     0
+    ]
+   }
+  }
+ ]
+}

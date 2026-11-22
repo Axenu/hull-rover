@@ -386,3 +386,24 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Top strip:** the brush tube holes move +7 mm in X (v3.3). The carriages use `pod_dir` = +1 (offset toward +X); set it to −1 to flip.
 - **Collision check:** RV-00, TM-ASM and TM-ASM-L show only the known overlaps (the simplified track, countersunk heads 0.1 mm proud, the shaft inside the coupler).
 - **Assumed, measure on arrival:** the encoder adds 15 mm to the motor (`enc_len`), the mounting-hole angle (`mh_ang`), and the coupler size.
+
+## D052 – No plastic in the clamp paths; single-tool joints (captive heads/nuts, heat-set inserts)
+- **Status:** Accepted (user request, 2026-11-22). TM-02 v2.1, TM-03 v1.1, TM-04A v1.3, TM-05/05L v0.8, BR-02 v1.3, RV-03 v3.4, RV-08 v1.2. TM-ASM, TM-ASM-L and RV-00 hardware updated (`cad/scripts/_hw_v2_*.json`).
+- **Pulley halves (squish):** each M3 bolt now runs inside a **stainless sleeve Ø5 × 0.9 wall, 26.8 mm long** in a Ø5.2 hole. The halves clamp metal-to-metal; the plastic sees ≤ 0.2 mm squeeze. The sleeves also act as dowels between the halves. The **nuts sit in hex pockets** (5.7 AF × 3), so one 2.5 mm hex key does the job; the halves are still identical. The old Ø6.5 counterbores let the nuts spin and no wrench fitted inside them.
+- **Drive pulley is no longer clamped axially.** It rides on the D-flat with ~1 mm side clearance between the plates. The shaft is located by its bearings instead:
+  - **Inward:** an M8 washer + nyloc on the outer-plate 608 inner race.
+  - **Outward:** the coupler pushed against the rear cap 608 inner race.
+  - So the M8 nut no longer crushes the pulley. TM-13: 104.1 mm.
+- **Idler stack:** 2× 8×14×1 shim washers close the 1 mm gaps between the bearing races and the plates. A **10×1 stainless sleeve (11 mm)** goes through the slider. The M8 clamps plate–shim–race–spacer–race–shim–plate–sleeve–nut, metal all the way except the two plates. **The M8 nut is captive** in a hex pocket in the slider (13.2 AF × 2.8).
+  - The left module uses the same slider turned 180° about Z. Its M5 tension nut then sits at the back, so the left tension screw is **M5×40** (right: M5×35).
+- **Road wheels:** the M8 bolt heads sit in hex pockets in the inner plate (13.2 AF × 3, inboard face). One 13 mm wrench on the outer nut removes a wheel or the outer plate.
+- **Heat-set inserts (M4, short: Ø5.6 × 4 mm) instead of countersunk screws + nuts**, at:
+  - **Inner plate TM-05/05L:** pod cap (4), end-plate ears (4), strip lips (2).
+  - **Brush carriage BR-02:** 4.
+  - **Top strip RV-03:** 4 for the thruster clamp.
+  - All screws are then **M4×10 socket head from the reachable side**. Pods and modules come off from inside the rover with one 3 mm hex key, with no nuts to lose and no access needed inside the track loop.
+  - The old countersinks stay as harmless cones.
+- **Thruster clamp screw:** M4 nut captive in a hex pocket in one lug.
+- **Tools after this change:** 2.5 mm key (pulleys), 3 mm key (all M4), 4 mm key (M5 tension), 13 mm wrench (M8 axles, drive nut).
+- **Inserts in seawater:** brass works but slowly dezincifies. Use stainless heat-set inserts if you can get them, or check the brass ones each season.
+- **Collision check:** TM-ASM, TM-ASM-L and RV-00 are clean apart from the simplified track (and 0.006 mm³ of rounding).

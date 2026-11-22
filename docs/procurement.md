@@ -111,3 +111,14 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | P2 | M3 × 6 screws (A2/A4) for the gearbox face | 12 | 3 per motor, through the cage disc |
 | P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 2 × 143.5 + 2 × 125 mm (~0.6 m) | Pod tubes, offset 7 mm from the shaft |
 | P4 | O-rings for the Ø46.4 bore, 2 per cap end | 8 + rear caps | Size them on the measured tube |
+
+## Clamp sleeves, shims and inserts (D052)
+| # | Part | Qty (rover) | Notes |
+|---|---|---|---|
+| H1 | Stainless tube **Ø5 × 0.9 (ID 3.2)** or M3 round spacer OD 5, cut to **26.8 mm** | 12 | Pulley-half compression sleeves (3 per pulley, 4 pulleys) |
+| H2 | Shim washer **DIN 988 8×14×1**, A2/A4 | 4 | Idler races ↔ plates |
+| H3 | 10×1 316 tube cut to **11 mm** | 2 | Slider sleeve (same stock as the road-wheel tubes) |
+| H4 | **M4 heat-set inserts, short (L 4, Ø5.6 hole)**, stainless preferred | 32 | Plates 20, carriages 8, strip 4 |
+| H5 | M4×10 socket head A4 | 32 | Replaces the M4×16 countersunk + nuts |
+| H6 | M8 washer 8.4×16×1.6 A4 + **M8 nyloc A4** | 2 + 2 | Drive shaft ends (TM-13 needs an M8 thread on the outer end) |
+| H7 | M5×40 socket head A4 | 1 | Left tension screw (right stays M5×35) |

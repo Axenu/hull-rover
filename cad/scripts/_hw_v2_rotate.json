@@ -1,0 +1,191 @@
+{
+ "commands": [
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #1:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     59.2844,
+     0,
+     -22.9844
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #2:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     123.7615,
+     0,
+     -22.9844
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #3:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     188.2385,
+     0,
+     -22.9844
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #4:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     252.7156,
+     0,
+     -22.9844
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "Idler axle nut M8:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     312,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "drive pulley nut M3 #1:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     16,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "drive pulley nut M3 #2:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     -8,
+     0,
+     13.856
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "drive pulley nut M3 #3:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     -8,
+     0,
+     -13.856
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "idler pulley nut M3 #1:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     328,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "idler pulley nut M3 #2:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     304,
+     0,
+     13.856
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "idler pulley nut M3 #3:1",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "30 deg",
+    "origin": [
+     304,
+     0,
+     -13.856
+    ]
+   }
+  }
+ ]
+}

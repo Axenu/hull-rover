@@ -1,0 +1,816 @@
+{
+ "commands": [
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap bolt M4x16 countersunk #1"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap nut M4 #1"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap bolt M4x16 countersunk #2"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap nut M4 #2"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap bolt M4x16 countersunk #3"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap nut M4 #3"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap bolt M4x16 countersunk #4"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "Cap nut M4 #4"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     -21.213,
+     29.5,
+     21.213
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Cap screw M4x10 #1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     -21.213,
+     19.5,
+     21.213
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "CapInsert1",
+    "name": "CapInsert1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     -21.213,
+     18.5,
+     21.213
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CapInsert1"
+    ],
+    "name": "CapInsert1Bore"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     -21.213,
+     29.5,
+     -21.213
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Cap screw M4x10 #2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     -21.213,
+     19.5,
+     -21.213
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "CapInsert2",
+    "name": "CapInsert2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     -21.213,
+     18.5,
+     -21.213
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CapInsert2"
+    ],
+    "name": "CapInsert2Bore"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     16.5,
+     29.5,
+     28.5788
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Cap screw M4x10 #3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     16.5,
+     19.5,
+     28.5788
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "CapInsert3",
+    "name": "CapInsert3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     16.5,
+     18.5,
+     28.5788
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CapInsert3"
+    ],
+    "name": "CapInsert3Bore"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "socket_head_cap_screw",
+    "size": "M4",
+    "length": 10,
+    "point": [
+     16.5,
+     29.5,
+     -28.5788
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "name": "Cap screw M4x10 #4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.6,
+    "height": 4,
+    "base": [
+     16.5,
+     19.5,
+     -28.5788
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "CapInsert4",
+    "name": "CapInsert4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 4.0,
+    "height": 6,
+    "base": [
+     16.5,
+     18.5,
+     -28.5788
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "CapInsert4"
+    ],
+    "name": "CapInsert4Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 26.8,
+    "base": [
+     16,
+     -13.4,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "DriveSleeve1",
+    "name": "DriveSleeve1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.2,
+    "height": 28.8,
+    "base": [
+     16,
+     -14.4,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "DriveSleeve1"
+    ],
+    "name": "DriveSleeve1Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 26.8,
+    "base": [
+     -8,
+     -13.4,
+     13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "DriveSleeve2",
+    "name": "DriveSleeve2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.2,
+    "height": 28.8,
+    "base": [
+     -8,
+     -14.4,
+     13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "DriveSleeve2"
+    ],
+    "name": "DriveSleeve2Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 26.8,
+    "base": [
+     -8,
+     -13.4,
+     -13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "DriveSleeve3",
+    "name": "DriveSleeve3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.2,
+    "height": 28.8,
+    "base": [
+     -8,
+     -14.4,
+     -13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "DriveSleeve3"
+    ],
+    "name": "DriveSleeve3Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 26.8,
+    "base": [
+     328,
+     -13.4,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "IdlerSleeve1",
+    "name": "IdlerSleeve1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.2,
+    "height": 28.8,
+    "base": [
+     328,
+     -14.4,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "IdlerSleeve1"
+    ],
+    "name": "IdlerSleeve1Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 26.8,
+    "base": [
+     304,
+     -13.4,
+     13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "IdlerSleeve2",
+    "name": "IdlerSleeve2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.2,
+    "height": 28.8,
+    "base": [
+     304,
+     -14.4,
+     13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "IdlerSleeve2"
+    ],
+    "name": "IdlerSleeve2Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5.0,
+    "height": 26.8,
+    "base": [
+     304,
+     -13.4,
+     -13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "IdlerSleeve3",
+    "name": "IdlerSleeve3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 3.2,
+    "height": 28.8,
+    "base": [
+     304,
+     -14.4,
+     -13.856
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "IdlerSleeve3"
+    ],
+    "name": "IdlerSleeve3Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14.0,
+    "height": 1.0,
+    "base": [
+     312,
+     -17.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "IdlerShimOut",
+    "name": "IdlerShimOut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.2,
+    "height": 3.0,
+    "base": [
+     312,
+     -18.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "IdlerShimOut"
+    ],
+    "name": "IdlerShimOutBore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14.0,
+    "height": 1.0,
+    "base": [
+     312,
+     16.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "IdlerShimIn",
+    "name": "IdlerShimIn"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.2,
+    "height": 3.0,
+    "base": [
+     312,
+     15.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "IdlerShimIn"
+    ],
+    "name": "IdlerShimInBore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 10.0,
+    "height": 11.0,
+    "base": [
+     312,
+     23.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "SliderSleeve",
+    "name": "SliderSleeve"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.2,
+    "height": 13.0,
+    "base": [
+     312,
+     22.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "SliderSleeve"
+    ],
+    "name": "SliderSleeveBore"
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "Idler axle nut M8:1",
+    "translate": [
+     0,
+     -2.8,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #1:1",
+    "translate": [
+     0,
+     -3,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #2:1",
+    "translate": [
+     0,
+     -3,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #3:1",
+    "translate": [
+     0,
+     -3,
+     0
+    ]
+   }
+  },
+  {
+   "command": "occurrence.move",
+   "params": {
+    "occurrence": "RW axle bolt M8x60 #4:1",
+    "translate": [
+     0,
+     -3,
+     0
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "DriveShaftRef",
+    "set": {
+     "base": [
+      0,
+      -36.1,
+      0
+     ],
+     "height": "104.1"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16.0,
+    "height": 1.6,
+    "base": [
+     0,
+     -27.1,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "DriveEndWasher",
+    "name": "DriveEndWasher"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 8.4,
+    "height": 3.6,
+    "base": [
+     0,
+     -28.1,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "cut",
+    "targets": [
+     "DriveEndWasher"
+    ],
+    "name": "DriveEndWasherBore"
+   }
+  },
+  {
+   "command": "parts.insert",
+   "params": {
+    "family": "hex_nut",
+    "size": "M8",
+    "point": [
+     0,
+     -27.1,
+     0
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "name": "Drive shaft nyloc nut M8"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": "REF_Coupler",
+    "set": {
+     "base": [
+      0,
+      55,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}
