@@ -434,3 +434,95 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
   - Measure the real `enc_len`, `mh_ang`, coupler, and tube ID.
 - **Build sheet:** `docs/build-TM.md`.
 
+
+## D054 – Printed spine ties the plates together; road-wheel pins instead of M8 bolts; square inner-plate top; two tension screws
+- **Status:** Accepted (user, 2026-12-02). TM-07/07L v0.2, TM-05/05L v0.9, TM-04A v1.4, RV-01 v2.4. TM-ASM, TM-ASM-L, RV-00 and TS-ASM updated. Collision checks clean (only the known overlaps: simplified track on the pulley teeth, shaft in the reference coupler, 0.006 mm³ of insert rounding).
+- **Why (user):** the plates are printed, so a raised feature can hold them together instead of relying only on the axles. Fewer bolts, if possible. Separately: the inboard plate should be square at the top to fit the rest of the rover, and the slider should have a screw above and one below the axle so it stays square.
+- **Spine on the outer plate TM-07 (v0.2):**
+  - It sits inside the track loop, in the free space between the pulleys, the wheel tops and the tooth tips of the top run.
+  - **Top rail and bottom rail:** 3 mm thick, 35 mm tall (the plate gap), X 50…258. The top rail sits at Z +27…30 (5 mm under the tooth tips), the bottom rail at Z −7…−4 (4 mm above the wheels).
+  - **3 screw posts:** Ø12 with a 3 mm web between the rails, at (53, +11), (156, −4) and (256, +11). They clear the drive flange by ≥ 5 mm and the idler flange by ≥ 2.9 mm at full slack.
+  - Every spine solid is extruded from the outboard face, so it fills any plate window it crosses. **The plate prints outboard face down with no supports.**
+  - The 2 mm boss for the 608 is gone so the outboard face is flat. The 608 sits in a 5 mm pocket (1 mm lip on the track side) and stands 2 mm proud. It sits in the same place as before, so the washer and collar don't change.
+  - The plates now act as a box beam. That fixes the flatwise bending from D021 by shape, not only through the axles.
+  - The outer plate is ~55 cm³ heavier (≈ 70 g PETG).
+- **Fastening:**
+  - **3× M4×10** go through Ø8 counterbores (37 mm deep, 4 mm floor) into **heat-set inserts in the inner plate's track face**. All are reached from outboard with a 3 mm key.
+  - The 4 M8×60 bolts, 4 nuts and 4 spacer tubes are gone.
+  - The idler M8×80 stays; it also locks the slider.
+  - **Track change:** 3× M4 + idler bolt + shaft collar.
+- **Road-wheel pins:**
+  - Each wheel runs on a **10×1 316 tube, 42.5 mm long**, in Ø10.2 × 4 blind pockets in both plates (fit E1 on TS-02).
+  - The pins are also the 4 dowels that locate the outer plate. Before, the plate could shift ±0.2 mm in the Ø8.4 bolt holes.
+  - The hex head pockets in the inner plate are gone, and the outboard face no longer has road-wheel holes.
+- **Net hardware per module:** −4 M8×60, −4 M8 nuts, −8 washers; +3 M4×10, +3 inserts, +1 M5 screw + nut. Underwater that is ≈ 100 g more net lift per module (steel out, PETG in).
+- **Inner plate TM-05/05L (v0.9):**
+  - **Top corners square** (bottom corners keep r15).
+  - Pin pockets.
+  - 3 spine inserts (Ø5.6 × 4, from the track face) with Ø4.5 holes through for the screw tip.
+  - A **second pull-screw hole + head counterbore at Z −10** in the anchor.
+- **Slider TM-04A (v1.4):** second M5 through-hole and captive-nut slot at Z −10, open at the bottom. Two M5 screws (above and below the axle) pull it evenly, so it can't twist in the slot.
+  - Right: 2× M5×35. Left: 2× M5×40 (slider turned 180°, nuts at the back).
+- **End plate RV-01 (v2.4):** second Ø10 key-access hole at Y ±153, Z −10.
+- **Fit to check on the first print:**
+  - The spine height is printed (35.0), and so is the idler stack's metal (shim + 608 + 19 mm spacer + 608 + shim = 35.0). A few tenths of mismatch only flexes the outer plate near the idler.
+  - If the plates rock or the idler clamp feels spongy, set `sp_h` ±0.2.
+
+## D055 – Module located in the end plates by a printed key; shelf seats on the square top edge
+- **Status:** Accepted (user, 2026-12-02). RV-01 v2.4 and TM-05/05L v0.9 (same versions as D054, nothing printed yet). RV-00, TM-ASM, TM-ASM-L and TS-ASM refreshed. Clearance check: no overlaps around the end plates.
+- **Why:** the module was positioned only by the 4 ear screws and 2 lip screws in Ø4.5 clearance holes, so it could slide ±0.25 mm along the rover in each end plate. Printed geometry can take that job, as the spine does inside the module (D054).
+- **How the module now sits in each end plate:**
+  - **Z:** the end-plate shelf rests on the inner plate's top edge (Z 40). The top corners are square since D054, so the shelf bears over its full length, X −45…82 (rear) and 230…357 (front). The r15 corners used to leave the first 15 mm unsupported.
+  - **Y:** the end plate's side edge and ears bear on the inboard face.
+  - **X (new):** a **key 6 × 5.2 × 4 mm** under the shelf at each side drops into a **6.3 × 4.2 mm notch in the inner plate's top edge**, through the plate's thickness.
+- **Clearances:** the key has 0.15 mm side play in the notch. Its bottom stops 0.2 mm short of the notch floor, so the shelf, not the key, carries the plate.
+- **Positions:**
+  - End plate: `key_x` = 0, so each module gets notches at X 0 (rear plate) and X 312 = C (front plate, the same part turned 180°).
+  - Both notch positions are clear of inserts, holes and labels; the plate volumes match the hand calculation exactly.
+- **Printing:** both features print without supports. The keys grow up from the shelf (the end plate prints shelf down). The notches are a profile cut in the flat-printed plate.
+- **Assembly:** lower each end plate onto the modules so the keys drop into the notches, then fit the ear and lip screws. The screws now only clamp; they don't position.
+- **If the fit is off:** change `notch_w` in TM-05/05L (6.3 now). Make it tighter if the module rattles, or wider if the key needs force.
+
+## D056 – Module comes off as one unit: 2 screws from above; the top strip screws to the shelves
+- **Status:** Accepted (user, 2026-12-02). TM-05/05L v1.0, RV-01 v2.5, RV-03 v3.5 (nothing printed yet). TM-ASM, TM-ASM-L, TS-ASM and RV-00 refreshed. Supersedes the ear and lip screws in D039/D052/D055. Closes TM-08.
+- **Why:** removing a module needed 6 M4 screws, all driven from inside the rover. The rear ear screws sat in a 21 mm gap beside the motor pods, and the brush pod left only ~50 mm of driver room to the lip screws. The top strip also hung on the modules' lip screws, so taking a module off loosened the strip.
+- **Module → end plates (2 screws per module):**
+  - **Lock boss** on the inner plate's inboard face at each end, where the top ear was: 15.7 × 6 × 10 mm, X −38.7…−23 and 335…350.7 (0.3 mm short of the end plate), Z 30…40. A vertical M4 insert sits in its top face at X −31 / 343, centred on the plate's inboard face, with 3.2 mm walls.
+  - **M4×12 from above** through a Ø4.5 hole in the end-plate shelf. Driver access is straight down and nothing above the shelf is in the way (checked with rays in RV-00).
+  - The keys (D055) still locate X, and the shelf locates Z. The top ears and their screws are gone.
+  - **Bottom ears keep their M4×10 screw** (horizontal, into an insert in the inner plate's inboard face at Z −35; user, 2026-12-02). With only the top screws, an outward push at the bottom of the track (skid-steer turning) tipped the module about the plate's top outer edge, and the lock screws sat 6 mm from that edge (≈ 15× leverage, ~400 N per insert at 50 N side load). The bottom screw sits 75 mm below the lock screw, so the pair resists that tipping with a long lever again.
+  - Bottom-screw access: from underneath the rover. The space below each screw is open up to the shelf, so a 3 mm L-key or ball-end key goes in from below. The line along the screw axis is clear for 300 mm towards the rover centre.
+- **Top strip → shelves (4 screws, independent of the modules):**
+  - 4 tabs (26 × 16 × 6) run out from the strip's end ribs onto the shelves at X 74 / 238, Y ±120. Each takes an M4×10 into an insert in the shelf.
+  - The lips stay as screwless guides on the plate's inboard face. Their 4 screw holes are gone, and so are the 2 lip inserts per inner plate.
+  - The legs now stop 0.3 mm above the module's top edge (`leg_gap`), so the strip is held by the tabs alone, and the module slides out under it without rubbing.
+- **Checks (RV-00):**
+  - Interference: no overlaps apart from the known 0.01 mm³ insert rounding.
+  - The right module moved +200 mm outward: clear of everything.
+  - The right module was found sitting 3 mm inboard in RV-00, left over from the slide test. It is now back at Y 183.5.
+- **Hardware per rover:**
+  - −8 M4×10 and −8 inserts (top ears and lips).
+  - +4 M4×12 and +4 inserts (lock).
+  - +8 M4×10 and +4 inserts (strip tabs).
+- **Remove a module:** unplug the motor cable, take out 2 screws from above and 2 from below (bottom ears), slide it out sideways.
+- **Open:**
+  - The motor cable still runs through a gland into the box. A panel connector on TM-10 is needed to make removal tool-free on the electrical side (TM-12, R2).
+  - The rear-shelf foam block (`buoyancy.md`) must notch around the 2 strip tabs (X 66…82, Y ±112…128) and the lock screw heads.
+
+## D057 – Print-support gussets, slide-in lead-ins and insert-mouth chamfers
+- **Status:** Accepted (user, 2026-12-02). RV-01 v2.5, RV-03 v3.5, TM-05/05L v1.0 (same versions as D056, still unprinted); BR-02 v1.4 and RV-09A v1.1 (insert mouths only). TM-ASM, TM-ASM-L, TS-ASM and RV-00 refreshed. Interference check: no overlaps beyond the known 0.01 mm³ insert rounding.
+- **End-plate bottom ears (RV-01): 45° gusset, 12 × 12 mm** from the wall to the ear's top face (`gus`).
+  - The end plate prints shelf-down, which puts the bottom ears at the top of the print as 16 mm overhangs with nothing under them. D036's "no overhangs" missed this.
+  - With the gusset the ear is self-supporting; only its last 4 mm overhangs. The gusset also stiffens the ear root, which now carries the module's anti-tip load (D056).
+  - Clearances: about 3 mm to the motor-pod flange (r37) at the rear, and about 2 mm to the tensioner anchor at the front. The tension-screw key path and slide-out are not affected.
+- **Strip tabs (RV-03): two 45° cheeks per tab, 2 mm thick, 14 mm high** (`chk_t`, `chk_h`), at the tab's side edges.
+  - The strip prints top face down (now written in `parts.md`), so each tab was a 20 mm overhang.
+  - The cheeks rise from the strip plate. The tab prints as a 12 mm bridge between them; only the last 6 mm overhangs.
+  - The screw head and the straight-down key access stay clear (3 mm each side).
+- **Slide-in lead-ins:**
+  - 1 mm chamfer on the vertical edges of the key notches in TM-05/05L, on the inboard face (the side that meets the key first).
+  - 0.5 mm on the leading vertical edges of the keys in RV-01.
+  - 0.8 mm on the shelf's outer bottom edge, so the plate's top edge and the lock boss start under the shelf without catching.
+- **Insert mouths: 0.5 mm × 45° on every heat-set insert hole.**
+  - Parts: TM-05/05L (11 each), RV-01 (2), RV-03 (4), BR-02 (4), RV-09A (4 × M3).
+  - The chamfer helps the insert start straight and gives the displaced plastic somewhere to go, so the face stays flat.

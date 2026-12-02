@@ -24,7 +24,7 @@ Status: **proposal, nothing ordered yet**. Prices are rough (Nov 2026). Check se
 | 2h | White LED modules (12–24 V or with driver) | 2 | D028 |
 | 2i | **Hammond 1554U2GYCL** polycarbonate box, clear lid, 200 × 120 × 90.5, IP68 / NEMA 6P (D049) | 1 | Electronics. The inner steel panel 1554UPL is NOT needed (the printed RV-09A replaces it). Spare gasket 1554UGASKET. Pressure-test at 2 m first |
 | 2i2 | IP68 cable glands (M12/M16, nylon) + desiccant bags | ~8 + pack | Motor ×4, thruster, LEDs, tether |
-| 2k | **Box joints (D033)**, A4: 12× M4×16 DIN 7991 countersunk + 12× M4 wing/knurled nuts (4 end-plate ears + 2 strip lips per module, D039) | 1 set | Module bolts countersunk from the track side |
+| 2k | ~~Box joints (D033)~~ | – | Replaced by inserts + M4×10 (D052), then by 2 lock screws from above + 2 bottom-ear screws per module (D056): items H4, H5, H5b |
 | 2k2 | 8 mm shaft collars, stainless | 4 (+2) | Spring stops at the brush guide-rod tops (D032) |
 | 3 | Radial shaft seal **8×22×7 NBR**, double lip | 6 | On the 8 mm stub shaft in the pod's front cap (D014), 1–2 per module + spares. Same outer size as a 608, so it shares the pocket size |
 | 3b | **Shaft coupling 6 mm → 8 mm** (aluminium, rigid or jaw type) | 3 | Inside the dry pod: motor shaft → stub shaft |
@@ -35,11 +35,11 @@ Status: **proposal, nothing ordered yet**. Prices are rough (Nov 2026). Check se
 | 8 | S608-2RS stainless bearings | 14 | 22×8×7 (D008). 2 per idler, 2 per pod front cap, 1 in the outer plate, + spares |
 | 9 | 8 mm 316 stainless rod, 1 m | 1 | Axles |
 | 10 | A4 (316) stainless screw/nut assortment M3/M4/M5 | 1 | Never plain steel |
-| 10a | **M8×60 DIN 933 A4** + M8 A4 wing nut + 2 washers | 4 per module | Road wheel axles through both plates; heads inboard, wing nut outboard (D021) |
-| 10a2 | **316 stainless tube 10×1 mm** (ID 8) | 1 m | Cut 35 mm sleeves: road wheel bearing surface + plate spacer, 4 per module |
+| 10a | ~~M8×60 DIN 933 A4 + wing nut + washers~~ | 0 | Dropped (D054): the road wheels run on pins, the plates are held by the printed spine + 3× M4 |
+| 10a2 | **316 stainless tube 10×1 mm** (ID 8) | 1 m | Cut **42.5 mm road-wheel pins**, 4 per module (D054), + 11 mm slider sleeves |
 | 10b | **M8×80 DIN 931 A4** + M8 A4 wing nut + washers | 1 per module | Idler axle through slider, inner plate, idler and outer plate (D021). Bearings on the shank |
 | 10b2 | Shim washers DIN 988 8×14×1.0 A4 | 4 per module | Between the idler bearing inner races and the plates (1 mm gaps) |
-| 10c | M5×35 A4 socket head + M5 nut | 1 per module | Tension screw from the front, nut captive in the slider (D041) |
+| 10c | M5×35 A4 socket head + M5 nut | 2 (right module) | Tension screws from the front, above and below the axle, nuts captive in the slider (D041, D054) |
 | 10e | M4×16 DIN 7991 A4 (countersunk) + nuts | 4 per module | Pod front cap (TM-14) to the frame |
 | 10f | M3×30 A4 socket head + M3 nuts | 6 per module | Pulley half bolts (drive 3 + idler 3) |
 | 10g | M4×16 + M4×20 A4 socket head + 5 M4 nuts | 4 + 1 | Thruster clamp (D043) |
@@ -121,10 +121,11 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | H1 | Stainless tube **Ø5 × 0.9 (ID 3.2)** or M3 round spacer OD 5, cut to **26.8 mm** | 12 | Pulley-half compression sleeves (3 per pulley, 4 pulleys) |
 | H2 | Shim washer **DIN 988 8×14×1**, A2/A4 | 4 | Idler races ↔ plates |
 | H3 | 10×1 316 tube cut to **11 mm** | 2 | Slider sleeve (same stock as the road-wheel tubes) |
-| H4 | **M4 heat-set inserts, short (L 4, Ø5.6 hole)**, stainless preferred | 32 | Plates 20, carriages 8, strip 4 |
-| H5 | M4×10 socket head A4 | 32 | Replaces the M4×16 countersunk + nuts |
+| H4 | **M4 heat-set inserts, short (L 4, Ø5.6 hole)**, stainless preferred | 38 | Inner plates 22 (per module: 4 pod cap, 2 module lock, 2 bottom ear, 3 spine; D054, D056), end-plate shelves 4 (strip tabs, D056), carriages 8, strip 4 |
+| H5 | M4×10 socket head A4 | 38 | Pod caps 8, bottom ears 4, spine 6 (D054), strip tabs 8 (D056), carriages 8, thruster clamp 4 |
+| H5b | **M4×12 socket head A4** | 4 | Module lock screws, from above through the end-plate shelf (2 per module, D056) |
 | H6 | M8 washer 8.4×16×1.6 A4 + **shaft collar Ø8, stainless (DIN 705 A, Ø16×8)** | 2 + 2 | Drive shaft outer ends (D053: replaces thread + nyloc, so the drive shafts need no M8 die) |
-| H7 | M5×40 socket head A4 | 1 | Left tension screw (right stays M5×35) |
+| H7 | M5×40 socket head A4 + M5 nut | 2 | Left tension screws (right: 2× M5×35, item 10c) |
 
 ## Bench test fixture (D053, one module)
 | # | Part | Qty | Notes |

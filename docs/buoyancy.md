@@ -25,4 +25,4 @@ Printed parts flood (water fills the infill), so only their actual plastic count
 ## To do
 - Weigh the real parts as they arrive and update this table.
 - First wet test: float it in a tub, trim to neutral, check that it hangs level (pitch/roll).
-- Add the foam block to RV-00 (rear shelf, Z 46–76).
+- Add the foam block to RV-00 (rear shelf, Z 46–76). Notch it around the 2 strip tabs (X 66…82, Y ±112…128) and the module lock screws at X −31, Y ±160 (D056).
