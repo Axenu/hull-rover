@@ -8,3 +8,5 @@ __pycache__/
 land-test-log.csv
 # SolidCraft lock files
 .~*.lock
+# Print-ready copies of STLs (generated from cad/)
+print/
