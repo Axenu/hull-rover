@@ -537,3 +537,13 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Printing:** TM-14 stands on the open cage end (use a brim) with supports under the flange only. TM-16 prints flat with no supports.
 - **Hardware per pod:** −3 M3×6. Added: 3 M3×8 socket, 3 M3×8 countersunk and 3 M3 inserts.
 - **Checked:** the counterbores at ±150° nick the boss hole by 0.2 mm (harmless). The insert holes clear the counterbores by ≥ 2.5 mm. The countersunk heads sit ≈ 0.1 mm under the cage surface, inside the 0.4 mm tube clearance.
+
+## D059 – TM-14 without the spigot, so it prints flange-down with no supports. TM-14 v3.1
+- **Status:** Accepted (user, 2026-12-28). TM-14 v3.1. Same assembly caveat as D058 (TM-ASM, TM-ASM-L, RV-00 and the 3D model still show the old cap).
+- **Why:** with the Ø29.8 × 5.5 spigot on the flange face, every orientation needs supports: under the flange ring, or under the flange's 21 mm overhang in the cage-down orientation.
+- **Change:**
+  - The spigot is gone. The flange face is flat, and it is the bed face: the body and cage grow straight up. The only overhangs are the 1.5 mm plate lip, the 4 mm bearing shoulder, the O-ring groove walls and the window tops, all short bridges.
+  - The seal + front 608 pocket (Ø22.10 × 14) now starts at the flange face (`wet_y` = `plate_in_y`), 5.5 mm deeper than before: Y −23.5…−37.5. The shoulder between the bearings is 10.5 mm instead of 16. The rear 608, the stub shaft, the coupler and the motor do not move, so TM-13 and the pod lengths stay as they are.
+  - Bearing span in the cap: 17.5 mm between bearing centres (was 23). The outer-plate 608 carries the pulley-side load, so this is fine.
+- **Centring:** the spigot centred the cap in TM-05's Ø30.3 hole. Now the drive shaft does it. The 4 M4s stay finger-tight until the shaft runs through the outer-plate 608 and both cap bearings and spins freely, then they are tightened (build-TM.md steps 4 and 10). The Ø4.5 flange holes allow ±0.25 mm. TM-05/05L are unchanged; the Ø30.3 hole is now just a clearance in front of the seal.
+- **Volume:** 66.5 cm³ (v3.0: 69.5).

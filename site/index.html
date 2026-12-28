@@ -259,7 +259,7 @@ const PARTS = {
   2:  ["M4 heat-set insert, short (Ø5.6 × 4)", "H4", "4", "bought", "Pod-cap screws, into the inner plate's inboard face."],
   3:  ["Shaft seal 8×22×7, NBR double lip", "TM-11", "1", "bought", "Into the front pocket of the pod cap, lip toward the pulley."],
   4:  ["Bearing 608-2RS, stainless (front)", "TM-15", "1", "bought", "Front pocket of the pod cap, behind the seal."],
-  5:  ["Pod front cap + motor cage, with TM-16 motor plate", "TM-14 v3.0 + TM-16", "1 + 1", "printed", "Print files 03 + 03b. 100 % infill, 5 perimeters. The plate sits in the back of the cage (D058)."],
+  5:  ["Pod front cap + motor cage, with TM-16 motor plate", "TM-14 v3.1 + TM-16", "1 + 1", "printed", "Print files 03 + 03b, no supports (cap flange-down). 100 % infill, 5 perimeters. The plate sits in the back of the cage (D058)."],
   6:  ["M4×10 socket head, A4", "H5", "4", "bought", "Cap flange to plate inserts, from the pod side."],
   7:  ["Bearing 608-2RS, stainless (rear)", "TM-15", "1", "bought", "Rear pocket, pressed in through the cage windows."],
   8:  ["Shaft coupler 6 → 8 mm, clamp type", "P1", "1", "bought", "Ø ≤ 18, L ≤ 23. Clamp hubs, not set screws."],
@@ -429,7 +429,7 @@ const STEPS = [
   { phase: "Motor pod (sheet 2)", items: [
     ["Pod front cap: press the seal (lip toward the pulley side), then the front 608, into the front pocket. Press the rear 608 into the rear pocket.", [3,4,7,5]],
     ["Heat-set 3 M3 inserts into the motor plate rim. On the bench, bolt the gearmotor to the plate with 3× M3×8. Fit the coupler on the motor shaft; don't tighten it yet. Slide motor + plate into the back of the cage until it stops, line up the inserts with the holes and fit 3× M3×8 countersunk.", [9,8]],
-    ["Cap to plate: spigot into the Ø30.3 hole, 4× M4×10 into the inserts from the pod side.", [6,2]],
+    ["Cap to plate: flange flat on the plate, 4× M4×10 into the inserts from the pod side, finger-tight only. The shaft centres the cap; tighten the bolts once the shaft spins freely.", [6,2]],
   ]},
   { phase: "Drive line and running gear", items: [
     ["Slide the drive shaft in from the track side, through the seal and both bearings into the coupler. The filed flat points to the pulley end.", [22]],

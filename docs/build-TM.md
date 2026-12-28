@@ -12,7 +12,7 @@ Print the two small test parts first. They catch a wrong fit before you spend fi
 |---|---|---|---|---|---|
 | 1 | **TS-02 fit coupon** | `TS-02_fit-coupon_v1.0.stl` | 1 | Flat, labels up | Table in §2 |
 | 2 | **TM-10 pod rear cap** | `TM-10_pod-rear-cap_v1.0.stl` | 1 | End face (label) on the bed, axis vertical | O-ring + tube fit, §2 |
-| 3 | TM-14 pod front cap + motor cage | `TM-14_pod-front-cap_v3.0.stl` | 1 | Standing on the open cage end (brim), supports under the flange only | 608 + seal press in by hand/vise |
+| 3 | TM-14 pod front cap + motor cage | `TM-14_pod-front-cap_v3.1.stl` | 1 | **Flange face on the bed, no supports** (D059) | 608 + seal press in by hand/vise |
 | 3b | TM-16 motor plate | `TM-16_motor-plate_v1.0.stl` | 1 | Flat, motor face down (counterbores up), no supports | Slides into the cage bore with no rock; gearbox boss goes through |
 | 4 | TM-02 drive pulley half | `TM-02_drive-pulley_p8.0-z31_v2.1.stl` | 2 | Flange on the bed (axis vertical) | Shaft slides in with no rock |
 | 5 | TM-03 idler pulley half | `TM-03_idler-pulley_p8.0-z31_v1.1.stl` | 2 | Flange on the bed | 608 press fit |
@@ -31,7 +31,7 @@ Print the two small test parts first. They catch a wrong fit before you spend fi
   - **100 % infill**, 5 perimeters, slow outer wall.
   - They are pressure parts: porous FDM walls leak at 2 m.
   - The O-ring grooves sit around the vertical print axis, so the sealing surface comes out smooth and round.
-- **Supports:** none except under the TM-14 flange (paint enforcers there). The 1.5 mm lip inside the cage prints without support.
+- **Supports:** none. TM-14 prints flange-down (D059); the 1.5 mm lip in the cage and the 4 mm bearing shoulder print as short bridges.
 - **Elephant's foot:** compensate it in the slicer (≈ 0.2 mm). Otherwise the 608 pockets on the bed face come out tight.
 
 ## 2. Fit checks (TS-02 coupon and the rear cap)
@@ -104,7 +104,7 @@ Every size here comes from one parameter in the part files. If one is off, tell 
    - Slide motor + plate into the back of the cage until the plate stops on the lip. Turn it until the 3 inserts show in the cage holes; only one way lets the shaft line up.
    - 3× M3×8 countersunk through the cage wall into the inserts. The heads sit flush, so the tube still slides over.
    - **Motor out later:** tube off, 3 screws, pull the motor + plate out backwards. The cap stays on the plate.
-4. **Cap to plate:** spigot into the Ø30.3 hole, 4× M4×10 into the inserts from the pod side.
+4. **Cap to plate:** flange flat against the plate (the seal faces the Ø30.3 hole), 4× M4×10 into the inserts from the pod side, **finger-tight only**. The cap has no spigot any more (D059): the shaft centres it in step 10.
 5. **Drive shaft:**
    - Slide it in from the track side: through the seal and both bearings, into the coupler. The filed flat points to the pulley end.
    - Don't tighten the coupler yet.
@@ -124,6 +124,7 @@ Every size here comes from one parameter in the part files. If one is off, tell 
     - Through the cage windows, slide the coupler along the motor shaft until it touches the rear 608 inner race. Tighten its motor-side clamp.
     - Fit the washer and collar on the outer end and set the collar against the washer with ~0.1 mm end play.
     - Tighten the coupler's shaft-side clamp.
+    - Turn the shaft by hand: it must spin freely through all three 608s. Then tighten the 4 cap bolts in a cross pattern and check it still spins freely.
     - The shaft is now held outward by the coupler and inward by the collar.
 11. **Pod tube:**
     - Grease the O-rings and push the tube over TM-14 until it touches the flange.
