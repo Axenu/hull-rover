@@ -19,7 +19,7 @@
 | TM-08 | Module-to-chassis mount | Designed | – | **Done in RV-01 + TM-05 (D056)** | 2× M4×12 from above (shelf → lock boss) + 2× M4×10 through the bottom ears per module; keys locate. The module slides out sideways as one unit |
 | TM-09 | Drive gearmotor | Bought | – | **Bought, 24 V** (D009, D050) | JGB37-520 24 V with Hall encoder, ~30 rpm (ratio 270); a ~60 rpm one for comparison |
 | TM-10 | Motor pod: tube + **rear cap** | Bought + designed | PVC tube Ø50×1.8 + FDM cap | **v1.0, STL ready** (D053) | `cad/TM-10_pod-rear-cap.sc`. Tube **135.5 mm**. Cap: 14 mm O-ring spigot (40×3), Ø50 × 16 rim, radial **M12×1.5 gland** thread pointing +X, 2 tube pilot holes. Print end-face down, 100 % infill. Same part left/right |
-| TM-14 | Pod front cap + motor cage | Designed | FDM | **v2.1, STL ready** (D051, D053: 2 tube pilot holes) | `cad/TM-14_pod-front-cap.sc`. Eccentric pod (tube 7 mm off the shaft). 2× 608 + 8×22×7 seal, Ø29.8 spigot, Ø74 flange with 4× M4 (2 at r30/±135°, 2 at r33/±60°). Merged motor cage: 32 mm with coupler windows, disc with Ø14 boss hole + 6× M3 on Ø31. Prints standing on the disc, with supports under the flange. Same part for both drives and both brushes |
+| TM-14 | Pod front cap + motor cage | Designed | FDM | **v3.0, STL ready** (D051, D053: 2 tube pilot holes; D058: open cage, separate motor plate) | `cad/TM-14_pod-front-cap.sc`. Eccentric pod (tube 7 mm off the shaft). 2× 608 + 8×22×7 seal, Ø29.8 spigot, Ø74 flange with 4× M4 (2 at r30/±135°, 2 at r33/±60°). Merged motor cage: 36 mm, open at the back, coupler windows, 1.5 mm stop lip and 3 countersunk M3 holes for the TM-16 motor plate. Prints standing on the open cage end, with supports under the flange. Same part for both drives and both brushes |
 | TM-11 | Shaft seal | Bought | NBR | Proposed | 8×22×7 double lip on the stub shaft in the front cap (D014) |
 | TM-12 | Cable gland + connector | Bought | Nylon / – | Chosen: gland (D053) | M12×1.5 IP68 gland (3–6.5 mm cable) into TM-10's printed thread. **Open:** an IP68 panel connector on TM-10 so a module can come off without opening the box (R2, D056) |
 | TM-13 | Drive shaft | Made | 8 mm 316 rod | Not started | **103.6 mm** (D053): from 13 mm behind the pod cap (in a clamp-hub coupler) through the outer-plate 608 + washer + **shaft collar Ø16×8**. No thread. 0.5 mm flat over the outer ~56 mm (pulley + collar). The pulley floats on the flat between the plates |
@@ -35,6 +35,7 @@
 | BR-04 | Guide rods | Bought | 8 mm 316 rod | – | ~70 mm ×2 per unit (Z 40–105 + foot) |
 | BR-05 | Springs | Bought | Stainless | Not chosen | ID ≥ 8.5, ~15 mm travel |
 | BR-06 | Hex socket coupler 1/4" → 8 mm shaft | Bought | Steel/stainless | Not chosen | Brush shank to stub shaft |
+| TM-16 | Motor plate | Designed | FDM | **v1.0, STL ready** (D058) | `cad/TM-16_motor-plate.sc`. Ø39.2 × 8 disc, Ø14 boss hole, 6× M3 counterbored on Ø31 around the gearbox centre, 3 radial M3 heat-set inserts in the rim. The gearmotor bolts to it on the bench; it slides into the back of the TM-14 cage. Prints flat, no supports. One per pod (drives and brushes) |
 | BR-07 | Brush motor pod | – | – | – | Same as TM-10 + TM-14 (D031) |
 
 ## Body / rover (RV)

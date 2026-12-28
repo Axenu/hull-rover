@@ -12,7 +12,8 @@ Print the two small test parts first. They catch a wrong fit before you spend fi
 |---|---|---|---|---|---|
 | 1 | **TS-02 fit coupon** | `TS-02_fit-coupon_v1.0.stl` | 1 | Flat, labels up | Table in §2 |
 | 2 | **TM-10 pod rear cap** | `TM-10_pod-rear-cap_v1.0.stl` | 1 | End face (label) on the bed, axis vertical | O-ring + tube fit, §2 |
-| 3 | TM-14 pod front cap + motor cage | `TM-14_pod-front-cap_v2.1.stl` | 1 | Standing on the motor disc, supports under the flange only | 608 + seal press in by hand/vise |
+| 3 | TM-14 pod front cap + motor cage | `TM-14_pod-front-cap_v3.0.stl` | 1 | Standing on the open cage end (brim), supports under the flange only | 608 + seal press in by hand/vise |
+| 3b | TM-16 motor plate | `TM-16_motor-plate_v1.0.stl` | 1 | Flat, motor face down (counterbores up), no supports | Slides into the cage bore with no rock; gearbox boss goes through |
 | 4 | TM-02 drive pulley half | `TM-02_drive-pulley_p8.0-z31_v2.1.stl` | 2 | Flange on the bed (axis vertical) | Shaft slides in with no rock |
 | 5 | TM-03 idler pulley half | `TM-03_idler-pulley_p8.0-z31_v1.1.stl` | 2 | Flange on the bed | 608 press fit |
 | 6 | TM-06 road wheel | `TM-06_road-wheel_v1.1.stl` | 4 | Axis vertical | Turns freely on the 10×1 tube |
@@ -26,11 +27,11 @@ Print the two small test parts first. They catch a wrong fit before you spend fi
   - 0.2 mm layers
   - **4 perimeters**, 5 top/bottom layers
   - 40 % gyroid infill
-- **Pod caps TM-14 and TM-10:**
+- **Pod caps TM-14 and TM-10, motor plate TM-16:**
   - **100 % infill**, 5 perimeters, slow outer wall.
   - They are pressure parts: porous FDM walls leak at 2 m.
   - The O-ring grooves sit around the vertical print axis, so the sealing surface comes out smooth and round.
-- **Supports:** none except under the TM-14 flange.
+- **Supports:** none except under the TM-14 flange (paint enforcers there). The 1.5 mm lip inside the cage prints without support.
 - **Elephant's foot:** compensate it in the slicer (≈ 0.2 mm). Otherwise the 608 pockets on the bed face come out tight.
 
 ## 2. Fit checks (TS-02 coupon and the rear cap)
@@ -74,7 +75,8 @@ Every size here comes from one parameter in the part files. If one is off, tell 
 | M5×35 SHCS A4 + M5 nut | **2** | Tension screws (right), above and below the idler axle |
 | **M4 heat-set inserts** (short, Ø5.6 × 4) | 11 | Inner plate: 4 cap + 2 bottom ear (inboard face), **2 lock (top of the bosses, from above)**, 3 spine (track face). Fit all now |
 | M4×10 SHCS A4 | 4 + 3 | Pod cap → plate; outer plate spine → inner plate |
-| M3×6 screws | 3 | Motor gearbox → cage disc (`mh_ang` 30° assumed: the 3 holes next to the shaft side) |
+| M3×8 SHCS A4 | 3 | Motor gearbox → TM-16 plate (`mh_ang` 30° assumed: the 3 holes next to the shaft side) |
+| M3×8 DIN 7991 A4 (countersunk) + **M3 heat-set inserts** (Ø4 × 5.7) | 3 + 3 | TM-16 plate → TM-14 cage, radial (D058). Inserts go into the plate rim |
 | M3 × 8 self-tapping (A2/A4) | 4 | Tube retention: 2 at the front cap, 2 at the rear cap (D053) |
 | **M12×1.5 IP68 cable gland** (3–6.5 mm cable) | 1 | Screws into TM-10's printed thread |
 | 6-core cable ~5 mm OD (PUR) | 2–3 m | Motor ± + encoder 4 wires |
@@ -96,8 +98,12 @@ Every size here comes from one parameter in the part files. If one is off, tell 
    - Join the halves and tighten the M3×30 with a 2.5 mm key until the sleeves clamp. The plastic must not squeeze.
 3. **Pod front cap TM-14:**
    - Press the seal (lip toward the pulley side), then the front 608, into the front pocket. Press the rear 608 into the rear pocket.
-   - Bolt the gearmotor to the cage disc with 3× M3×6.
-   - Fit the clamp coupler on the motor shaft.
+   - Heat-set the 3 M3 inserts into the rim of the motor plate TM-16.
+   - On the bench: bolt the gearmotor to TM-16 with 3× M3×8 (straight down into the counterbores, plain 2.5 mm key).
+   - Fit the clamp coupler on the motor shaft; don't tighten it.
+   - Slide motor + plate into the back of the cage until the plate stops on the lip. Turn it until the 3 inserts show in the cage holes; only one way lets the shaft line up.
+   - 3× M3×8 countersunk through the cage wall into the inserts. The heads sit flush, so the tube still slides over.
+   - **Motor out later:** tube off, 3 screws, pull the motor + plate out backwards. The cap stays on the plate.
 4. **Cap to plate:** spigot into the Ø30.3 hole, 4× M4×10 into the inserts from the pod side.
 5. **Drive shaft:**
    - Slide it in from the track side: through the seal and both bearings, into the coupler. The filed flat points to the pulley end.

@@ -526,3 +526,14 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Insert mouths: 0.5 mm × 45° on every heat-set insert hole.**
   - Parts: TM-05/05L (11 each), RV-01 (2), RV-03 (4), BR-02 (4), RV-09A (4 × M3).
   - The chamfer helps the insert start straight and gives the displaced plastic somewhere to go, so the face stays flat.
+
+## D058 – Motor plate: the gearmotor bolts to a separate plate, not to the cage. TM-14 v3.0, TM-16 v1.0
+- **Status:** Accepted (user, 2026-12-28). TM-14 v3.0, TM-16 v1.0 (new). TM-ASM, TM-ASM-L, RV-00 and the site's 3D model still show the v2.1 cap with its disc; refresh them on the next assembly pass.
+- **Why:** in v2.1 the 3 M3 screws go into the gearbox from inside the cage. The rear 608 body sits 32 mm in front of them, so no straight screwdriver reaches them, and the side windows only give an angled view. The motor could not be fitted.
+- **Change:**
+  - **TM-14:** the 4 mm disc is gone. The cage is 36 mm long (`cage_len`) and open at the back (Y −91, the old disc face). Inside it: a 1.5 × 1.5 mm stop lip at the plate's front face (`lip_w`, `lip_t`), and 3 countersunk M3 holes through the wall at Y −87, at 0°/120°/240° about the gearbox centre. The coupler windows are 25 mm long (Y −81…−56) so they stop before the lip.
+  - **TM-16 motor plate:** Ø39.2 × 8 (`mp_d`, `mp_t`; 0.2 mm radial clearance in the Ø39.6 bore), back face at Y −91, so the motor sits exactly where it did. It has a Ø14 boss hole on the drive axis and 6× Ø3.4 holes on Ø31 around the gearbox centre, counterbored Ø6.5 × 4, so M3×8 gets 4 mm of thread. 3 radial Ø4 × 6 insert holes in the rim, 0.5 mm mouth chamfers (D057).
+- **Assembly:** the motor bolts to the plate on the bench with full access. Motor + plate + coupler slide into the cage from the back, and 3 flush countersunk screws hold them. The motor can come out without unbolting the cap from the frame plate.
+- **Printing:** TM-14 stands on the open cage end (use a brim) with supports under the flange only. TM-16 prints flat with no supports.
+- **Hardware per pod:** −3 M3×6. Added: 3 M3×8 socket, 3 M3×8 countersunk and 3 M3 inserts.
+- **Checked:** the counterbores at ±150° nick the boss hole by 0.2 mm (harmless). The insert holes clear the counterbores by ≥ 2.5 mm. The countersunk heads sit ≈ 0.1 mm under the cage surface, inside the 0.4 mm tube clearance.

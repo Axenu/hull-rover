@@ -108,7 +108,8 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | # | Part | Qty | Notes |
 |---|---|---|---|
 | P1 | Shaft coupler **6 mm → 8 mm, clamp hubs (not set screws), OD ≤ 18 mm, length ≤ 23 mm** | 4 (+1) | Inside the TM-14 cage (2 drive + 2 brush). Holds the drive shaft outward (D053) |
-| P2 | M3 × 6 screws (A2/A4) for the gearbox face | 12 | 3 per motor, through the cage disc |
+| P2 | M3 × 8 socket screws (A2/A4) for the gearbox face | 12 (+4) | 3 per motor, through the TM-16 motor plate (D058) |
+| P2b | M3 × 8 DIN 7991 countersunk A2/A4 + **M3 heat-set inserts** (Ø4 × 5.7) | 12 + 12 (+4 each) | TM-16 plate to the TM-14 cage, 3 per pod, radial (D058) |
 | P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 2 × 135.5 + 2 × 125 mm (~0.55 m) | Pod tubes, offset 7 mm from the shaft |
 | P4 | O-ring 40×3 NBR for the Ø46.4 bore | 3 per pod (12) + spares | 2 on TM-14, 1 on TM-10 (D053). Re-check on the measured tube |
 | P5 | **M12×1.5 IP68 cable gland**, nylon, 3–6.5 mm cable | 4 (+1) | Screws into TM-10's printed thread (D053) |
