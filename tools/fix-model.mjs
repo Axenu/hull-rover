@@ -156,6 +156,14 @@ for (const p of find(/^M3×8 countersunk/)) {
   replace(p, [head, solid(2.75, 19.6, 21.1), solid(1.5, 14.6, 19.6)].map(g => g.applyMatrix4(z)), 'M3×5 socket head (plate to cage)'); log.push(p.group + ': M3×5 socket head');
 }
 
+/* ---- 5d. idler spacer from 10×1 tube (D062) ---- */
+for (const p of find(/^Idler spacer tube 8/)) {
+  const s = new THREE.Shape().absarc(0, 0, 5, 0, 2 * Math.PI); s.holes.push(new THREE.Path().absarc(0, 0, 4, 0, 2 * Math.PI, true));
+  const g = new THREE.ExtrudeGeometry(s, { depth: p.max[1] - p.min[1], bevelEnabled: false, curveSegments: 32 }).rotateX(-Math.PI / 2).translate(mid(p, 0), p.min[1], mid(p, 2));
+  addPart('Idler spacer tube 10×1 × 19', 'made', p.group, [g], matOf(find(/^Slider sleeve/, p.group)[0])); p.node.dispose();
+  log.push(p.group + ': 10×1 idler spacer');
+}
+
 /* ---- 6. brush pods: same inside as the drive pod (D031, D051). Drive frame -> brush frame ---- */
 parts = listParts(doc);
 if (!find(/gearmotor/, 'Brush units').length) {

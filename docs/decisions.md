@@ -568,3 +568,11 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Length:** M3×5. The insert hole is 6 mm deep, so an M3×6 can bottom out before its head seats.
 - **Already printed v3.1:** drill the 3 countersunk holes through to Ø5.5. No reprint needed.
 - **Key:** 2.5 mm, the same as the gearbox screws.
+
+## D062 – Idler spacer cut from the 10×1 tube instead of 8×12×19
+- **Status:** Accepted (user, 2026-12-29: 8×12 tube is hard to find).
+- **Change:** the spacer between the two idler bearings is 10×1 tube (OD 10, ID 8), still **19.0 mm** long. It is the same stock as the road-wheel pins and the slider sleeve, so one tube size covers all three: 200 mm per module.
+- **Why it works:** it bears on the inner races only. The slider sleeve in the same M8 stack is already 10×1. The pulley bore around it is Ø14, so nothing printed changes.
+- **Watch:** the wall is thinner (28 mm² instead of 63), so don't overtighten the M8.
+- **Kept:** the Ø5 clamp sleeves in the pulleys (D052). The user found tube.
+- **CAD:** TM-ASM, TM-ASM-L, and RV-00 through its links. `TM-ASM_exploded` and the exploded drawing still show Ø12.

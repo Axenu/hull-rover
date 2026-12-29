@@ -32,6 +32,11 @@
    "Deburr inside and out."
   ],
   [
+   "Idler spacer, 10×1 316 tube",
+   "2 × 19.0 mm",
+   "File the ends square. The length matters: it sets the gap between the bearings."
+  ],
+  [
    "Slider sleeve, 10×1 316 tube",
    "2 × 11 mm",
    ""
@@ -526,14 +531,15 @@
      "do": [
       "Turn the half over.",
       "Push the 3 sleeves into the small holes.",
-      "Stand the 19 mm spacer on the bearing, in the middle."
+      "Stand the 19 mm spacer (10×1 tube) on the bearing, centred on its hole."
      ],
      "warn": "Don't forget the spacer. Without it the axle bolt crushes the bearings, and it can't go in later.",
      "view": [
       0.5,
       1,
       0.6
-     ]
+     ],
+     "tip": "The hole in the pulley is wider than the spacer. The M8 bolt centres it later."
     },
     {
      "title": "Idler: outer half",

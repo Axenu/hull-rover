@@ -36,7 +36,7 @@ Status: **proposal, nothing ordered yet**. Prices are rough (Nov 2026). Check se
 | 9 | 8 mm 316 stainless rod, 1 m | 1 | Axles |
 | 10 | A4 (316) stainless screw/nut assortment M3/M4/M5 | 1 | Never plain steel |
 | 10a | ~~M8×60 DIN 933 A4 + wing nut + washers~~ | 0 | Dropped (D054): the road wheels run on pins, the plates are held by the printed spine + 3× M4 |
-| 10a2 | **316 stainless tube 10×1 mm** (ID 8) | 1 m | Cut **42.5 mm road-wheel pins**, 4 per module (D054), + 11 mm slider sleeves |
+| 10a2 | **316 stainless tube 10×1 mm** (ID 8) | 1 m | Cut **42.5 mm road-wheel pins**, 4 per module (D054), + 11 mm slider sleeves + 19 mm idler spacers (D062). 400 mm in total |
 | 10b | **M8×80 DIN 931 A4** + M8 A4 wing nut + washers | 1 per module | Idler axle through slider, inner plate, idler and outer plate (D021). Bearings on the shank |
 | 10b2 | Shim washers DIN 988 8×14×1.0 A4 | 4 per module | Between the idler bearing inner races and the plates (1 mm gaps) |
 | 10c | M5×35 A4 socket head + M5 nut | 2 (right module) | Tension screws from the front, above and below the axle, nuts captive in the slider (D041, D054) |
@@ -122,6 +122,7 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | H1 | Stainless tube **Ø5 × 0.9 (ID 3.2)** or M3 round spacer OD 5, cut to **26.8 mm** | 12 | Pulley-half compression sleeves (3 per pulley, 4 pulleys) |
 | H2 | Shim washer **DIN 988 8×14×1**, A2/A4 | 4 | Idler races ↔ plates |
 | H3 | 10×1 316 tube cut to **11 mm** | 2 | Slider sleeve (same stock as the road-wheel tubes) |
+| H6 | 10×1 316 tube cut to **19.0 mm**, ends square | 2 | Idler spacer between the bearing inner races (D062, was 8×12×19) |
 | H4 | **M4 heat-set inserts, short (L 4, Ø5.6 hole)**, stainless preferred | 38 | Inner plates 22 (per module: 4 pod cap, 2 module lock, 2 bottom ear, 3 spine; D054, D056), end-plate shelves 4 (strip tabs, D056), carriages 8, strip 4 |
 | H5 | M4×10 socket head A4 | 38 | Pod caps 8, bottom ears 4, spine 6 (D054), strip tabs 8 (D056), carriages 8, thruster clamp 4 |
 | H5b | **M4×12 socket head A4** | 4 | Module lock screws, from above through the end-plate shelf (2 per module, D056) |

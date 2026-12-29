@@ -70,7 +70,7 @@ Every size here comes from one parameter in the part files. If one is off, tell 
 | Shaft coupler 6→8 mm, **clamp type** | 1 | Ø ≤ 18, L ≤ 23 (D051). Clamp hubs, not set screws: it holds the shaft outward (D053) |
 | **Shaft collar Ø8, stainless** (DIN 705 A, Ø16 × 8) + washer 8.4×16×1.6 A4 | 1 + 1 | Outer end. Replaces thread + nyloc (D053) |
 | M3×30 SHCS A4 + M3 nut + sleeve Ø5×0.9 × 26.8 | 6 + 6 + 6 | Pulley halves (3 drive, 3 idler) |
-| M8×80 hex bolt A4 + M8 nut + DIN 988 8×14×1 ×2 + spacer tube 8×12×19 + slider sleeve 10×1 × 11 | 1 set | Idler stack |
+| M8×80 hex bolt A4 + M8 nut + DIN 988 8×14×1 ×2 + idler spacer 10×1 × 19 + slider sleeve 10×1 × 11 | 1 set | Idler stack |
 | **10×1 316 tube × 42.5** | 4 | Road-wheel pins: push into the inner-plate pockets; the outer plate's pockets close them (D054) |
 | M5×35 SHCS A4 + M5 nut | **2** | Tension screws (right), above and below the idler axle |
 | **M4 heat-set inserts** (short, Ø5.6 × 4) | 11 | Inner plate: 4 cap + 2 bottom ear (inboard face), **2 lock (top of the bosses, from above)**, 3 spine (track face). Fit all now |
@@ -95,7 +95,7 @@ Every size here comes from one parameter in the part files. If one is off, tell 
 
 What changed from the list that used to be here (D060):
 - Front 608 goes into TM-14 **before** the seal. The seal sits outside it.
-- The 8×12×19 spacer goes between the idler bearings before the halves are joined.
+- The 19 mm spacer (10×1 tube) goes between the idler bearings before the halves are joined.
 - The track goes around both pulleys on the bench, then the loop goes onto the plate. The pulleys have flanges on both sides.
 - The cap is centred and tightened before the motor goes in, while the shaft still turns by hand.
 - Track tension first, then the M8 idler bolt. The bolt locks the slider.
