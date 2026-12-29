@@ -558,3 +558,13 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
   - **Brush motor before carriage.** With the cap on BR-02, a guide rod stands 16 mm in front of one of the 3 countersunk motor-plate screws. The motor goes into the cage first.
 - **Model corrected** (`tools/fix-model.mjs`): seal and front 608 at the v3.1 depth (D059), brush pod internals, O-rings, tube screws, motor shafts, wrong labels on brush bearings and carriage screws.
 - **Still missing in the design:** the electronics box mount (RV-07), and the small screws and glands of the box in the model.
+
+## D061 – No countersunk screws. The motor plate is held by M3×5 socket heads. TM-14 v3.2
+- **Status:** Accepted (user, 2026-12-29: can't get countersunk screws, use socket head only). TM-14 v3.2. TM-16 is unchanged.
+- **Rule:** no countersunk screws anywhere in the rover. The 3 per pod in TM-14 were the last ones.
+- **Change:** the 3 countersunk holes in the cage wall are now plain Ø5.7 (`ps_d`). An M3 socket head (Ø5.5 × 3) goes right through the 3 mm wall and seats on the rim of TM-16, on its insert. The screw doesn't clamp the cage. Its head sits in the hole like a pin, and 3 pins hold the plate against turning and sliding out.
+- **Fit:** plate rim r 19.6 + head 3.0 = r 22.6. The cage is r 22.8 and the tube r 23.2, so the heads end 0.2 mm below the cage and 0.6 mm clear of the tube. Head to hole: 0.1 mm per side, about 0.3° of play at the motor.
+- **Load (estimate):** 3.5 N·m stall torque gives about 55 N per head, under 4 MPa on the plastic.
+- **Length:** M3×5. The insert hole is 6 mm deep, so an M3×6 can bottom out before its head seats.
+- **Already printed v3.1:** drill the 3 countersunk holes through to Ø5.5. No reprint needed.
+- **Key:** 2.5 mm, the same as the gearbox screws.

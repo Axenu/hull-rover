@@ -12,7 +12,7 @@ Print the two small test parts first. They catch a wrong fit before you spend fi
 |---|---|---|---|---|---|
 | 1 | **TS-02 fit coupon** | `TS-02_fit-coupon_v1.0.stl` | 1 | Flat, labels up | Table in §2 |
 | 2 | **TM-10 pod rear cap** | `TM-10_pod-rear-cap_v1.0.stl` | 1 | End face (label) on the bed, axis vertical | O-ring + tube fit, §2 |
-| 3 | TM-14 pod front cap + motor cage | `TM-14_pod-front-cap_v3.1.stl` | 1 | **Flange face on the bed, no supports** (D059) | 608 + seal press in by hand/vise |
+| 3 | TM-14 pod front cap + motor cage | `TM-14_pod-front-cap_v3.2.stl` | 1 | **Flange face on the bed, no supports** (D059) | 608 + seal press in by hand/vise |
 | 3b | TM-16 motor plate | `TM-16_motor-plate_v1.0.stl` | 1 | Flat, motor face down (counterbores up), no supports | Slides into the cage bore with no rock; gearbox boss goes through |
 | 4 | TM-02 drive pulley half | `TM-02_drive-pulley_p8.0-z31_v2.1.stl` | 2 | Flange on the bed (axis vertical) | Shaft slides in with no rock |
 | 5 | TM-03 idler pulley half | `TM-03_idler-pulley_p8.0-z31_v1.1.stl` | 2 | Flange on the bed | 608 press fit |
@@ -76,7 +76,7 @@ Every size here comes from one parameter in the part files. If one is off, tell 
 | **M4 heat-set inserts** (short, Ø5.6 × 4) | 11 | Inner plate: 4 cap + 2 bottom ear (inboard face), **2 lock (top of the bosses, from above)**, 3 spine (track face). Fit all now |
 | M4×10 SHCS A4 | 4 + 3 | Pod cap → plate; outer plate spine → inner plate |
 | M3×8 SHCS A4 | 3 | Motor gearbox → TM-16 plate (`mh_ang` 30° assumed: the 3 holes next to the shaft side) |
-| M3×8 DIN 7991 A4 (countersunk) + **M3 heat-set inserts** (Ø4 × 5.7) | 3 + 3 | TM-16 plate → TM-14 cage, radial (D058). Inserts go into the plate rim |
+| **M3×5 SHCS A4** + **M3 heat-set inserts** (Ø4 × 5.7) | 3 + 3 | TM-16 plate → TM-14 cage, radial (D058, D061). Inserts go into the plate rim; the screw heads sit in the Ø5.7 cage holes |
 | M3 × 8 self-tapping (A2/A4) | 4 | Tube retention: 2 at the front cap, 2 at the rear cap (D053) |
 | **M12×1.5 IP68 cable gland** (3–6.5 mm cable) | 1 | Screws into TM-10's printed thread |
 | 6-core cable ~5 mm OD (PUR) | 2–3 m | Motor ± + encoder 4 wires |
@@ -84,9 +84,9 @@ Every size here comes from one parameter in the part files. If one is off, tell 
 
 **Tools:**
 - 2.5 / 3 / 4 mm hex keys (the 3 mm one ≥ 45 mm long to reach the spine screws), 13 mm wrench (idler only)
-- soldering iron with an M4 insert tip
+- soldering iron with M4 and M3 insert tips
 - file (D-flat), pipe/hack saw
-- 3.2 mm drill (tube holes)
+- 3.2 mm drill (tube holes), 5.5 mm drill (only if a screw head is tight in the cage)
 - M12×1.5 tap (optional)
 
 ## 4. Assembly order
@@ -101,7 +101,7 @@ What changed from the list that used to be here (D060):
 - Track tension first, then the M8 idler bolt. The bolt locks the slider.
 
 **Service later:**
-- **Motor out:** rear cap and tube off, loosen the coupler's motor-side clamp, take out the 3 countersunk screws, pull motor + plate out backwards. The cap stays on the plate.
+- **Motor out:** rear cap and tube off, loosen the coupler's motor-side clamp, take out the 3 M3×5, pull motor + plate out backwards. The cap stays on the plate.
 - **Track change:** loosen the tension screws, remove the idler bolt, the shaft collar and the 3 spine screws, lift off the outer plate. Pull both pulleys off together with the track.
 
 **For the bench test:** after the last step of chapter A, clamp TS-01 on the tube near the rear cap, castor down (~20 mm from the cap), level with the track.

@@ -640,9 +640,10 @@
       }
      ],
      "do": [
-      "Stick a shim to each bearing with a dab of grease, centred on the hole."
+      "Put a dab of grease on the outside of each bearing.",
+      "Press a shim onto it, centred on the hole."
      ],
-     "tip": "Look through the hole: you should see straight through.",
+     "tip": "Nothing fastens the shims. The grease holds them until the M8 bolt goes through (\"Idler axle\"). After that they are trapped between the bearings and the plates.",
      "view": [
       0.75,
       1,
@@ -1081,7 +1082,7 @@
        ]
       },
       {
-       "p": "M3×8 countersunk",
+       "p": "M3×5 socket",
        "from": {
         "radial": "TM-16",
         "axis": 1,
@@ -1089,7 +1090,7 @@
        },
        "at": 1,
        "tool": {
-        "r": 1.2,
+        "r": 1.5,
         "len": 40
        }
       }
@@ -1097,18 +1098,19 @@
      "do": [
       "Slide the motor in from the back. The coupler goes over the end of the drive shaft.",
       "Turn it until all 3 inserts show in the cage holes. It only fits one way.",
-      "Fit the 3 countersunk screws from the side."
+      "Drop an M3×5 through each hole and tighten it into the insert. The head goes right through the cage wall and seats on the motor plate."
      ],
      "tools": [
-      "Hex key 2 mm"
+      "Hex key 2.5 mm"
      ],
-     "warn": "The heads must end flush or lower, or the tube won't slide over.",
+     "warn": "M3×5, not M3×8. The heads must end just below the cage surface, or the tube won't slide over.",
      "view": [
       -0.6,
       -1,
       0.5
      ],
-     "zoom": 0.7
+     "zoom": 0.7,
+     "tip": "The 3 heads sit in the cage holes like pins. That is what holds the motor. If a head won't go in, run a 5.5 mm drill through the hole."
     },
     {
      "title": "Coupler: motor side",
@@ -1868,7 +1870,7 @@
        ]
       },
       {
-       "p": "M3×8 countersunk",
+       "p": "M3×5 socket",
        "from": {
         "radial": "TM-16",
         "axis": 2,
@@ -1876,18 +1878,18 @@
        },
        "at": 1,
        "tool": {
-        "r": 1.2,
+        "r": 1.5,
         "len": 40
        }
       }
      ],
      "do": [
       "Slide each motor in from the open end until it stops. Turn it until the inserts line up.",
-      "Fit 3 countersunk screws per motor from the side, flush or lower.",
+      "Fit 3 × M3×5 per motor through the cage holes, heads seated on the motor plate, just below the cage surface.",
       "Through the windows: coupler against the bearing, then tighten both clamps."
      ],
      "tools": [
-      "Hex key 2 mm",
+      "Hex key 2.5 mm",
       "Hex key for the coupler"
      ],
      "warn": "Do this before the cap goes on the carriage. A guide rod blocks one of these screws afterwards.",

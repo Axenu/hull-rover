@@ -40,7 +40,7 @@ Status: **proposal, nothing ordered yet**. Prices are rough (Nov 2026). Check se
 | 10b | **M8×80 DIN 931 A4** + M8 A4 wing nut + washers | 1 per module | Idler axle through slider, inner plate, idler and outer plate (D021). Bearings on the shank |
 | 10b2 | Shim washers DIN 988 8×14×1.0 A4 | 4 per module | Between the idler bearing inner races and the plates (1 mm gaps) |
 | 10c | M5×35 A4 socket head + M5 nut | 2 (right module) | Tension screws from the front, above and below the axle, nuts captive in the slider (D041, D054) |
-| 10e | M4×16 DIN 7991 A4 (countersunk) + nuts | 4 per module | Pod front cap (TM-14) to the frame |
+| 10e | ~~M4×16 countersunk + nuts~~ | 0 | Dropped: the pod cap uses M4×10 socket head into inserts (H4, H5) |
 | 10f | M3×30 A4 socket head + M3 nuts | 6 per module | Pulley half bolts (drive 3 + idler 3) |
 | 10g | M4×16 + M4×20 A4 socket head + 5 M4 nuts | 4 + 1 | Thruster clamp (D043) |
 | 10h | M8 thread-cutting die (+ holder) | 1 | To thread the stub shafts (tool) |
@@ -109,7 +109,7 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 |---|---|---|---|
 | P1 | Shaft coupler **6 mm → 8 mm, clamp hubs (not set screws), OD ≤ 18 mm, length ≤ 23 mm** | 4 (+1) | Inside the TM-14 cage (2 drive + 2 brush). Holds the drive shaft outward (D053) |
 | P2 | M3 × 8 socket screws (A2/A4) for the gearbox face | 12 (+4) | 3 per motor, through the TM-16 motor plate (D058) |
-| P2b | M3 × 8 DIN 7991 countersunk A2/A4 + **M3 heat-set inserts** (Ø4 × 5.7) | 12 + 12 (+4 each) | TM-16 plate to the TM-14 cage, 3 per pod, radial (D058) |
+| P2b | **M3 × 5 socket head A2/A4** (no countersunk, D061) + **M3 heat-set inserts** (Ø4 × 5.7) | 12 + 12 (+4 each) | TM-16 plate to the TM-14 cage, 3 per pod, radial (D058) |
 | P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 4 × 135.5 mm (~0.55 m) | Pod tubes, offset 7 mm from the shaft. Same length for drive and brush (D060) |
 | P4 | O-ring 40×3 NBR for the Ø46.4 bore | 3 per pod (12) + spares | 2 on TM-14, 1 on TM-10 (D053). Re-check on the measured tube |
 | P5 | **M12×1.5 IP68 cable gland**, nylon, 3–6.5 mm cable | 4 (+1) | Screws into TM-10's printed thread (D053) |

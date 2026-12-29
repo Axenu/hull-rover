@@ -4,6 +4,9 @@
 //   npm run model
 import * as THREE from 'three';
 import { prune, quantize, dequantize } from '@gltf-transform/functions';
+import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { mergeVertices, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import fs from 'fs';
 import { readModel, writeModel, listParts } from './lib.mjs';
 
 const doc = await readModel();
@@ -117,6 +120,35 @@ for (const [group, s] of [['Right track module', 1], ['Left track module', -1]])
   }
 }
 
+/* ---- 5b. TM-14 v3.2 (D061): plain holes for socket heads. Mesh taken from the print file ---- */
+parts = listParts(doc);
+const M = (...n) => new THREE.Matrix4().set(...n), CAP = 'v3.2';
+const placeCap = p => p.group === 'Brush units'      // print file frame (shaft along Y) -> rover
+  ? M(1,0,0,156, 0,0,1,Math.sign(mid(p, 1)) * 87, 0,-1,0,-2.5, 0,0,0,1)
+  : mid(p, 1) > 0 ? M(1,0,0,0, 0,1,0,183.5, 0,0,1,0, 0,0,0,1) : M(1,0,0,0, 0,-1,0,-183.5, 0,0,-1,0, 0,0,0,1);
+for (const p of find(/^TM-14/)) {
+  if (p.node.getExtras().rev === CAP) continue;
+  const file = fs.readFileSync(new URL('../cad/TM-14_pod-front-cap_' + CAP + '.stl', import.meta.url));
+  const g = mergeVertices(toCreasedNormals(new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.length)), .5), 1e-3).applyMatrix4(placeCap(p));
+  g.computeBoundingBox(); const b = g.boundingBox;
+  for (const [v, w] of [[b.min.toArray(), p.min], [b.max.toArray(), p.max]]) if (v.some((x, k) => Math.abs(x - w[k]) > .1)) throw Error('TM-14 lands in the wrong place: ' + v + ' / ' + w);
+  addPart(p.label, p.kind, p.group, [g], matOf(p)); const n = rover.listChildren().at(-1); n.setExtras({ ...n.getExtras(), rev: CAP });
+  p.node.dispose(); log.push(`${p.group}: TM-14 ${CAP}`);
+}
+
+/* ---- 5c. plate to cage: M3x5 socket heads seated on the plate rim, r 19.6 (D061: no countersunk screws) ---- */
+for (const p of find(/^M3×8 countersunk/)) {
+  const plate = find(/^TM-16/).find(q => [0, 1, 2].every(k => mid(p, k) > q.min[k] - 9 && mid(p, k) < q.max[k] + 9)), brush = p.group === 'Brush units';
+  const c = brush ? [163, mid(plate, 1), 84.5] : [7, mid(plate, 1), 0], u = brush ? 1 : 2;      // pod axis; u = the second radial direction
+  const a = Math.round(Math.atan2(mid(p, u) - c[u], mid(p, 0) - c[0]) / (Math.PI / 3)) * Math.PI / 3;
+  const dir = new THREE.Vector3(Math.cos(a), 0, 0).setComponent(u, Math.sin(a));
+  const shape = new THREE.Shape().absarc(0, 0, 2.75, 0, 2 * Math.PI), hex = new THREE.Path(); for (let k = 0; k <= 6; k++) hex[k ? 'lineTo' : 'moveTo'](1.443 * Math.cos(k * Math.PI / 3), 1.443 * Math.sin(k * Math.PI / 3)); shape.holes.push(hex);
+  const head = new THREE.ExtrudeGeometry(shape, { depth: 1.5, bevelEnabled: false, curveSegments: 32 }).translate(0, 0, 21.1);      // the 1.5 mm with the key hole
+  const z = new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir)).setPosition(...c);
+  const solid = (r, from, to) => cyl(r, [0, 0, from], [0, 0, to]);
+  replace(p, [head, solid(2.75, 19.6, 21.1), solid(1.5, 14.6, 19.6)].map(g => g.applyMatrix4(z)), 'M3×5 socket head (plate to cage)'); log.push(p.group + ': M3×5 socket head');
+}
+
 /* ---- 6. brush pods: same inside as the drive pod (D031, D051). Drive frame -> brush frame ---- */
 parts = listParts(doc);
 if (!find(/gearmotor/, 'Brush units').length) {
@@ -125,7 +157,7 @@ if (!find(/gearmotor/, 'Brush units').length) {
     const toBrush = new THREE.Matrix4().set(1,0,0,156, 0,0,1,cy, 0,-1,0,181, 0,0,0,1);
     const copy = (re, label) => { for (const p of find(re, R)) addPart(label || p.label, p.kind, 'Brush units', [geoOf(p).applyMatrix4(toBrush)], matOf(p)); };
     copy(/gearmotor/, 'JGB37-520 gearmotor, 24 V, ~200 rpm');
-    copy(/^(Shaft coupler|TM-16|M3×8 socket|M3×8 countersunk|M3 heat-set|O-ring|Tube screw|TM-10|Cable gland)/);
+    copy(/^(Shaft coupler|TM-16|M3×8 socket|M3×5 socket|M3 heat-set|O-ring|Tube screw|TM-10|Cable gland)/);
   }
   log.push('brush pods: motor, plate, coupler, rear cap, O-rings, screws');
 }
