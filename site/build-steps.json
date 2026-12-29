@@ -611,46 +611,6 @@
      ]
     },
     {
-     "title": "Idler: shims",
-     "sub": "idler",
-     "add": [
-      {
-       "p": "Shim washer",
-       "y": [
-        165,
-        168
-       ],
-       "from": [
-        0,
-        -25,
-        0
-       ]
-      },
-      {
-       "p": "Shim washer",
-       "y": [
-        199,
-        202
-       ],
-       "from": [
-        0,
-        25,
-        0
-       ]
-      }
-     ],
-     "do": [
-      "Put a dab of grease on the outside of each bearing.",
-      "Press a shim onto it, centred on the hole."
-     ],
-     "tip": "Nothing fastens the shims. The grease holds them until the M8 bolt goes through (\"Idler axle\"). After that they are trapped between the bearings and the plates.",
-     "view": [
-      0.75,
-      1,
-      0.45
-     ]
-    },
-    {
      "title": "Drive pulley: nuts",
      "sub": "drive",
      "subTitle": "Drive pulley",
@@ -788,6 +748,35 @@
      ]
     },
     {
+     "title": "Inner shim",
+     "sub": "loop",
+     "add": [
+      {
+       "p": "Shim washer",
+       "y": [
+        165,
+        168
+       ],
+       "from": [
+        0,
+        -30,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Put a dab of grease on the idler bearing that will face the inner plate.",
+      "Press a shim onto it, centred on the hole."
+     ],
+     "tip": "Only the grease holds it. Fit the loop to the plate straight away. The M8 bolt goes through it later.",
+     "view": [
+      0.5,
+      -1,
+      0.5
+     ],
+     "zoom": 0.6
+    },
+    {
      "title": "Track loop on the plate",
      "add": [
       {
@@ -800,7 +789,7 @@
       }
      ],
      "do": [
-      "Check that the inner shim is still in place.",
+      "Hold the loop level, shim side down, and check that the shim is still there.",
       "Lower the whole loop over the wheels: drive pulley onto the shaft flat, idler over the slot."
      ],
      "warn": "The D-hole must drop onto the flat by itself. If it's tight, file the shaft, don't force it.",
@@ -842,6 +831,34 @@
      ]
     },
     {
+     "title": "Outer shim",
+     "add": [
+      {
+       "p": "Shim washer",
+       "y": [
+        199,
+        202
+       ],
+       "from": [
+        0,
+        40,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Lay the module flat with the track side up.",
+      "Lay the second shim on the idler bearing, centred on the hole."
+     ],
+     "tip": "Keep the module flat until the outer plate is on. Then the shim can't slide off.",
+     "view": [
+      0.45,
+      1,
+      0.6
+     ],
+     "zoom": 0.6
+    },
+    {
      "title": "Outer plate on",
      "add": [
       {
@@ -867,7 +884,7 @@
       }
      ],
      "do": [
-      "Check that the outer shim is still on the idler.",
+      "Check that the outer shim is still centred.",
       "Lower the plate over the shaft and onto the 4 wheel pins until the spine sits on the inner plate.",
       "Drop the 3 screws down the deep holes. Start all three, then tighten."
      ],
@@ -1383,41 +1400,11 @@
    "intro": "The two end plates and the top strip carry everything else.",
    "steps": [
     {
-     "title": "File the rear keys",
+     "title": "End plates: inserts",
      "add": [
       {
        "p": "RV-01"
-      }
-     ],
-     "do": [
-      "The two end plates are the same part. Mark one as the rear one.",
-      "On that one, file 1.5 mm off the lower face of the two small keys under the shelf (ringed)."
-     ],
-     "tools": [
-      "Flat file"
-     ],
-     "warn": "Without the filing, the round flange of the motor pod can't pass the key when the track module slides in.",
-     "view": [
-      1,
-      -0.9,
-      -0.8
-     ],
-     "mark": [
-      [
-       0,
-       163,
-       36
-      ],
-      [
-       0,
-       -163,
-       36
-      ]
-     ]
-    },
-    {
-     "title": "End-plate inserts",
-     "add": [
+      },
       {
        "p": "M4 heat-set insert",
        "g": "Mounting hardware",
@@ -1430,10 +1417,11 @@
         0,
         40
        ],
-       "at": 0
+       "at": 1
       }
      ],
      "do": [
+      "The two end plates are the same part. Stand them facing each other.",
       "Melt 2 M4 inserts into the top of each shelf, near its inner edge."
      ],
      "tools": [
@@ -2389,18 +2377,11 @@
       "Lead the cable in first. Slide the right module in level from the side, motor pod at the rear.",
       "The two keys under the shelves drop into the notches in the plate's top edge. Stop when the plate meets the bottom ears."
      ],
-     "warn": "If the round pod flange catches on the rear key, file the key a little more (step C1). Don't force it.",
+     "warn": "The round pod flange passes just under the rear key, with 0.6 mm to spare. Keep the module level and don't force it.",
      "view": [
       -0.7,
       0.9,
       0.7
-     ],
-     "known": [
-      [
-       "TM-14 Pod front cap",
-       "RV-01 End plate (rear)",
-       "Flange r37 passes 0.9 mm into the shelf key (D060). The guide has the key filed down in C1 until RV-01 is changed."
-      ]
      ]
     },
     {
@@ -2494,13 +2475,6 @@
       -0.7,
       -0.9,
       0.7
-     ],
-     "known": [
-      [
-       "TM-14 Pod front cap",
-       "RV-01 End plate (rear)",
-       "Flange r37 passes 0.9 mm into the shelf key (D060). The guide has the key filed down in C1 until RV-01 is changed."
-      ]
      ]
     },
     {

@@ -549,12 +549,12 @@ Format: one entry per decision. Status is Proposed, Accepted, or Superseded.
 - **Volume:** 66.5 cm³ (v3.0: 69.5).
 
 ## D060 – Build guide checked against the model; clashes it found
-- **Status:** Guide published (2026-12-29). The design points below are **proposed, waiting for the user's OK**. The guide and the 3D model already use them; the CAD files are unchanged.
+- **Status:** Guide published (2026-12-29). Design points below **accepted (user, 2026-12-29)** and in the CAD: RV-00 (`bpod_l` 135.5, stub shafts 65.5) and RV-01 v2.6.
 - **Guide:** `site/build.html` + `site/build-steps.json`. `tools/check-build.mjs` moves every part along its insertion path and checks key access to every screw. Run it before each push (see `CLAUDE.md`).
 - **Found:**
   - **Brush pod tube 135.5 mm instead of 125 (`bpod_l`).** TM-10 has two ribs inside for the tube screws, only 26 mm apart. With a 125 mm tube the Ø33 motor can runs into them and the cap can't close. At 135.5 there is ~4 mm left, as in the drive pods, and all 4 tubes are the same. Answers the open brush-cap point in D053. The brush motor length is taken from the drive motor; measure it.
   - **Brush stub shaft 65.5 mm instead of 70.** Behind the cap it now sticks out 13 mm like TM-13. At 70 mm it would hit the motor shaft tip.
-  - **RV-01 shelf keys are too deep at the rear.** The TM-14 flange (r 37) passes between the key (36.1 mm from the drive axis) and the bottom ear (37.8 mm) when the module slides in, so it hits the key by ~1 mm. D056's slide check only looked at the module 200 mm out. For now: file 1.5 mm off the two rear keys. Proposed fix: keys 2.5 mm deep instead of 4 in RV-01.
+  - **RV-01 shelf keys are too deep at the rear.** The TM-14 flange (r 37) passes between the key (36.1 mm from the drive axis) and the bottom ear (37.8 mm) when the module slides in, so it hits the key by ~1 mm. D056's slide check only looked at the module 200 mm out. Fixed in RV-01 v2.6: keys 2.5 mm deep instead of 4 (`key_h`). The flange now passes with 0.6 mm to spare, and the check has no known clashes left.
   - **Brush motor before carriage.** With the cap on BR-02, a guide rod stands 16 mm in front of one of the 3 countersunk motor-plate screws. The motor goes into the cage first.
 - **Model corrected** (`tools/fix-model.mjs`): seal and front 608 at the v3.1 depth (D059), brush pod internals, O-rings, tube screws, motor shafts, wrong labels on brush bearings and carriage screws.
 - **Still missing in the design:** the electronics box mount (RV-07), and the small screws and glands of the box in the model.

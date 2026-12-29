@@ -116,7 +116,7 @@ Send me the numbers. The cage, rear cap and pod lengths follow them.
 The module goes on and off as one unit: nothing inside it is undone.
 
 - **Fit:**
-  1. File 1.5 mm off the lower face of the rear shelf keys first (D060). Slide the module in sideways under both end-plate shelves until the inner plate meets the bottom ears. The keys under the shelves drop into the notches in the plate's top edge.
+  1. Slide the module in sideways under both end-plate shelves until the inner plate meets the bottom ears. The keys under the shelves drop into the notches in the plate's top edge.
   2. Fit 2× M4×12 from above through the shelf holes into the lock bosses (3 mm key, straight down).
   3. Fit 2× M4×10 through the bottom ears into the plate (from underneath, 3 mm L-key or ball-end key).
   4. Connect the motor cable (today: through the box gland; see TM-12).

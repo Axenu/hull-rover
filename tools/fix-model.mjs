@@ -120,20 +120,27 @@ for (const [group, s] of [['Right track module', 1], ['Left track module', -1]])
   }
 }
 
-/* ---- 5b. TM-14 v3.2 (D061): plain holes for socket heads. Mesh taken from the print file ---- */
+/* ---- 5b. TM-14 v3.2 (D061: holes for socket heads) and RV-01 v2.6 (D060: shallower keys), from the print files ---- */
 parts = listParts(doc);
 const M = (...n) => new THREE.Matrix4().set(...n), CAP = 'v3.2';
+function fromPrint(p, name, rev, place) {      // swap a part's mesh for its print file, in the same place
+  const file = fs.readFileSync(new URL(`../cad/${name}_${rev}.stl`, import.meta.url));
+  const g = mergeVertices(toCreasedNormals(new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.length)), .5), 1e-3).applyMatrix4(place);
+  g.computeBoundingBox(); const b = g.boundingBox;
+  for (const [v, w] of [[b.min.toArray(), p.min], [b.max.toArray(), p.max]]) if (v.some((x, k) => Math.abs(x - w[k]) > .1)) throw Error(p.label + ' lands in the wrong place: ' + v + ' / ' + w);
+  addPart(p.label, p.kind, p.group, [g], matOf(p)); const n = rover.listChildren().at(-1); n.setExtras({ ...n.getExtras(), rev });
+  p.node.dispose(); log.push(`${p.group}: ${name} ${rev}`);
+}
 const placeCap = p => p.group === 'Brush units'      // print file frame (shaft along Y) -> rover
   ? M(1,0,0,156, 0,0,1,Math.sign(mid(p, 1)) * 87, 0,-1,0,-2.5, 0,0,0,1)
   : mid(p, 1) > 0 ? M(1,0,0,0, 0,1,0,183.5, 0,0,1,0, 0,0,0,1) : M(1,0,0,0, 0,-1,0,-183.5, 0,0,-1,0, 0,0,0,1);
 for (const p of find(/^TM-14/)) {
   if (p.node.getExtras().rev === CAP) continue;
-  const file = fs.readFileSync(new URL('../cad/TM-14_pod-front-cap_' + CAP + '.stl', import.meta.url));
-  const g = mergeVertices(toCreasedNormals(new STLLoader().parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.length)), .5), 1e-3).applyMatrix4(placeCap(p));
-  g.computeBoundingBox(); const b = g.boundingBox;
-  for (const [v, w] of [[b.min.toArray(), p.min], [b.max.toArray(), p.max]]) if (v.some((x, k) => Math.abs(x - w[k]) > .1)) throw Error('TM-14 lands in the wrong place: ' + v + ' / ' + w);
-  addPart(p.label, p.kind, p.group, [g], matOf(p)); const n = rover.listChildren().at(-1); n.setExtras({ ...n.getExtras(), rev: CAP });
-  p.node.dispose(); log.push(`${p.group}: TM-14 ${CAP}`);
+  fromPrint(p, 'TM-14_pod-front-cap', CAP, placeCap(p));
+}
+for (const p of find(/^RV-01/)) {      // D060: 2.5 mm keys; the front plate is the same part turned round
+  if (p.node.getExtras().rev === 'v2.6') continue;
+  fromPrint(p, 'RV-01_end-plate', 'v2.6', /rear/.test(p.label) ? M(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1) : M(-1,0,0,312, 0,-1,0,0, 0,0,1,0, 0,0,0,1));
 }
 
 /* ---- 5c. plate to cage: M3x5 socket heads seated on the plate rim, r 19.6 (D061: no countersunk screws) ---- */
