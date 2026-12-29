@@ -10,3 +10,5 @@ land-test-log.csv
 .~*.lock
 # Print-ready copies of STLs (generated from cad/)
 print/
+# Tool dependencies
+node_modules/

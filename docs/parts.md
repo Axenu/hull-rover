@@ -32,7 +32,7 @@
 | BR-01 | Disc brush | Bought | Nylon | Chosen | Drillbrush 5" Marine (Ø127), 1/4" hex shank (D023) |
 | BR-02 | Brush carriage plate | Designed | FDM | v1.4, **STL ready** (0.5 mm insert-mouth chamfers, D057; eccentric pod holes, `pod_dir`, M4 inserts; D051, D052) | `cad/BR-02_brush-carriage.sc`. Carries a TM-14 cap. Slides on 2 rods (D031) |
 | BR-03 | ~~Guide-rod foot~~ | – | – | Not needed | Built into the top strip RV-03 (D035) |
-| BR-04 | Guide rods | Bought | 8 mm 316 rod | – | ~70 mm ×2 per unit (Z 40–105 + foot) |
+| BR-04 | Guide rods | Bought | 8 mm 316 rod | – | 84 mm ×2 per unit, glued into the carriage (D037) |
 | BR-05 | Springs | Bought | Stainless | Not chosen | ID ≥ 8.5, ~15 mm travel |
 | BR-06 | Hex socket coupler 1/4" → 8 mm shaft | Bought | Steel/stainless | Not chosen | Brush shank to stub shaft |
 | TM-16 | Motor plate | Designed | FDM | **v1.0, STL ready** (D058) | `cad/TM-16_motor-plate.sc`. Ø39.2 × 8 disc, Ø14 boss hole, 6× M3 counterbored on Ø31 around the gearbox centre, 3 radial M3 heat-set inserts in the rim. The gearmotor bolts to it on the bench; it slides into the back of the TM-14 cage. Prints flat, no supports. One per pod (drives and brushes) |

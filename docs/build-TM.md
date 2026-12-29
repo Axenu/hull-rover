@@ -91,49 +91,20 @@ Every size here comes from one parameter in the part files. If one is off, tell 
 
 ## 4. Assembly order
 
-1. **Inserts:** heat-set 6 M4 inserts into the inner plate TM-05 from its inboard face (4 pod cap, 2 bottom ear at Z −35), 2 into the **top of the lock bosses** at the plate ends, and the 3 spine inserts from its **track face**. Then push the 4 road-wheel pins (10×1 × 42.5) into their pockets.
-2. **Pulleys:**
-   - Idler: press a 608 into each idler half.
-   - Both pulleys: put an M3 nut into each hex pocket and push the 3 sleeves through one half.
-   - Join the halves and tighten the M3×30 with a 2.5 mm key until the sleeves clamp. The plastic must not squeeze.
-3. **Pod front cap TM-14:**
-   - Press the seal (lip toward the pulley side), then the front 608, into the front pocket. Press the rear 608 into the rear pocket.
-   - Heat-set the 3 M3 inserts into the rim of the motor plate TM-16.
-   - On the bench: bolt the gearmotor to TM-16 with 3× M3×8 (straight down into the counterbores, plain 2.5 mm key).
-   - Fit the clamp coupler on the motor shaft; don't tighten it.
-   - Slide motor + plate into the back of the cage until the plate stops on the lip. Turn it until the 3 inserts show in the cage holes; only one way lets the shaft line up.
-   - 3× M3×8 countersunk through the cage wall into the inserts. The heads sit flush, so the tube still slides over.
-   - **Motor out later:** tube off, 3 screws, pull the motor + plate out backwards. The cap stays on the plate.
-4. **Cap to plate:** flange flat against the plate (the seal faces the Ø30.3 hole), 4× M4×10 into the inserts from the pod side, **finger-tight only**. The cap has no spigot any more (D059): the shaft centres it in step 10.
-5. **Drive shaft:**
-   - Slide it in from the track side: through the seal and both bearings, into the coupler. The filed flat points to the pulley end.
-   - Don't tighten the coupler yet.
-6. **Drive pulley:** slide it onto the D-flat between the plates.
-7. **Road wheels:**
-   - Slide the 4 wheels onto the pins.
-8. **Idler and slider:**
-   - Idler stack: plate, shim, idler, shim. The M8×80 goes from the outer plate side.
-   - The slider with its sleeve and captive M8 nut goes on the inner side.
-   - Both M5 tension screws come from the front (above and below the axle). Turn them evenly so the slider stays square.
-9. **Track and outer plate:**
-   - Fit the track, then the outer plate TM-07: the 4 pins locate it, the spine lands on the inner plate.
-   - 3× M4×10 through the spine counterbores into the inserts (3 mm key). Then the idler M8 with the 13 mm wrench.
-   - Tension with both M5 screws until the top run deflects ~5 mm.
-   - **Track change later:** 3× M4 + idler bolt + shaft collar, lift off the outer plate.
-10. **Shaft end:**
-    - Through the cage windows, slide the coupler along the motor shaft until it touches the rear 608 inner race. Tighten its motor-side clamp.
-    - Fit the washer and collar on the outer end and set the collar against the washer with ~0.1 mm end play.
-    - Tighten the coupler's shaft-side clamp.
-    - Turn the shaft by hand: it must spin freely through all three 608s. Then tighten the 4 cap bolts in a cross pattern and check it still spins freely.
-    - The shaft is now held outward by the coupler and inward by the collar.
-11. **Pod tube:**
-    - Grease the O-rings and push the tube over TM-14 until it touches the flange.
-    - Feed the cable through the gland in TM-10 and connect the motor. Push TM-10 in until its rim touches the tube.
-    - Drill the tube Ø3.2 at the 4 pilot holes (3.5 mm from each tube end, top and bottom) and fit the M3 self-tappers.
-    - The holes sit on the wet side of the O-rings, so they don't leak.
-12. **Bench outrigger:**
-    - Clamp TS-01 on the tube near the rear cap, castor down. It sits ~20 mm from the cap.
-    - Set the castor level with the track: both touch the floor.
+**Follow the step-by-step guide: https://axenu.github.io/hull-rover/build.html, chapter A.** The order lives only there (`site/build-steps.json`) and is checked against the 3D model.
+
+What changed from the list that used to be here (D060):
+- Front 608 goes into TM-14 **before** the seal. The seal sits outside it.
+- The 8×12×19 spacer goes between the idler bearings before the halves are joined.
+- The track goes around both pulleys on the bench, then the loop goes onto the plate. The pulleys have flanges on both sides.
+- The cap is centred and tightened before the motor goes in, while the shaft still turns by hand.
+- Track tension first, then the M8 idler bolt. The bolt locks the slider.
+
+**Service later:**
+- **Motor out:** rear cap and tube off, loosen the coupler's motor-side clamp, take out the 3 countersunk screws, pull motor + plate out backwards. The cap stays on the plate.
+- **Track change:** loosen the tension screws, remove the idler bolt, the shaft collar and the 3 spine screws, lift off the outer plate. Pull both pulleys off together with the track.
+
+**For the bench test:** after the last step of chapter A, clamp TS-01 on the tube near the rear cap, castor down (~20 mm from the cap), level with the track.
 
 ## 5. Measure while it's apart (for the CAD)
 
@@ -145,7 +116,7 @@ Send me the numbers. The cage, rear cap and pod lengths follow them.
 The module goes on and off as one unit: nothing inside it is undone.
 
 - **Fit:**
-  1. Slide the module in sideways under both end-plate shelves until the inner plate meets the bottom ears. The keys under the shelves drop into the notches in the plate's top edge.
+  1. File 1.5 mm off the lower face of the rear shelf keys first (D060). Slide the module in sideways under both end-plate shelves until the inner plate meets the bottom ears. The keys under the shelves drop into the notches in the plate's top edge.
   2. Fit 2× M4×12 from above through the shelf holes into the lock bosses (3 mm key, straight down).
   3. Fit 2× M4×10 through the bottom ears into the plate (from underneath, 3 mm L-key or ball-end key).
   4. Connect the motor cable (today: through the box gland; see TM-12).

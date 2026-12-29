@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rover Build Instructions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an instruction booklet. One step per page: picture with a parts box, short text beside it, page turner below. */
+:root {
+  --bg: #f4f5f6; --surface: #ffffff; --ink: #1d2329; --muted: #5b6570; --rule: #d9dde2;
+  --printed: #d96f22; --bought: #5f6f80; --made: #8a6d1d;
+  --stage: #dfe8ef; --box: #f3f8fb; --box-rule: #9db2c2; --accent: #1263c4; --on-accent: #ffffff;
+  --warn: #8f3a08; --warn-soft: #fdebdc; --tip: #245c3b; --tip-soft: #e0f0e6; --focus: #1f6feb;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15191e; --surface: #1c2128; --ink: #e6e9ed; --muted: #9aa4af; --rule: #2d343d;
+    --printed: #f08b45; --bought: #9fb0c2; --made: #d6b45a;
+    --stage: #2b3540; --box: #1f2830; --box-rule: #536371; --accent: #7db4f7; --on-accent: #10161d;
+    --warn: #ffb989; --warn-soft: #3b2415; --tip: #93d3ab; --tip-soft: #1b3225; --focus: #6ea8fe; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15191e; --surface: #1c2128; --ink: #e6e9ed; --muted: #9aa4af; --rule: #2d343d;
+  --printed: #f08b45; --bought: #9fb0c2; --made: #d6b45a;
+  --stage: #2b3540; --box: #1f2830; --box-rule: #536371; --accent: #7db4f7; --on-accent: #10161d;
+  --warn: #ffb989; --warn-soft: #3b2415; --tip: #93d3ab; --tip-soft: #1b3225; --focus: #6ea8fe; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--f-body); display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+button, select { font: 500 15px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--surface); }
+header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+header a:hover { color: var(--ink); text-decoration: underline; }
+h1 { font: 700 21px/1.1 var(--f-display); margin: 0; }
+header .grow { flex: 1; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
+.stage { position: relative; background: var(--stage); min-height: 0; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+.status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); }
+.corner { position: absolute; left: 16px; top: 12px; bottom: 60px; width: 210px; pointer-events: none; display: flex; flex-direction: column; gap: 10px; }
+.num { font: 700 76px/.9 var(--f-display); letter-spacing: -.02em; }
+.pbox { pointer-events: auto; background: var(--box); border: 2px solid var(--box-rule); border-radius: 8px; padding: 6px 10px; overflow: auto; }
+.pbox ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.pbox li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; align-items: center; padding: 5px 0; }
+.pbox li + li { border-top: 1px solid var(--rule); }
+.pbox img { width: 84px; height: 60px; object-fit: contain; display: block; }
+.pbox b { font: 700 21px/1 var(--f-display); display: block; }
+.pbox span { font-size: 12.5px; line-height: 1.25; display: block; overflow-wrap: anywhere; }
+.pbox i { font: 500 11px var(--f-mono); }
+.printed { color: var(--printed); } .bought { color: var(--bought); } .made { color: var(--made); }
+.turn { position: absolute; right: 16px; top: 14px; display: flex; align-items: center; gap: 8px; background: var(--box); border: 2px solid var(--box-rule); border-radius: 8px; padding: 6px 12px; font: 600 15px var(--f-display); }
+.turn svg { width: 26px; height: 26px; }
+.play { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; gap: 10px; align-items: center; pointer-events: none; }
+.play > * { pointer-events: auto; }
+.play button { padding: 5px 11px; font-size: 14px; }
+.play input { width: min(240px, 34%); accent-color: var(--accent); }
+
+.side { overflow: auto; background: var(--surface); border-left: 1px solid var(--rule); padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+.side h2 { font: 700 27px/1.1 var(--f-display); margin: 0; text-wrap: balance; }
+.where { font-size: 14px; color: var(--muted); margin: 0 0 -10px; }
+.side ol { margin: 0; padding-left: 24px; display: grid; gap: 9px; font-size: 17px; line-height: 1.45; }
+.side ol li::marker { font-weight: 600; color: var(--accent); }
+.box { border-radius: 8px; padding: 10px 14px; font-size: 15.5px; }
+.box b { font-weight: 600; }
+.box.warn { background: var(--warn-soft); color: var(--warn); }
+.box.tip { background: var(--tip-soft); color: var(--tip); }
+.note { color: var(--muted); font-size: 14px; margin: 0; }
+.tools { font-size: 14.5px; margin: 0; }
+.tools b { font-weight: 600; }
+.side h3 { font: 600 18px var(--f-display); margin: 6px 0 0; }
+.side ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td { padding: 6px 8px 6px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+td small { display: block; color: var(--muted); font-size: 13px; }
+.go { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+
+footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--rule); background: var(--surface); }
+footer .big { font-size: 17px; padding: 11px 22px; }
+.bar { display: flex; gap: 3px; min-width: 0; }
+.bar button { flex: var(--n) 1 0; min-width: 0; padding: 0 0 2px; border: 0; background: none; text-align: left; font: 500 13px/1.3 var(--f-body); color: var(--muted); border-radius: 3px; }
+.bar button[aria-current] { color: var(--ink); font-weight: 600; }
+.bar .track { display: block; height: 8px; border-radius: 3px; background: var(--rule); overflow: hidden; margin-bottom: 4px; }
+.bar .fill { display: block; height: 100%; background: var(--accent); }
+.bar .name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+dialog { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); width: min(760px, 94vw); max-height: 86vh; padding: 0; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.dhead { position: sticky; top: 0; background: var(--surface); display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--rule); }
+.dhead h2 { font: 700 22px var(--f-display); margin: 0; }
+.toc { padding: 8px 20px 22px; }
+.toc h3 { font: 600 18px var(--f-display); margin: 16px 0 6px; }
+.toc div { columns: 2 260px; }
+.toc button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 8px; font-size: 14.5px; font-weight: 400; break-inside: avoid; }
+.toc button:hover { background: var(--bg); }
+.toc button b { display: inline-block; width: 40px; font: 600 14px var(--f-mono); color: var(--accent); }
+
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { display: block; padding-bottom: 76px; }
+  main { display: block; }
+  .stage { height: 62vh; min-height: 380px; }
+  .corner { left: 10px; top: 8px; right: 10px; width: auto; bottom: auto; }
+  .num { font-size: 50px; }
+  .pbox { padding: 4px 8px; }
+  .pbox ul { grid-auto-flow: column; justify-content: start; gap: 10px; }
+  .pbox li { grid-template-columns: 1fr; width: 92px; gap: 2px; align-content: start; }
+  .pbox li + li { border-top: 0; }
+  .pbox img { width: 72px; height: 46px; } .pbox b { font-size: 17px; } .pbox span { font-size: 11.5px; } .pbox i { display: none; }
+  .turn { top: auto; bottom: 56px; right: 10px; }
+  .side { border-left: 0; padding: 18px 16px; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; grid-template-columns: 1fr 1fr; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+  .bar { display: none; }
+}
+
+#book { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  html, body { height: auto; display: block; background: #fff; color: #000; }
+  body > :not(#book) { display: none !important; }
+  #book { display: block; }
+  .card { break-inside: avoid; height: 134mm; border-bottom: 1px solid #bbb; padding: 3mm 0; display: grid; grid-template-columns: 116mm 1fr; gap: 5mm; overflow: hidden; }
+  .card .pic { display: block; width: 116mm; height: 126mm; object-fit: contain; }
+  .card h2 { font: 700 16pt/1.1 var(--f-display); margin: 0 0 2mm; } .card h2 b { font-size: 26pt; margin-right: 2mm; }
+  .card p, .card li { font-size: 9pt; line-height: 1.35; margin: 0 0 1.5mm; } .card ol { padding-left: 5mm; margin: 0; }
+  .card .ps { list-style: none; padding: 1.5mm; margin: 0 0 2mm; border: 1.5px solid #888; border-radius: 2mm; }
+  .card .ps li { font-size: 8pt; margin: 0; }
+}
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header>
+  <a href="./">← Assembly sheets</a>
+  <h1>Build the hull rover</h1>
+  <span class="grow"></span>
+  <button type="button" id="b-toc">All steps</button>
+  <button type="button" id="b-print">Print or save PDF</button>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D picture of this step. Drag to turn, scroll to zoom."></canvas>
+    <div class="corner">
+      <div class="num" id="num"></div>
+      <div class="pbox" id="pbox" aria-label="Parts for this step" hidden><ul id="plist"></ul></div>
+    </div>
+    <div class="turn" id="turn" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 5 0 0 1 15-1"/><path d="M20 3.5V8.5h-5"/><path d="M20 15a8 5 0 0 1-15 1"/><path d="M4 20.500v-5h5"/></svg>
+      <span id="turn-t"></span>
+    </div>
+    <div class="play" id="play" hidden>
+      <button type="button" id="b-play">Pause</button>
+      <input type="range" id="scrub" min="0" max="1" step="0.005" value="0" aria-label="From taken apart to assembled">
+      <button type="button" id="b-view">Reset view</button>
+    </div>
+    <div class="status" id="status" role="status">Loading the 3D model…</div>
+  </div>
+  <section class="side" id="side" aria-live="polite"></section>
+</main>
+<footer>
+  <button type="button" class="big" id="b-prev" disabled>Back</button>
+  <nav class="bar" id="bar" aria-label="Chapters"></nav>
+  <button type="button" class="big go" id="b-next" disabled>Next</button>
+</footer>
+<dialog id="toc" aria-labelledby="toc-h">
+  <div class="dhead"><h2 id="toc-h">All steps</h2><button type="button" id="toc-x">Close</button></div>
+  <div class="toc" id="toc-list"></div>
+</dialog>
+<div id="book"></div>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { expand } from "./build-core.js";
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KIND = { printed: "Printed", bought: "Bought", made: "Cut to size" };
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+/* ---------- colours: what the part looks like on the bench ---------- */
+const LOOK = [[/^TM-01|^O-ring|^Shaft seal|^Cable gland/, 0x33383d], [/insert/, 0xd2a63a], [/^RV-05|ESC|Forward camera/, 0x3d4650], [/gearmotor/, 0x8f99a3],
+  [/tube Ø50/i, 0xd3d8dc], [/^Raspberry|board/, 0x3f8f5a], [/^Fuse/, 0xb8423a], [/^BR-01/, 0x3b7fc4], [/^BR-05/, 0x9aa7b4], [/^RV-04/, 0xb9cbd8]];
+const lookOf = p => { const hit = LOOK.find(([re]) => re.test(p.label)); return hit ? hit[1] : p.kind === "printed" ? 0xe8833a : p.kind === "made" ? 0xc9ced3 : 0xaab4bd; };
+
+/* ---------- scene, in CAD millimetres with Z up ---------- */
+const canvas = $("c"), stage = $("stage");
+let renderer, controls;
+const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -4000, 4000);
+cam.up.set(0, 0, 1);
+const lights = new THREE.Group(); scene.add(new THREE.HemisphereLight(0xffffff, 0x8d959e, 2.0));
+const key = new THREE.DirectionalLight(0xffffff, 1.9), fill = new THREE.DirectionalLight(0xffffff, .7);
+lights.add(key, fill, key.target, fill.target); scene.add(lights);
+const guides = new THREE.Group(); scene.add(guides);
+const TO_CAD = new THREE.Matrix4().set(1000,0,0,0, 0,0,-1000,0, 0,1000,0,0, 0,0,0,1);
+const parts = [];
+let book, at = 0, mode = "", t = 0, playing = true, last = 0, tween = null, fitted = null;
+
+function addPart(mesh) {
+  const u = mesh.userData, holder = new THREE.Group();
+  const p = { i: parts.length, label: u.label || mesh.name, kind: u.kind || "bought", group: u.group || "Other", holder };
+  p.mesh = new THREE.Mesh(mesh.geometry, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+  p.mesh.matrixAutoUpdate = false; p.mesh.matrix.multiplyMatrices(TO_CAD, mesh.matrixWorld);
+  p.colour = new THREE.Color(lookOf(p)); p.ghost = /^RV-04/.test(p.label);
+  holder.add(p.mesh); holder.visible = false; scene.add(holder);
+  const b = new THREE.Box3().setFromObject(holder, true); p.min = b.min.toArray(); p.max = b.max.toArray();
+  parts.push(p);
+}
+function outline(p) {      // made the first time a part is shown
+  if (p.edges) return;
+  p.edges = new THREE.LineSegments(new THREE.EdgesGeometry(p.mesh.geometry, 32), new THREE.LineBasicMaterial({ transparent: true }));
+  p.edges.matrixAutoUpdate = false; p.edges.matrix.copy(p.mesh.matrix); p.holder.add(p.edges);
+}
+// state: "new" full colour · "old" faded · "focus" accent
+function dress(p, state) {
+  outline(p); const m = p.mesh.material, e = p.edges.material, stageC = new THREE.Color(css("--stage"));
+  m.color.copy(state === "focus" ? new THREE.Color(css("--accent")) : p.colour);
+  if (state !== "focus" && stageC.r < .1 && Math.max(p.colour.r, p.colour.g, p.colour.b) < .1) m.color.set(0x77828c);   // black rubber on a dark page
+  if (state === "old") { const h = {}; m.color.getHSL(h); m.color.setHSL(h.h, h.s * .22, .45 + h.l * .3).lerp(stageC, .35); }
+  e.color.set(state === "old" ? css("--muted") : css("--ink")); e.opacity = state === "old" ? .45 : .9;
+  m.transparent = p.ghost; m.opacity = p.ghost ? .22 : 1; m.depthWrite = !p.ghost; m.needsUpdate = true;
+}
+
+/* ---------- camera: fit a set of boxes seen from a direction into the free part of the stage ---------- */
+function corners(list) {   // list of [part, offset]
+  const out = []; for (const [p, o] of list) for (let k = 0; k < 8; k++) out.push(new THREE.Vector3((k & 1 ? p.max : p.min)[0] + o[0], (k & 2 ? p.max : p.min)[1] + o[1], (k & 4 ? p.max : p.min)[2] + o[2])); return out;
+}
+function rect(pts, q) {
+  const inv = q.clone().invert(), r = [1e9, -1e9, 1e9, -1e9, 0], v = new THREE.Vector3();
+  for (const p of pts) { v.copy(p).applyQuaternion(inv); r[0] = Math.min(r[0], v.x); r[1] = Math.max(r[1], v.x); r[2] = Math.min(r[2], v.y); r[3] = Math.max(r[3], v.y); r[4] += v.z / pts.length; }
+  return r;
+}
+function lookFrom(dir) { const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...dir), new THREE.Vector3(), new THREE.Vector3(0, 0, 1)); return new THREE.Quaternion().setFromRotationMatrix(m); }
+function fit(dir, all, fresh, zoom, w, h, pad) {
+  const q = lookFrom(dir), a = rect(corners(all), q);
+  if (zoom && fresh.length) {
+    const b = rect(corners(fresh), q), g = Math.max(b[1] - b[0], b[3] - b[2]) * .25, n = [b[0] - g, b[1] + g, b[2] - g, b[3] + g];
+    for (let k = 0; k < 4; k++) a[k] += (n[k] - a[k]) * zoom;
+  }
+  const W = Math.max(60, w - pad.l - pad.r), H = Math.max(60, h - pad.t - pad.b);
+  const mm = Math.max((a[1] - a[0]) / W, (a[3] - a[2]) / H, .02);        // mm per pixel
+  const x = (a[0] + a[1]) / 2 + (pad.r - pad.l) / 2 * mm, y = (a[2] + a[3]) / 2 + (pad.t - pad.b) / 2 * mm;
+  return { q, target: new THREE.Vector3(x, y, a[4]).applyQuaternion(q), mm };
+}
+function setCam(f, w, h) {
+  cam.left = -w / 2; cam.right = w / 2; cam.top = h / 2; cam.bottom = -h / 2; cam.zoom = 1 / f.mm;
+  cam.quaternion.copy(f.q); cam.position.copy(new THREE.Vector3(0, 0, 1000).applyQuaternion(f.q)).add(f.target); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+}
+function light() { key.position.copy(new THREE.Vector3(-500, 900, 900).applyQuaternion(cam.quaternion)); fill.position.copy(new THREE.Vector3(900, -100, 500).applyQuaternion(cam.quaternion)); }
+function pads() {
+  const small = innerWidth <= 900, boxed = !$("pbox").hidden;
+  return small ? { l: 14, r: 14, t: boxed ? 176 : 70, b: 60 } : { l: boxed ? 240 : 40, r: 40, t: 40, b: 64 };
+}
+
+/* ---------- showing a step ---------- */
+const stepAt = n => n ? book.steps[n - 1] : null;              // 0 is the cover
+const levels = s => [...new Set(s.groups.filter(g => g.items.some(x => x.from.some(Boolean))).map(g => g.at))].sort((a, b) => a - b);
+function compose(s) {       // which parts are visible, and how
+  for (const p of parts) { p.holder.visible = false; p.holder.position.set(0, 0, 0); }
+  if (!s) { for (const p of parts) { p.holder.visible = true; dress(p, "new"); } return; }
+  for (const i of s.before) { parts[i].holder.visible = true; dress(parts[i], s.groups.length || s.focus.length ? "old" : "new"); }
+  for (const g of s.groups) for (const x of g.items) { parts[x.i].holder.visible = true; dress(parts[x.i], "new"); }
+  for (const i of s.focus) dress(parts[i], "focus");
+}
+const HOLD = .9, MOVE = .9, REST = 2.4;
+function place(s, time) {   // time in seconds from "taken apart"
+  if (!s) return; const lv = levels(s);
+  for (const g of s.groups) {
+    let k = THREE.MathUtils.clamp((time - HOLD - lv.indexOf(g.at) * MOVE) / (MOVE * .9), 0, 1); k = 1 - k * k * (3 - 2 * k);
+    for (const x of g.items) parts[x.i].holder.position.set(x.from[0] * k, x.from[1] * k, x.from[2] * k);
+  }
+  guides.children.forEach(l => { l.material.opacity = THREE.MathUtils.clamp(1 - (time - HOLD - l.userData.level * MOVE) / (MOVE * .6), 0, 1); });
+}
+// rings: round parts too small to spot, and round places named in the step ("mark")
+const ringTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); x.lineWidth = 9; x.strokeStyle = "#fff"; x.arc(64, 64, 56, 0, 7); x.stroke(); return new THREE.CanvasTexture(c); })();
+const rings = [];
+function drawRings(s) {
+  for (const r of rings.splice(0)) { r.removeFromParent(); r.material.dispose(); } if (!s) return;
+  const put = (parent, at) => { const r = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, color: css("--accent"), transparent: true, depthTest: false })); r.position.set(...at); r.renderOrder = 6; parent.add(r); rings.push(r); };
+  for (const g of s.groups) if (!g.joined) for (const x of g.items) { const p = parts[x.i]; if (Math.max(...p.max.map((v, k) => v - p.min[k])) < 28 * fitted.mm) put(p.holder, p.min.map((v, k) => (v + p.max[k]) / 2)); }
+  for (const m of s.mark) put(scene, m);
+}
+const span = s => HOLD + levels(s).length * MOVE;
+function drawGuides(s) {
+  for (const l of [...guides.children]) { guides.remove(l); l.geometry.dispose(); l.material.dispose(); }
+  if (!s) return; const lv = levels(s);
+  const mid = p => p.min.map((v, k) => (v + p.max[k]) / 2);
+  for (const g of s.groups) {
+    if (!lv.includes(g.at)) continue;
+    let ends = g.items.map(x => [mid(parts[x.i]), x.from]);
+    if (g.joined && / ×2$/.test(g.name)) continue;          // a pair has no single centre line
+    if (g.joined) { const b = new THREE.Box3(); g.items.forEach(x => { b.expandByPoint(new THREE.Vector3(...parts[x.i].min)); b.expandByPoint(new THREE.Vector3(...parts[x.i].max)); }); ends = [[b.getCenter(new THREE.Vector3()).toArray(), g.items[0].from]]; }
+    for (const [c, f] of ends) {
+      if (!f.some(Boolean)) continue;
+      const a = new THREE.Vector3(...c), d = new THREE.Vector3(...f), geo = new THREE.BufferGeometry().setFromPoints([a.clone().add(d), a]);
+      const l = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: css("--accent"), dashSize: 3, gapSize: 2, transparent: true, depthTest: false }));
+      l.computeLineDistances(); l.renderOrder = 5; l.userData.level = lv.indexOf(g.at); guides.add(l);
+    }
+  }
+}
+function wanted(s, w, h, pad) {
+  if (!s) return fit([-0.8, -1, 0.75], parts.map(p => [p, [0, 0, 0]]), [], 0, w, h, pad);
+  const fresh = s.groups.flatMap(g => g.items.flatMap(x => [[parts[x.i], x.from], [parts[x.i], [0, 0, 0]]])), focus = s.focus.map(i => [parts[i], [0, 0, 0]]);
+  return fit(s.view, [...s.before.map(i => [parts[i], [0, 0, 0]]), ...fresh], [...fresh, ...focus], s.zoom, w, h, pad);
+}
+function aim(jump) {
+  const w = stage.clientWidth, h = stage.clientHeight, to = wanted(stepAt(at), w, h, pads());
+  if (jump || calm.matches || !fitted) { tween = null; setCam(to, w, h); controls.target.copy(to.target); }
+  else tween = { from: { q: cam.quaternion.clone(), target: controls.target.clone(), mm: 1 / cam.zoom }, to, k: 0 };
+  fitted = to; controls.enabled = !tween;
+}
+
+/* ---------- pictures of parts for the box ---------- */
+const thumbs = new Map();
+function snap(w, h, ratio, type, draw) {      // render something else, then hand the canvas back
+  const old = renderer.getPixelRatio(), size = renderer.getSize(new THREE.Vector2());
+  renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); draw(); light(); renderer.render(scene, cam);
+  const url = canvas.toDataURL(type, .85); renderer.setPixelRatio(old); renderer.setSize(size.x, size.y, false); return url;
+}
+function thumb(id, list, view) {
+  const k = id + css("--box"); if (thumbs.has(k)) return thumbs.get(k);
+  drawRings(null); const seen = parts.map(p => p.holder.visible), pos = parts.map(p => p.holder.position.clone()); guides.visible = false;
+  for (const p of parts) p.holder.visible = false;
+  for (const p of list) { p.holder.visible = true; p.holder.position.set(0, 0, 0); dress(p, "new"); }
+  scene.background = new THREE.Color(css("--box"));
+  const url = snap(168, 120, 2, "image/png", () => setCam(fit(view, list.map(p => [p, [0, 0, 0]]), [], 0, 168, 120, { l: 8, r: 8, t: 8, b: 8 }), 168, 120));
+  parts.forEach((p, i) => { p.holder.visible = seen[i]; p.holder.position.copy(pos[i]); }); guides.visible = true; scene.background = new THREE.Color(css("--stage"));
+  thumbs.set(k, url); return url;
+}
+function callouts(s) {       // [{ n, name, kind, parts }]
+  const out = new Map();
+  for (const g of s.groups) {
+    if (g.joined) { out.set("sub:" + g.name, { n: 1, name: g.name.replace(/ ×2$/, ""), twice: / ×2$/.test(g.name), kind: null, list: g.items.map(x => parts[x.i]) }); continue; }
+    for (const x of g.items) { const p = parts[x.i], c = out.get(p.label); if (c) c.n++; else out.set(p.label, { n: 1, name: p.label, kind: p.kind, list: [p] }); }
+  }
+  return [...out.values()].map(c => ({ ...c, n: c.twice ? 2 : c.n }));
+}
+
+/* ---------- text ---------- */
+function flipped(n) {        // seen from the other side than the last time this assembly was shown?
+  const s = stepAt(n); if (!s?.before.length) return "";
+  for (let k = n - 1; k > 0; k--) { const o = stepAt(k); if (o.chapter !== s.chapter) return ""; if (o.sub !== s.sub) continue;
+    const a = new THREE.Vector3(...s.view).normalize(), b = new THREE.Vector3(...o.view).normalize(); return a.dot(b) < -.1 && (/^[AB]$/.test(s.chapter) || s.sub || a.z * b.z < 0 ? "Turn it over" : "Go round to the other side"); }
+  return "";
+}
+function para(kind, head, text) { const b = el("div", "box " + kind); b.append(el("b", "", head + " "), text); return b; }
+function writeSide(n) {
+  const side = $("side"), s = stepAt(n); side.replaceChildren(); side.scrollTop = 0;
+  if (!s) {
+    side.append(el("h2", "", "Before you start"));
+    const saved = book.steps.findIndex(x => x.id === store.get("build-step")) + 1;
+    if (saved > 0) { const b = el("button", "go", `Continue at step ${stepAt(saved).id}`); b.type = "button"; b.style.alignSelf = "start"; b.onclick = () => go(saved); side.append(b); }
+    side.append(el("p", "tools", "Each page is one step. New parts are in full colour and move into place; what you already built is faded. The box shows what to pick up. Drag the picture to look around."));
+    side.append(el("h3", "", "Front, back and sides"), el("p", "tools", "The front is the end with the anchor block and the electronics box. The motor pods are at the back. Right means right when you stand behind the rover."));
+    side.append(el("h3", "", "Tools")); const ul = el("ul", "plain"); data.tools.forEach(x => ul.append(el("li", "", x))); side.append(ul);
+    side.append(el("h3", "", "Cut these first")); const tb = el("table"), body = el("tbody");
+    for (const [a, b, c] of data.cut) { const r = el("tr"), d = el("td", "", a); if (c) d.append(el("small", "", c)); r.append(d, el("td", "", b)); body.append(r); } tb.append(body); side.append(tb);
+    side.append(el("p", "note", "Print settings and fit checks are in docs/build-TM.md. Print the fit coupon TS-02 first."));
+    return;
+  }
+  const ch = book.chapters.find(c => c.id === s.chapter);
+  side.append(el("p", "where", s.sub ? `${ch.title} · ${s.subTitle}, on the bench` : ch.title), el("h2", "", s.title));
+  if (s.n === 1 && ch.intro) side.append(el("p", "tools", ch.intro));
+  const ol = el("ol"); s.do.forEach(x => ol.append(el("li", "", x))); side.append(ol);
+  if (s.warn) side.append(para("warn", "Watch out:", s.warn));
+  if (s.tip) side.append(para("tip", "Tip:", s.tip));
+  if (s.tools.length) { const p = el("p", "tools"); p.append(el("b", "", "Tools: "), s.tools.join(", ")); side.append(p); }
+  if (s.note) side.append(el("p", "note", s.note));
+}
+function writeParts(s) {
+  const list = s ? callouts(s) : []; $("plist").replaceChildren(); $("pbox").hidden = !list.length;
+  for (const c of list) {
+    const li = el("li"), img = el("img"), d = el("div"); img.alt = ""; img.src = thumb((s.chapter === "B" ? "B" : "") + c.name + c.list.length, c.list, s.view);
+    d.append(el("b", "", c.n + "×"), el("span", "", c.name)); if (c.kind) d.append(el("i", c.kind, KIND[c.kind])); li.append(img, d); $("plist").append(li);
+  }
+}
+function writeBar() {
+  const s = stepAt(at); $("bar").replaceChildren(...book.chapters.map(c => {
+    const b = el("button"), tr = el("span", "track"), f = el("span", "fill"); b.type = "button"; b.style.setProperty("--n", Math.max(c.count, 7)); b.title = c.title;
+    f.style.width = THREE.MathUtils.clamp((at - c.first) / c.count, 0, 1) * 100 + "%"; if (s?.chapter === c.id) b.setAttribute("aria-current", "step");
+    tr.append(f); b.append(tr, el("span", "name", `${c.id} ${c.title}`)); b.onclick = () => go(c.first + 1); return b; }));
+}
+function go(n, jump) {
+  at = THREE.MathUtils.clamp(n, 0, book.steps.length); const s = stepAt(at);
+  t = 0; playing = !calm.matches;
+  compose(s); drawGuides(s); writeParts(s); compose(s); place(s, 0); writeSide(at); writeBar();
+  $("num").textContent = s ? s.id : ""; const turn = flipped(at); $("turn").hidden = !turn; $("turn-t").textContent = turn || "";
+  const moves = !!s && levels(s).length > 0; $("play").hidden = false; $("b-play").hidden = $("scrub").hidden = !moves; mode = moves ? "move" : "still"; label();
+  $("b-prev").disabled = at === 0; $("b-next").disabled = at === book.steps.length; $("b-next").textContent = at ? "Next" : "Start";
+  history.replaceState(null, "", s ? "#" + s.id : location.pathname + location.search); if (s) store.set("build-step", s.id);
+  document.title = s ? `${s.id} ${s.title} · Rover Build Instructions` : "Rover Build Instructions";
+  aim(jump); drawRings(s); if (innerWidth <= 900) scrollTo(0, 0);
+}
+const label = () => $("b-play").textContent = playing ? "Pause" : "Play";
+
+/* ---------- loop ---------- */
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (tween) {
+    tween.k = Math.min(1, tween.k + dt / .5); const e = tween.k * tween.k * (3 - 2 * tween.k), { from, to } = tween;
+    const f = { q: from.q.clone().slerp(to.q, e), target: from.target.clone().lerp(to.target, e), mm: from.mm * Math.pow(to.mm / from.mm, e) };
+    setCam(f, stage.clientWidth, stage.clientHeight); controls.target.copy(f.target); if (tween.k === 1) { tween = null; controls.enabled = true; }
+  } else controls.update();
+  const s = stepAt(at);
+  if (mode === "move") {
+    if (playing) { t += dt; if (t > span(s) + REST) t = 0; $("scrub").value = Math.min(1, Math.max(0, (t - HOLD) / (span(s) - HOLD))); }
+    place(s, t);
+  }
+  for (const r of rings) r.scale.setScalar(34 / cam.zoom);
+  light(); renderer.render(scene, cam);
+}
+function resize() { renderer.setSize(stage.clientWidth, stage.clientHeight, false); if (book) { aim(true); drawRings(stepAt(at)); } }
+
+/* ---------- printing: every step as a picture ---------- */
+async function print() {
+  const btn = $("b-print"), text = btn.textContent, keep = at; btn.disabled = true; mode = "still"; tween = null; const out = [];
+  scene.background = new THREE.Color(0xffffff);
+  for (let n = 1; n <= book.steps.length; n++) {
+    const s = stepAt(n); compose(s); drawGuides(s); drawRings(null); place(s, 0);
+    const card = el("div", "card"), img = el("img", "pic"), d = el("div"), h = el("h2"); scene.background = new THREE.Color(0xffffff);
+    img.src = snap(696, 756, 2, "image/jpeg", () => setCam(wanted(s, 696, 756, { l: 12, r: 12, t: 12, b: 12 }), 696, 756)); img.alt = "";
+    h.append(el("b", "", s.id), s.title); d.append(h); const c = callouts(s);
+    if (c.length) { const ul = el("ul", "ps"); c.forEach(x => ul.append(el("li", "", `${x.n}× ${x.name}`))); d.append(ul); }
+    const ol = el("ol"); s.do.forEach(x => ol.append(el("li", "", x))); d.append(ol);
+    if (s.warn) d.append(el("p", "", "Watch out: " + s.warn)); if (s.tip) d.append(el("p", "", "Tip: " + s.tip)); if (s.tools.length) d.append(el("p", "", "Tools: " + s.tools.join(", ")));
+    card.append(img, d); out.push(card); btn.textContent = `Drawing ${n} of ${book.steps.length}`; if (n % 4 === 0) await new Promise(r => setTimeout(r));
+  }
+  $("book").replaceChildren(...out); scene.background = new THREE.Color(css("--stage")); btn.textContent = text; btn.disabled = false; go(keep, true);
+  await Promise.all([...$("book").querySelectorAll("img")].map(i => i.decode().catch(() => {}))); window.print();
+}
+
+/* ---------- controls ---------- */
+$("b-next").onclick = () => go(at + 1); $("b-prev").onclick = () => go(at - 1); $("b-view").onclick = () => aim();
+$("b-play").onclick = () => { playing = !playing; label(); };
+$("scrub").oninput = e => { playing = false; label(); t = HOLD + e.target.value * (span(stepAt(at)) - HOLD); };
+$("b-toc").onclick = () => $("toc").showModal(); $("toc-x").onclick = () => $("toc").close(); $("toc").onclick = e => { if (e.target === $("toc")) $("toc").close(); };
+$("b-print").onclick = () => book && print();
+addEventListener("keydown", e => {
+  if (!book || $("toc").open || e.target.matches("input,select")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(at + 1); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(at - 1); }
+});
+const fromHash = () => book.steps.findIndex(s => "#" + s.id === location.hash) + 1;
+addEventListener("hashchange", () => book && go(fromHash()));
+const retheme = () => { if (!book) return; scene.background = new THREE.Color(css("--stage")); go(at, true); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* ---------- start ---------- */
+let data;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  scene.background = new THREE.Color(css("--stage"));
+  controls = new OrbitControls(cam, canvas); controls.zoomToCursor = true;
+  const [gltf, json] = await Promise.all([
+    new GLTFLoader().loadAsync("rover.json", e => { if (e.total) $("status").textContent = `Loading the 3D model… ${Math.min(100, Math.round(e.loaded / e.total * 100))} %`; }),
+    fetch("build-steps.json").then(r => { if (!r.ok) throw new Error("steps"); return r.json(); }),
+  ]);
+  data = json; gltf.scene.updateMatrixWorld(true); const meshes = []; gltf.scene.traverse(o => o.isMesh && meshes.push(o)); meshes.forEach(addPart);
+  book = expand(data, parts); if (book.errors.length) console.warn("Build steps and model don't match:\n" + book.errors.join("\n"));
+  for (const c of book.chapters) {
+    const d = el("div"); $("toc-list").append(el("h3", "", `${c.id} ${c.title}`), d);
+    for (let k = 1; k <= c.count; k++) { const n = c.first + k, b = el("button"); b.type = "button"; b.append(el("b", "", stepAt(n).id), stepAt(n).title); b.onclick = () => { $("toc").close(); go(n); }; d.append(b); }
+  }
+  $("status").hidden = true; new ResizeObserver(resize).observe(stage);
+  renderer.setSize(stage.clientWidth, stage.clientHeight, false); go(fromHash(), true); requestAnimationFrame(frame);
+  window.buildGuide = { go, get steps() { return book.steps; }, freeze(sec) { playing = false; t = sec; } };      // for the picture test
+} catch (e) {
+  console.error(e); $("status").hidden = false; $("status").textContent = renderer ? "The 3D model didn't load. Check the connection and reload the page." : "This browser can't show 3D pictures (WebGL is off).";
+}
+</script>
+</body>
+</html>

@@ -8,6 +8,9 @@ An underwater rover that drives along the underside of boat hulls to inspect and
 - **Buoyancy:** close to neutral in water. Flotation material makes up the difference.
 - **Maintenance:** each track side is a self-contained module that comes off the chassis quickly.
 
+## Build it
+Step-by-step instructions: https://axenu.github.io/hull-rover/build.html
+
 ## Folder layout
 | Path | Contents |
 |---|---|
@@ -22,6 +25,8 @@ An underwater rover that drives along the underside of boat hulls to inspect and
 | `software/` | Firmware (Pico), rover service (Pi 5), ground app, tests |
 | `docs/buoyancy.md` | Weight vs. volume budget and foam plan |
 | `docs/procurement.md` | Shopping list for bought parts, with the reasoning |
+| `site/` | The published site: build guide, 3D model, shopping list |
+| `tools/` | Checks the build guide against the 3D model (see `CLAUDE.md`) |
 | `cad/` | SolidCraft designs (`<ID>_<name>.sc`) and exports (`<ID>_<name>_<variant>_<rev>.stl`), see D006 |
 | `reference/` | Photos, datasheets, sketches of bought parts |
 

@@ -151,18 +151,9 @@ select { font: 500 13px var(--f-body); color: var(--ink); background: var(--surf
 .savestate::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: 8px; vertical-align: 1px; }
 .savestate.synced::before { background: var(--ok); }
 
-/* build order */
-.phase { display: grid; gap: 10px; }
-.phase ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.phase li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; padding: 10px 12px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
-.phase li.done { opacity: .55; }
-.phase li.done .txt span.t { text-decoration: line-through; text-decoration-color: var(--muted); }
 .chk { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--printed); cursor: pointer; }
 .txt { min-width: 0; }
 .txt .n { font-family: var(--f-mono); color: var(--muted); margin-right: 4px; }
-#phases { display: grid; gap: 22px; }
-.progress { font: 500 13px var(--f-mono); color: var(--muted); }
 footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 4px; }
 code { font-family: var(--f-mono); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -176,7 +167,7 @@ code { font-family: var(--f-mono); font-size: 13px; }
     <h1>Track module assembly</h1>
     <p class="lede">Exploded views of one right-hand track module, built from the CAD. Every part you print or buy has a number. Tap a number in a drawing or a row in a list to find the part. The left module is the mirror image and uses the same parts, except the tension screws.</p>
     <nav class="jump" aria-label="On this page">
-      <a href="#views">Exploded views</a><a href="#shop">Shopping list</a><a href="#build">Build order</a><a href="viewer.html"><b>3D model of the whole rover →</b></a>
+      <a href="#views">Exploded views</a><a href="#shop">Shopping list</a><a href="build.html"><b>Step-by-step build instructions →</b></a><a href="viewer.html"><b>3D model of the whole rover →</b></a>
     </nav>
     <div class="legend" aria-label="Callout colours">
       <span><i class="dot printed"></i>Printed (PETG)</span>
@@ -236,17 +227,13 @@ code { font-family: var(--f-mono); font-size: 13px; }
   </section>
 
   <section id="build" aria-labelledby="build-h">
-    <div class="sheet-head">
-      <h2 id="build-h">Build order</h2>
-      <span class="progress" id="progress"></span>
-    </div>
-    <p class="lede">From <code>docs/build-TM.md</code>. Tick steps as you go; they're saved the same way as the shopping list.</p>
-    <div id="phases"></div>
+    <h2 id="build-h">Build order</h2>
+    <p class="lede">The whole rover, one step per page, with every screw shown going in. <a href="build.html"><b>Open the build instructions →</b></a></p>
   </section>
 
   <footer>
     <span>Source: <code>cad/TM-ASM_exploded.sc</code> (an exploded copy of <code>TM-ASM_track-module.sc</code>). Print files: <code>print/track-module-R/</code>.</span>
-    <span>Mounting the module on the rover (2× M4×12 from above, 2× M4×10 through the bottom ears) is covered in D056, not on these sheets.</span>
+    <span>Mounting the module on the rover is chapter F of the <a href="build.html#F1">build instructions</a>.</span>
   </footer>
 </div>
 
@@ -258,7 +245,7 @@ const PARTS = {
   1:  ["Inner frame plate, right", "TM-05 v1.0", "1", "printed", "Print file 08. Track face down, diagonal on the XL."],
   2:  ["M4 heat-set insert, short (Ø5.6 × 4)", "H4", "4", "bought", "Pod-cap screws, into the inner plate's inboard face."],
   3:  ["Shaft seal 8×22×7, NBR double lip", "TM-11", "1", "bought", "Into the front pocket of the pod cap, lip toward the pulley."],
-  4:  ["Bearing 608-2RS, stainless (front)", "TM-15", "1", "bought", "Front pocket of the pod cap, behind the seal."],
+  4:  ["Bearing 608-2RS, stainless (front)", "TM-15", "1", "bought", "Front pocket of the pod cap. Goes in before the seal."],
   5:  ["Pod front cap + motor cage", "TM-14 v3.1", "1", "printed", "Print file 03, flange face down, no supports. 100 % infill, 5 perimeters."],
   6:  ["M4×10 socket head, A4", "H5", "4", "bought", "Cap flange to plate inserts, from the pod side."],
   7:  ["Bearing 608-2RS, stainless (rear)", "TM-15", "1", "bought", "Rear pocket, pressed in through the cage windows."],
@@ -338,7 +325,7 @@ const SHOP = [
     ["rod8", "316 stainless rod Ø8", "103.6 mm", "~0.8 m", "2 m", "Drive shafts 2 × 103.6, brush stub shafts, 4 brush guide rods ~84 mm.", [22]],
     ["tube10", "316 stainless tube 10×1 (ID 8)", "181 mm", "362 mm", "1 m", "Road-wheel pins 8 × 42.5, slider sleeves 2 × 11.", [16,28]],
     ["tube5", "Stainless tube Ø5 × 0.9 (ID 3.2), or M3 spacer OD 5", "6 × 26.8 mm", "12 × 26.8 mm", "0.5 m", "Pulley clamp sleeves.", [19]],
-    ["pvc", "PVC tube Ø50 × 1.8 (ID 46.4)", "135.5 mm", "0.52 m", "1 m", "Pods: 2 × 135.5 drive, 2 × 125 brush. Measure the ID before printing the caps.", [10]],
+    ["pvc", "PVC tube Ø50 × 1.8 (ID 46.4)", "135.5 mm", "0.54 m", "1 m", "4 pods × 135.5 mm. Measure the ID before printing the caps.", [10]],
   ]},
   { group: "Fasteners, A4 stainless", items: [
     ["m3x8", "M3×8 socket head", "3", "12", "20", "Gearbox to the TM-16 motor plate, 3 per motor.", [40]],
@@ -416,46 +403,6 @@ const SHOP = [
   ]},
 ];
 
-const STEPS = [
-  { phase: "Before you start", items: [
-    ["Print the fit coupon (TS-02) and check every fit before the big parts.", []],
-    ["Press the outer-plate bearing into the outer plate's pocket. It stands 2 mm proud.", [34,33]],
-  ]},
-  { phase: "Inner plate", items: [
-    ["Heat-set the inserts: 4 for the pod cap and 2 in the bottom ears on the inboard face, 2 into the top of the lock bosses, and 3 for the spine on the track face.", [2,15,14,13,1]],
-    ["Push the 4 road-wheel pins into their pockets.", [16]],
-  ]},
-  { phase: "Pulleys", items: [
-    ["Idler: press a 608 into each idler half.", [24,23]],
-    ["Both pulleys: drop an M3 nut into each hex pocket and push the 3 sleeves through one half.", [21,19,18]],
-    ["Join the halves with 3× M3×30 each. Tighten with a 2.5 mm key until the sleeves clamp; the plastic must not squeeze.", [20]],
-  ]},
-  { phase: "Motor pod (sheet 2)", items: [
-    ["Pod front cap: press the seal (lip toward the pulley side), then the front 608, into the front pocket. Press the rear 608 into the rear pocket.", [3,4,7,5]],
-    ["Heat-set 3 M3 inserts into the motor plate rim. On the bench, bolt the gearmotor to the plate with 3× M3×8. Fit the coupler on the motor shaft; don't tighten it yet. Slide motor + plate into the back of the cage until it stops, line up the inserts with the holes and fit 3× M3×8 countersunk.", [42,39,9,40,8,41]],
-    ["Cap to plate: flange flat on the plate, 4× M4×10 into the inserts from the pod side, finger-tight only. The shaft centres the cap; tighten the bolts once the shaft spins freely.", [6,2]],
-  ]},
-  { phase: "Drive line and running gear", items: [
-    ["Slide the drive shaft in from the track side, through the seal and both bearings into the coupler. The filed flat points to the pulley end.", [22]],
-    ["Slide the drive pulley onto the D-flat between the plates.", [18]],
-    ["Slide the 4 road wheels onto the pins.", [17]],
-    ["Idler stack on the slot: shim, idler (with the spacer between its bearings), shim.", [26,23,25]],
-    ["Slider with its sleeve and captive M8 nut goes on the inner side. Drop the 2 M5 nuts in, then fit both M5×35 tension screws from the front, above and below the axle.", [27,28,29,30,31]],
-  ]},
-  { phase: "Close the module", items: [
-    ["Fit the track over the pulleys and wheels.", [32]],
-    ["Fit the outer plate: the 4 pins locate it and the spine lands on the inner plate. 3× M4×10 through the spine counterbores (3 mm key).", [33,35]],
-    ["Fit the M8×80 idler bolt from the outer plate side into the slider nut (13 mm wrench).", [38]],
-    ["Through the cage windows, slide the coupler along the motor shaft until it touches the rear 608 inner race, then tighten its motor-side clamp.", [8]],
-    ["Washer and collar on the outer shaft end. Set the collar for ~0.1 mm end play, then tighten the coupler's shaft-side clamp.", [36,37]],
-    ["Tension both M5 screws evenly until the top run deflects ~5 mm.", [31]],
-  ]},
-  { phase: "Finish the pod (sheet 2)", items: [
-    ["Grease the O-rings and push the tube over the front cap until it touches the flange.", [10,5]],
-    ["Feed the cable through the gland in the rear cap and connect the motor. Push the rear cap in until its rim touches the tube.", [12,11]],
-    ["Drill Ø3.2 at the 4 pilot holes, 3.5 mm from each tube end, and fit the M3×8 self-tappers.", [10]],
-  ]},
-];
 
 function load(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } }
 function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
@@ -608,41 +555,6 @@ resetBtn.addEventListener("click", () => {
   renderShop();
 });
 
-/* ---------- build order ---------- */
-let done = load("tm-steps", {});
-const phases = document.getElementById("phases");
-let n = 0, totalSteps = 0;
-STEPS.forEach(ph => {
-  const box = document.createElement("div"); box.className = "phase";
-  box.innerHTML = `<h3>${ph.phase}</h3>`;
-  const ol = document.createElement("ol");
-  ph.items.forEach(([text, refs]) => {
-    const key = "s" + (++n); totalSteps++;
-    const li = document.createElement("li");
-    li.innerHTML = `<input type="checkbox" class="chk" id="${key}" aria-label="Step ${n} done"><div class="txt"><span class="n">${n}.</span><span class="t">${text}</span> ${refs.length ? `<span class="refs">${refChips(refs)}</span>` : ""}</div>`;
-    const cb = li.querySelector("input");
-    cb.checked = !!done[key]; li.classList.toggle("done", cb.checked);
-    cb.addEventListener("change", () => {
-      done[key] = cb.checked; li.classList.toggle("done", cb.checked);
-      persist("steps"); updateProgress();
-    });
-    ol.appendChild(li);
-  });
-  box.appendChild(ol); phases.appendChild(box);
-});
-function updateProgress() {
-  const c = Object.values(done).filter(Boolean).length;
-  document.getElementById("progress").textContent = `${c} of ${totalSteps} steps done`;
-}
-updateProgress();
-
-function applySteps() {
-  document.querySelectorAll("#phases li").forEach(li => {
-    const cb = li.querySelector("input"); cb.checked = !!done[cb.id]; li.classList.toggle("done", cb.checked);
-  });
-  updateProgress();
-}
-
 /* ---------- saving: on the page itself when it can, else in this browser ---------- */
 const saveNote = document.getElementById("savestate");
 const SYNCED = "Saved with the page: the same ticks on every device you open it on.";
@@ -651,12 +563,12 @@ let dbDocs = null;
 const pending = {}, dirty = {}, chains = {};
 
 function persist(which) {
-  save(which === "shop" ? "tm-shop" : "tm-steps", which === "shop" ? shop : done);
+  save("tm-shop", shop);
   if (!dbDocs) return;
   dirty[which] = true;
   clearTimeout(pending[which]);
   pending[which] = setTimeout(() => {
-    const body = JSON.parse(JSON.stringify(which === "shop" ? { items: shop } : { done }));
+    const body = JSON.parse(JSON.stringify({ items: shop }));
     chains[which] = (chains[which] || Promise.resolve())
       .then(() => dbDocs[which].set(body))
       .then(() => { dirty[which] = false; setNote(SYNCED, true); },
@@ -673,25 +585,23 @@ async function connect() {
   try { db = await window.claude.use("db"); } catch (e) { db = null; }
   if (!db) return;
   setNote("Loading saved ticks…");
-  dbDocs = { shop: db.doc("tracking/shop"), steps: db.doc("tracking/steps") };
+  dbDocs = { shop: db.doc("tracking/shop") };
   const timer = setTimeout(() => setNote("Can't reach the saved ticks yet; showing this browser's copy."), 10000);
   const handle = which => snap => {
     if (!snap.metadata.fromCache) clearTimeout(timer);
     if (dirty[which] || snap.metadata.hasPendingWrites) return;   // our own newer change is on its way
     if (snap.exists) {
       const d = snap.data() || {};
-      if (which === "shop") { shop = JSON.parse(JSON.stringify(d.items || {})); save("tm-shop", shop); renderShop(); }
-      else { done = JSON.parse(JSON.stringify(d.done || {})); save("tm-steps", done); applySteps(); }
+      shop = JSON.parse(JSON.stringify(d.items || {})); save("tm-shop", shop); renderShop();
       if (!snap.metadata.fromCache) setNote(SYNCED, true);
     } else if (!snap.metadata.fromCache) {
       // nothing saved on the page yet: keep any ticks already made in this browser
-      if (Object.keys(which === "shop" ? shop : done).length) persist(which);
+      if (Object.keys(shop).length) persist(which);
       setNote(SYNCED, true);
     }
   };
   const fail = () => { clearTimeout(timer); setNote("Can't reach the saved ticks; changes are kept in this browser for now."); };
   dbDocs.shop.onSnapshot(handle("shop"), fail);
-  dbDocs.steps.onSnapshot(handle("steps"), fail);
 }
 
 const startSheet = load("tm-sheet", "B");

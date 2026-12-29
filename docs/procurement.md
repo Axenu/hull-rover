@@ -16,7 +16,7 @@ Status: **proposal, nothing ordered yet**. Prices are rough (Nov 2026). Check se
 | 2c | **Drillbrush 5" Marine spin brush** (1/4" hex) | 2 (+2 spare) | D023 |
 | 2c2 | 1/4" hex socket coupler for an 8 mm shaft (set screw) | 2 (+1) | Brush shank → stub shaft (D031) |
 | 2c3 | Compression springs, stainless, ID ≥ 8.5 mm, ~30–40 mm free length, ~1–2 N/mm | 4 (+assortment) | Brush units (D031). Pick the rate after a test |
-| 2c4 | Extra for 2 brush pods: S608 ×4, 8×22×7 seals ×2, 40×3 O-rings ×4, M4×16 countersunk ×8, 8 mm rod for 2 stub shafts + 4 guide rods (~90 mm) | – | Same pod design as the drive (D031) |
+| 2c4 | Extra for 2 brush pods: S608 ×4, 8×22×7 seals ×2, 40×3 O-rings ×6, 8 mm rod for 2 stub shafts (65.5 mm, D060) + 4 guide rods (84 mm) | – | Same pod design as the drive (D031). Carriage screws are in H5 |
 | 2d | **ApisQueen U5 thruster (single), 12–24 V, with bi-directional ESC** | 1 | D034. Rinse with fresh water after use |
 | 2e | Outdoor Cat5e cable (PE jacket) + **power pair ≥ 2.5 mm² (4 mm² preferred)**, or a combined ROV tether | ~20 m | D026/D034: 24 V with up to ~20 A for the thruster. Add small floats along it |
 | 2f | Closed-cell foam (XPS or PVC sheet, 30 mm) | ~1.5 L (e.g. 300 × 200 × 30 ×1 + offcuts) | Flotation, see `buoyancy.md` (D038). Straps to hold it |
@@ -110,7 +110,7 @@ Prices are rough (Nov 2026, EUR, incl. VAT where known). Check stock before orde
 | P1 | Shaft coupler **6 mm → 8 mm, clamp hubs (not set screws), OD ≤ 18 mm, length ≤ 23 mm** | 4 (+1) | Inside the TM-14 cage (2 drive + 2 brush). Holds the drive shaft outward (D053) |
 | P2 | M3 × 8 socket screws (A2/A4) for the gearbox face | 12 (+4) | 3 per motor, through the TM-16 motor plate (D058) |
 | P2b | M3 × 8 DIN 7991 countersunk A2/A4 + **M3 heat-set inserts** (Ø4 × 5.7) | 12 + 12 (+4 each) | TM-16 plate to the TM-14 cage, 3 per pod, radial (D058) |
-| P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 2 × 135.5 + 2 × 125 mm (~0.55 m) | Pod tubes, offset 7 mm from the shaft |
+| P3 | PVC/acrylic tube **Ø50 × 1.8 (ID 46.4)** | 4 × 135.5 mm (~0.55 m) | Pod tubes, offset 7 mm from the shaft. Same length for drive and brush (D060) |
 | P4 | O-ring 40×3 NBR for the Ø46.4 bore | 3 per pod (12) + spares | 2 on TM-14, 1 on TM-10 (D053). Re-check on the measured tube |
 | P5 | **M12×1.5 IP68 cable gland**, nylon, 3–6.5 mm cable | 4 (+1) | Screws into TM-10's printed thread (D053) |
 | P6 | M3 × 8 self-tapping screws, A2/A4 | 16 | Tube retention, 4 per pod (D053) |

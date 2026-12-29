@@ -1,0 +1,2679 @@
+{
+ "about": "Build order for build.html. Selectors: p = start of the part label in rover.json; x/y/z = where the part's centre must be (CAD mm; in module chapters y is written for the right side). from = where the part comes from (mm). at = order inside the step. ignore = simplified or drilled-in-place parts the checker may pass through. mark = points to ring. known (on a step) = a clash that is accepted for now, with the reason. See CLAUDE.md. Check with: cd tools && npm run check",
+ "tools": [
+  "Hex keys 2, 2.5, 3 and 4 mm (the 3 mm one with a 45 mm or longer blade)",
+  "13 mm wrench or socket",
+  "Soldering iron with M4 and M3 insert tips",
+  "Vise with soft jaws and a 21–22 mm socket for pressing bearings",
+  "Drill with a 3.2 mm bit",
+  "Hacksaw or pipe cutter, flat file, deburring tool",
+  "Two blocks or stacks of books, at least 80 mm high",
+  "Silicone grease (O-rings and seals), masking tape, calipers, 2-part epoxy"
+ ],
+ "cut": [
+  [
+   "Drive shaft, 8 mm 316 rod",
+   "2 × 103.6 mm",
+   "File a 0.5 mm deep flat over 56 mm at one end. Round off the other end."
+  ],
+  [
+   "Brush stub shaft, 8 mm 316 rod",
+   "2 × 65.5 mm",
+   "Round off both ends."
+  ],
+  [
+   "Brush guide rod, 8 mm 316 rod",
+   "4 × 84 mm",
+   "Round off the top end."
+  ],
+  [
+   "Road-wheel pin, 10×1 316 tube",
+   "8 × 42.5 mm",
+   "Deburr inside and out."
+  ],
+  [
+   "Slider sleeve, 10×1 316 tube",
+   "2 × 11 mm",
+   ""
+  ],
+  [
+   "Pulley sleeve, Ø5 × 0.9 tube",
+   "12 × 26.8 mm",
+   "The length sets the clamp. Keep all 12 the same."
+  ],
+  [
+   "Pod tube, Ø50 × 1.8 PVC",
+   "4 × 135.5 mm",
+   "Cut square. Chamfer the inside edges so they don't cut the O-rings."
+  ]
+ ],
+ "chapters": [
+  {
+   "id": "A",
+   "title": "Right track module",
+   "group": "Right track module",
+   "side": "R",
+   "intro": "One complete drive unit. It can run on the bench by itself.",
+   "steps": [
+    {
+     "title": "Pod and corner inserts",
+     "show": [
+      "TM-05"
+     ],
+     "add": [
+      {
+       "p": "TM-05"
+      },
+      {
+       "p": "M4 heat-set insert",
+       "y": [
+        160,
+        164.5
+       ],
+       "z": [
+        -32,
+        32
+       ],
+       "x": [
+        -30,
+        25
+       ],
+       "from": [
+        0,
+        -35,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "M4 heat-set insert",
+       "g": "Mounting hardware",
+       "z": [
+        -40,
+        -30
+       ],
+       "from": [
+        0,
+        -35,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Lay the inner plate with its track face down, so the side with the anchor block is up.",
+      "Melt 6 M4 inserts in, flush with the face: 4 around the big hole, 2 in the bottom corners."
+     ],
+     "tools": [
+      "Soldering iron, M4 tip"
+     ],
+     "tip": "About 220 °C for PETG. Stop just above flush and press the last bit down with something flat and cold.",
+     "view": [
+      -0.45,
+      -1,
+      0.5
+     ]
+    },
+    {
+     "title": "Lock inserts",
+     "add": [
+      {
+       "p": "M4 heat-set insert",
+       "g": "Mounting hardware",
+       "z": [
+        35,
+        41
+       ],
+       "y": [
+        155,
+        165
+       ],
+       "from": [
+        0,
+        0,
+        35
+       ]
+      }
+     ],
+     "do": [
+      "Stand the plate on its bottom edge.",
+      "Melt 1 M4 insert into the top of each lock boss, one at each end of the plate."
+     ],
+     "tools": [
+      "Soldering iron, M4 tip"
+     ],
+     "warn": "These two hold the whole module on the rover. Keep them straight.",
+     "view": [
+      -0.35,
+      -0.8,
+      1
+     ]
+    },
+    {
+     "title": "Spine inserts",
+     "add": [
+      {
+       "p": "M4 heat-set insert",
+       "y": [
+        163,
+        167
+       ],
+       "x": [
+        40,
+        270
+       ],
+       "from": [
+        0,
+        35,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Turn the plate over, track face up.",
+      "Melt 3 M4 inserts in along the middle."
+     ],
+     "tools": [
+      "Soldering iron, M4 tip"
+     ],
+     "view": [
+      0.45,
+      1,
+      0.5
+     ]
+    },
+    {
+     "title": "Slider: sleeve and nuts",
+     "sub": "slider",
+     "subTitle": "Tensioner slider",
+     "add": [
+      {
+       "p": "TM-04A"
+      },
+      {
+       "p": "Slider sleeve",
+       "from": [
+        0,
+        28,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "Tension nut",
+       "z": [
+        2,
+        20
+       ],
+       "from": [
+        0,
+        0,
+        28
+       ],
+       "at": 2
+      },
+      {
+       "p": "Tension nut",
+       "z": [
+        -20,
+        -2
+       ],
+       "from": [
+        0,
+        0,
+        -28
+       ],
+       "at": 2
+      }
+     ],
+     "do": [
+      "Push the 11 mm sleeve into the round hole on the flat side.",
+      "Drop an M5 nut into the slot at each end."
+     ],
+     "tip": "A strip of tape over each slot keeps the nuts in until the screws are through.",
+     "view": [
+      0.6,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Hang the slider on the plate",
+     "add": [
+      {
+       "sub": "slider",
+       "from": [
+        0,
+        -45,
+        0
+       ]
+      },
+      {
+       "p": "Tension screw",
+       "from": [
+        70,
+        0,
+        0
+       ],
+       "at": 1,
+       "tool": {
+        "r": 2.4,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Hold the slider over the long slot with its sleeve pointing at the plate.",
+      "Run the 2 tension screws through the anchor block into the slider's nuts."
+     ],
+     "tools": [
+      "Hex key 4 mm"
+     ],
+     "warn": "Only 2–3 turns after the nuts catch. The slider must sit back, away from the anchor, or the track won't go on.",
+     "sideL": {
+      "tip": "The left side uses the longer M5×40 screws. The slider is the same part turned round, so its nuts sit at the back."
+     },
+     "sideR": {
+      "tip": "The right side uses M5×35. Keep the M5×40 for the left module."
+     },
+     "view": [
+      0.7,
+      -1,
+      0.5
+     ],
+     "zoom": 0.6
+    },
+    {
+     "title": "Pod cap: rear bearing",
+     "sub": "cap",
+     "subTitle": "Pod front cap",
+     "add": [
+      {
+       "p": "TM-14"
+      },
+      {
+       "p": "Drive cap bearing 608 rear",
+       "from": [
+        0,
+        -75,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Put the cap flange-down on the bench.",
+      "Press a 608 down through the open cage until it stops."
+     ],
+     "tools": [
+      "Vise",
+      "Socket 21–22 mm"
+     ],
+     "warn": "Push on the outer ring only.",
+     "view": [
+      -0.7,
+      -1,
+      0.7
+     ]
+    },
+    {
+     "title": "Pod cap: front bearing, then the seal",
+     "sub": "cap",
+     "add": [
+      {
+       "p": "Drive cap bearing 608 front",
+       "from": [
+        0,
+        32,
+        0
+       ]
+      },
+      {
+       "p": "Shaft seal",
+       "from": [
+        0,
+        50,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Turn the cap over. Press the second 608 to the bottom of the pocket.",
+      "Press the seal in on top, flush with the flange. Its open, spring side faces out toward the pulley."
+     ],
+     "tools": [
+      "Vise",
+      "Socket 21–22 mm"
+     ],
+     "warn": "Bearing first. The seal sits outside it and blocks the way.",
+     "tip": "Fill the seal lip with silicone grease.",
+     "view": [
+      0.5,
+      1,
+      0.5
+     ]
+    },
+    {
+     "title": "Cap on the plate",
+     "add": [
+      {
+       "sub": "cap",
+       "from": [
+        0,
+        -60,
+        0
+       ]
+      },
+      {
+       "p": "Cap screw M4×10",
+       "from": [
+        0,
+        -105,
+        0
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.8,
+        "len": 90
+       }
+      }
+     ],
+     "do": [
+      "Set the flange flat on the plate, seal over the big hole. The two holes that sit further out go toward the anchor end.",
+      "Fit the 4 screws from the pod side."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "warn": "Finger-tight only. The shaft centres the cap later, and then you tighten these.",
+     "view": [
+      -0.6,
+      -1,
+      0.5
+     ],
+     "zoom": 0.5
+    },
+    {
+     "title": "Wheel pins and road wheels",
+     "add": [
+      {
+       "p": "Road-wheel pin",
+       "from": [
+        0,
+        45,
+        0
+       ]
+      },
+      {
+       "p": "TM-06",
+       "from": [
+        0,
+        75,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Turn the plate track face up. Rest it on two blocks so the cap hangs free underneath.",
+      "Push the 4 pins to the bottom of their pockets.",
+      "Drop a wheel on each pin."
+     ],
+     "warn": "Every wheel must spin freely. If one drags, clear the bore with a 10.5 mm drill now.",
+     "view": [
+      0.45,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Drive shaft",
+     "add": [
+      {
+       "p": "TM-13",
+       "from": [
+        0,
+        95,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Grease the rounded end and push it through the seal and both bearings.",
+      "Stop when 53 mm sticks out above the plate. The filed flat ends up on this side."
+     ],
+     "warn": "Turn the shaft as it enters, so the lip doesn't fold. Never push the filed end through the seal.",
+     "view": [
+      0.45,
+      1,
+      0.6
+     ],
+     "zoom": 0.45
+    },
+    {
+     "title": "Idler: inner half",
+     "sub": "idler",
+     "subTitle": "Idler pulley",
+     "add": [
+      {
+       "p": "TM-03",
+       "y": [
+        160,
+        183
+       ]
+      },
+      {
+       "p": "Idler bearing 608 inner",
+       "from": [
+        0,
+        -35,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "Idler pulley nut",
+       "from": [
+        0,
+        -30,
+        0
+       ],
+       "at": 2
+      }
+     ],
+     "do": [
+      "Press a 608 into the outer face of one half.",
+      "Drop an M3 nut into each of the 3 hex pockets."
+     ],
+     "tools": [
+      "Vise",
+      "Socket 21–22 mm"
+     ],
+     "tip": "Tape over the nuts. The half gets turned over next.",
+     "view": [
+      -0.5,
+      -1,
+      0.5
+     ]
+    },
+    {
+     "title": "Idler: sleeves and spacer",
+     "sub": "idler",
+     "add": [
+      {
+       "p": "Pulley clamp sleeve",
+       "x": [
+        295,
+        335
+       ],
+       "from": [
+        0,
+        45,
+        0
+       ]
+      },
+      {
+       "p": "Idler spacer tube",
+       "from": [
+        0,
+        45,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Turn the half over.",
+      "Push the 3 sleeves into the small holes.",
+      "Stand the 19 mm spacer on the bearing, in the middle."
+     ],
+     "warn": "Don't forget the spacer. Without it the axle bolt crushes the bearings, and it can't go in later.",
+     "view": [
+      0.5,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Idler: outer half",
+     "sub": "idlerOuter",
+     "subTitle": "Idler, outer half",
+     "add": [
+      {
+       "p": "TM-03",
+       "y": [
+        184,
+        205
+       ]
+      },
+      {
+       "p": "Idler bearing 608 outer",
+       "from": [
+        0,
+        35,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Press a 608 into the outer face of the other half."
+     ],
+     "tools": [
+      "Vise",
+      "Socket 21–22 mm"
+     ],
+     "view": [
+      0.5,
+      1,
+      0.5
+     ]
+    },
+    {
+     "title": "Idler: close it",
+     "sub": "idler",
+     "add": [
+      {
+       "sub": "idlerOuter",
+       "from": [
+        0,
+        45,
+        0
+       ]
+      },
+      {
+       "p": "Idler pulley bolt",
+       "from": [
+        0,
+        60,
+        0
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.5,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Slide the outer half over the sleeves.",
+      "Fit the 3 long M3 screws into the nuts. Tighten them in turns."
+     ],
+     "tools": [
+      "Hex key 2.5 mm"
+     ],
+     "warn": "Stop when the screws go firm on the sleeves. The plastic must not squeeze.",
+     "view": [
+      0.5,
+      1,
+      0.5
+     ]
+    },
+    {
+     "title": "Idler: shims",
+     "sub": "idler",
+     "add": [
+      {
+       "p": "Shim washer",
+       "y": [
+        165,
+        168
+       ],
+       "from": [
+        0,
+        -25,
+        0
+       ]
+      },
+      {
+       "p": "Shim washer",
+       "y": [
+        199,
+        202
+       ],
+       "from": [
+        0,
+        25,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Stick a shim to each bearing with a dab of grease, centred on the hole."
+     ],
+     "tip": "Look through the hole: you should see straight through.",
+     "view": [
+      0.75,
+      1,
+      0.45
+     ]
+    },
+    {
+     "title": "Drive pulley: nuts",
+     "sub": "drive",
+     "subTitle": "Drive pulley",
+     "add": [
+      {
+       "p": "TM-02",
+       "y": [
+        160,
+        183
+       ]
+      },
+      {
+       "p": "Drive pulley nut",
+       "from": [
+        0,
+        -30,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Drop an M3 nut into each hex pocket of one half.",
+      "Tape over them."
+     ],
+     "tip": "No bearings in this one. The D-shaped hole grips the shaft.",
+     "view": [
+      -0.5,
+      -1,
+      0.5
+     ]
+    },
+    {
+     "title": "Drive pulley: sleeves",
+     "sub": "drive",
+     "add": [
+      {
+       "p": "Pulley clamp sleeve",
+       "x": [
+        -15,
+        25
+       ],
+       "from": [
+        0,
+        45,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Turn the half over.",
+      "Push the 3 sleeves into the small holes."
+     ],
+     "view": [
+      0.5,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Drive pulley: close it",
+     "sub": "drive",
+     "add": [
+      {
+       "p": "TM-02",
+       "y": [
+        184,
+        205
+       ],
+       "from": [
+        0,
+        45,
+        0
+       ]
+      },
+      {
+       "p": "Drive pulley bolt",
+       "from": [
+        0,
+        60,
+        0
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.5,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Fit the second half with the flats of both D-holes in line.",
+      "Fit the 3 long M3 screws and tighten them in turns."
+     ],
+     "tools": [
+      "Hex key 2.5 mm"
+     ],
+     "tip": "Slide an offcut of the filed shaft through both halves while you tighten. It keeps the two D-holes in line.",
+     "view": [
+      0.5,
+      1,
+      0.5
+     ]
+    },
+    {
+     "title": "Track around the pulleys",
+     "sub": "loop",
+     "subTitle": "Track loop",
+     "add": [
+      {
+       "sub": "drive"
+      },
+      {
+       "sub": "idler"
+      },
+      {
+       "p": "TM-01",
+       "from": [
+        0,
+        70,
+        0
+       ],
+       "at": 1,
+       "flex": true
+      }
+     ],
+     "do": [
+      "Lay both pulleys flat on the bench.",
+      "Loop the track around them, with its teeth in the pulley grooves."
+     ],
+     "warn": "Do this now, off the module. The pulleys have a flange on both sides, so the track can't slide on later.",
+     "view": [
+      0.4,
+      1,
+      0.7
+     ]
+    },
+    {
+     "title": "Track loop on the plate",
+     "add": [
+      {
+       "sub": "loop",
+       "from": [
+        0,
+        90,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Check that the inner shim is still in place.",
+      "Lower the whole loop over the wheels: drive pulley onto the shaft flat, idler over the slot."
+     ],
+     "warn": "The D-hole must drop onto the flat by itself. If it's tight, file the shaft, don't force it.",
+     "view": [
+      0.45,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Outer plate: bearing",
+     "sub": "outer",
+     "subTitle": "Outer plate",
+     "add": [
+      {
+       "p": "TM-07"
+      },
+      {
+       "p": "Drive outer-plate bearing 608",
+       "from": [
+        0,
+        40,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Press the last 608 into the pocket on the smooth side. It stops 2 mm proud of the face."
+     ],
+     "tools": [
+      "Vise",
+      "Socket 21–22 mm"
+     ],
+     "view": [
+      0.45,
+      1,
+      0.5
+     ]
+    },
+    {
+     "title": "Outer plate on",
+     "add": [
+      {
+       "sub": "outer",
+       "from": [
+        0,
+        90,
+        0
+       ]
+      },
+      {
+       "p": "Spine screw M4×10",
+       "from": [
+        0,
+        150,
+        0
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.8,
+        "len": 100
+       }
+      }
+     ],
+     "do": [
+      "Check that the outer shim is still on the idler.",
+      "Lower the plate over the shaft and onto the 4 wheel pins until the spine sits on the inner plate.",
+      "Drop the 3 screws down the deep holes. Start all three, then tighten."
+     ],
+     "tools": [
+      "Hex key 3 mm, 45 mm or longer"
+     ],
+     "tip": "Dab grease on the key so it holds the screw on the way down.",
+     "view": [
+      0.45,
+      1,
+      0.55
+     ]
+    },
+    {
+     "title": "Idler axle",
+     "add": [
+      {
+       "p": "Idler axle bolt",
+       "from": [
+        0,
+        105,
+        0
+       ]
+      },
+      {
+       "p": "Idler axle nut",
+       "from": [
+        0,
+        -45,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Move the idler until you can see straight through, then push the M8×80 bolt in from outside.",
+      "Hold the M8 nut in the slider's hex pocket until the bolt catches it."
+     ],
+     "tools": [
+      "Wrench 13 mm"
+     ],
+     "warn": "Leave it loose. The slider still has to move.",
+     "view": [
+      0.6,
+      1,
+      0.45
+     ],
+     "zoom": 0.4
+    },
+    {
+     "title": "Tension the track",
+     "focus": [
+      {
+       "p": "Tension screw"
+      },
+      {
+       "p": "Idler axle bolt"
+      }
+     ],
+     "do": [
+      "Turn both tension screws the same amount until the top run gives about 5 mm when you press it in the middle.",
+      "Then tighten the M8 axle bolt. It locks the slider."
+     ],
+     "tools": [
+      "Hex key 4 mm",
+      "Wrench 13 mm"
+     ],
+     "warn": "Turn the two screws evenly or the slider jams at an angle.",
+     "view": [
+      1,
+      0.35,
+      0.35
+     ],
+     "zoom": 0.6
+    },
+    {
+     "title": "Centre the pod cap",
+     "focus": [
+      {
+       "p": "Cap screw M4×10"
+      }
+     ],
+     "do": [
+      "Turn the drive shaft by hand. All three bearings now line it up and pull the cap to centre.",
+      "Tighten the 4 cap screws in a cross pattern. Turn the shaft after each one."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "warn": "Do this before the motor goes in. The gearbox can't be turned by hand, so you couldn't feel a tight bearing afterwards.",
+     "view": [
+      -0.6,
+      -1,
+      0.5
+     ],
+     "zoom": 0.7
+    },
+    {
+     "title": "Motor plate inserts",
+     "sub": "motor",
+     "subTitle": "Drive motor",
+     "add": [
+      {
+       "p": "TM-16"
+      },
+      {
+       "p": "M3 heat-set insert",
+       "from": {
+        "radial": "TM-16",
+        "axis": 1,
+        "d": 28
+       },
+       "at": 1
+      }
+     ],
+     "do": [
+      "Melt 3 M3 inserts into the rim of the motor plate, just below flush."
+     ],
+     "tools": [
+      "Soldering iron, M3 tip"
+     ],
+     "warn": "If one stands proud, the plate won't slide into the cage.",
+     "view": [
+      0.6,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Bolt the motor to its plate",
+     "sub": "motor",
+     "add": [
+      {
+       "p": "JGB37-520",
+       "from": [
+        0,
+        -50,
+        0
+       ]
+      },
+      {
+       "p": "M3×8 socket head",
+       "from": [
+        0,
+        40,
+        0
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.5,
+        "len": 60
+       },
+       "ignore": [
+        "JGB37"
+       ]
+      }
+     ],
+     "do": [
+      "Solder the 6-core cable to the motor and encoder first.",
+      "Put the gearbox against the flat side of the plate, shaft through the big hole.",
+      "Fit the 3 short M3 screws into the deep recesses."
+     ],
+     "tools": [
+      "Soldering iron",
+      "Hex key 2.5 mm"
+     ],
+     "tip": "Six holes, three screws: use the three that line up in this picture.",
+     "view": [
+      0.55,
+      1,
+      0.55
+     ]
+    },
+    {
+     "title": "Coupler on the motor",
+     "sub": "motor",
+     "add": [
+      {
+       "p": "Shaft coupler",
+       "from": [
+        0,
+        40,
+        0
+       ],
+       "ignore": [
+        "JGB37"
+       ]
+      }
+     ],
+     "do": [
+      "Slide the coupler onto the motor shaft, 6 mm side first.",
+      "Leave both clamps loose."
+     ],
+     "view": [
+      0.55,
+      1,
+      0.55
+     ]
+    },
+    {
+     "title": "Motor into the cage",
+     "add": [
+      {
+       "sub": "motor",
+       "from": [
+        0,
+        -110,
+        0
+       ],
+       "ignore": [
+        "TM-13"
+       ]
+      },
+      {
+       "p": "M3×8 countersunk",
+       "from": {
+        "radial": "TM-16",
+        "axis": 1,
+        "d": 45
+       },
+       "at": 1,
+       "tool": {
+        "r": 1.2,
+        "len": 40
+       }
+      }
+     ],
+     "do": [
+      "Slide the motor in from the back. The coupler goes over the end of the drive shaft.",
+      "Turn it until all 3 inserts show in the cage holes. It only fits one way.",
+      "Fit the 3 countersunk screws from the side."
+     ],
+     "tools": [
+      "Hex key 2 mm"
+     ],
+     "warn": "The heads must end flush or lower, or the tube won't slide over.",
+     "view": [
+      -0.6,
+      -1,
+      0.5
+     ],
+     "zoom": 0.7
+    },
+    {
+     "title": "Coupler: motor side",
+     "focus": [
+      {
+       "p": "Shaft coupler"
+      }
+     ],
+     "do": [
+      "Reach in through the cage windows. Slide the coupler along until it touches the rear bearing.",
+      "Tighten the clamp on the motor side only."
+     ],
+     "tools": [
+      "Hex key for the coupler"
+     ],
+     "view": [
+      -0.45,
+      -0.7,
+      1
+     ],
+     "zoom": 0.8
+    },
+    {
+     "title": "Washer and collar",
+     "add": [
+      {
+       "p": "Washer 8.4",
+       "from": [
+        0,
+        35,
+        0
+       ]
+      },
+      {
+       "p": "Shaft collar",
+       "from": [
+        0,
+        55,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Slide the washer and the collar onto the outer end of the shaft.",
+      "Leave 0.1 mm of play, about a sheet of paper, and tighten the collar's screw onto the flat."
+     ],
+     "tools": [
+      "Hex key for the collar"
+     ],
+     "warn": "Hold the coupler against its bearing while you set this. Coupler and collar together keep the shaft in place.",
+     "view": [
+      0.8,
+      1,
+      0.45
+     ],
+     "zoom": 0.45
+    },
+    {
+     "title": "Coupler: shaft side",
+     "focus": [
+      {
+       "p": "Shaft coupler"
+      }
+     ],
+     "do": [
+      "Tighten the coupler's other clamp, the one next to the bearing.",
+      "Push and pull the shaft. It should move by a hair, no more."
+     ],
+     "tools": [
+      "Hex key for the coupler"
+     ],
+     "view": [
+      -0.45,
+      -0.7,
+      1
+     ],
+     "zoom": 0.8
+    },
+    {
+     "title": "O-rings and tube",
+     "add": [
+      {
+       "p": "O-ring",
+       "y": [
+        130,
+        148
+       ],
+       "from": [
+        0,
+        -75,
+        0
+       ],
+       "flex": true
+      },
+      {
+       "p": "Pod tube",
+       "from": [
+        0,
+        -150,
+        0
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Roll 2 greased O-rings over the cage into the two grooves.",
+      "Thread the motor cable through the tube, then push the tube on until it touches the flange."
+     ],
+     "warn": "Push straight and turn slightly. Look for shaved rubber: a cut O-ring leaks.",
+     "view": [
+      -0.7,
+      -1,
+      0.45
+     ],
+     "zoom": 0.6
+    },
+    {
+     "title": "Lock the tube",
+     "add": [
+      {
+       "p": "Tube screw",
+       "y": [
+        140,
+        160
+       ],
+       "from": {
+        "radial": "TM-16",
+        "axis": 1,
+        "d": 35
+       },
+       "tool": {
+        "r": 1.5,
+        "len": 25
+       },
+       "ignore": [
+        "Pod tube",
+        "Brush pod tube"
+       ]
+      }
+     ],
+     "do": [
+      "Drill Ø3.2 through the tube, 3.5 mm from the flange, at the top and bottom. The cap has a small pilot hole under each spot.",
+      "Fit 2 self-tapping screws."
+     ],
+     "tools": [
+      "Drill 3.2 mm",
+      "Screwdriver"
+     ],
+     "warn": "Tube wall only: put tape on the bit at 3 mm. The holes must stay outside the O-rings.",
+     "view": [
+      -0.7,
+      -1,
+      0.6
+     ],
+     "zoom": 0.8
+    },
+    {
+     "title": "Rear cap",
+     "sub": "rear",
+     "subTitle": "Pod rear cap",
+     "add": [
+      {
+       "p": "TM-10"
+      },
+      {
+       "p": "O-ring",
+       "y": [
+        20,
+        32
+       ],
+       "from": [
+        0,
+        35,
+        0
+       ],
+       "at": 1,
+       "flex": true
+      },
+      {
+       "p": "Cable gland",
+       "from": [
+        35,
+        0,
+        0
+       ],
+       "at": 2,
+       "ignore": [
+        "TM-10"
+       ]
+      }
+     ],
+     "do": [
+      "Roll a greased O-ring into the groove.",
+      "Screw the gland into the side. Leave its cap nut loose."
+     ],
+     "tip": "If the printed thread binds, run an M12×1.5 tap through it.",
+     "view": [
+      0.8,
+      1,
+      0.6
+     ]
+    },
+    {
+     "title": "Close the pod",
+     "add": [
+      {
+       "sub": "rear",
+       "from": [
+        0,
+        -70,
+        0
+       ]
+      },
+      {
+       "p": "Tube screw",
+       "y": [
+        15,
+        30
+       ],
+       "from": {
+        "radial": "TM-16",
+        "axis": 1,
+        "d": 35
+       },
+       "at": 1,
+       "tool": {
+        "r": 1.5,
+        "len": 25
+       },
+       "ignore": [
+        "Pod tube",
+        "Brush pod tube"
+       ]
+      }
+     ],
+     "do": [
+      "Feed the cable out through the gland.",
+      "Push the cap in until its rim touches the tube, with the gland pointing to the anchor end.",
+      "Drill Ø3.2, 3.5 mm from the tube end, top and bottom. Fit 2 self-tapping screws.",
+      "Tighten the gland's cap nut."
+     ],
+     "tools": [
+      "Drill 3.2 mm",
+      "Screwdriver",
+      "Wrench for the gland"
+     ],
+     "tip": "The module is done. Run the motor on the bench now (land-test.md), before it goes on the rover.",
+     "view": [
+      -0.6,
+      -1,
+      0.5
+     ],
+     "zoom": 0.5
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "title": "Left track module",
+   "group": "Left track module",
+   "side": "L",
+   "repeat": "A",
+   "intro": "The mirror image of the right one. Use the plates marked L (TM-05L, TM-07L) and the M5×40 tension screws. Everything else is the same part."
+  },
+  {
+   "id": "C",
+   "title": "Frame and thruster",
+   "group": "Frame",
+   "intro": "The two end plates and the top strip carry everything else.",
+   "steps": [
+    {
+     "title": "File the rear keys",
+     "add": [
+      {
+       "p": "RV-01"
+      }
+     ],
+     "do": [
+      "The two end plates are the same part. Mark one as the rear one.",
+      "On that one, file 1.5 mm off the lower face of the two small keys under the shelf (ringed)."
+     ],
+     "tools": [
+      "Flat file"
+     ],
+     "warn": "Without the filing, the round flange of the motor pod can't pass the key when the track module slides in.",
+     "view": [
+      1,
+      -0.9,
+      -0.8
+     ],
+     "mark": [
+      [
+       0,
+       163,
+       36
+      ],
+      [
+       0,
+       -163,
+       36
+      ]
+     ]
+    },
+    {
+     "title": "End-plate inserts",
+     "add": [
+      {
+       "p": "M4 heat-set insert",
+       "g": "Mounting hardware",
+       "z": [
+        42,
+        47
+       ],
+       "from": [
+        0,
+        0,
+        40
+       ],
+       "at": 0
+      }
+     ],
+     "do": [
+      "Melt 2 M4 inserts into the top of each shelf, near its inner edge."
+     ],
+     "tools": [
+      "Soldering iron, M4 tip"
+     ],
+     "view": [
+      -0.6,
+      -1,
+      0.9
+     ]
+    },
+    {
+     "title": "Top-strip inserts",
+     "sub": "strip",
+     "subTitle": "Top strip",
+     "add": [
+      {
+       "p": "RV-03"
+      },
+      {
+       "p": "M4 heat-set insert",
+       "g": "Thruster",
+       "from": [
+        0,
+        0,
+        40
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Melt 4 M4 inserts in around the big hole, from the top."
+     ],
+     "tools": [
+      "Soldering iron, M4 tip"
+     ],
+     "view": [
+      -0.6,
+      -1,
+      1
+     ]
+    },
+    {
+     "title": "Strip onto the end plates",
+     "add": [
+      {
+       "sub": "strip",
+       "from": [
+        0,
+        0,
+        70
+       ]
+      },
+      {
+       "p": "Strip tab screw M4×10",
+       "g": "Mounting hardware",
+       "from": [
+        0,
+        0,
+        60
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.8,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Stand the end plates 148 mm apart, shelves facing in.",
+      "Set the strip on top, so its 4 tabs rest on the shelves over the inserts.",
+      "Start all 4 screws, check that it's square, then tighten."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "view": [
+      -0.6,
+      -1,
+      0.8
+     ]
+    },
+    {
+     "title": "Thruster clamp",
+     "sub": "clamp",
+     "subTitle": "Thruster clamp",
+     "add": [
+      {
+       "p": "RV-08",
+       "g": "Thruster"
+      },
+      {
+       "p": "Thruster clamp screw nut",
+       "g": "Thruster",
+       "from": [
+        0,
+        -30,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "Thruster clamp screw M4×20",
+       "g": "Thruster",
+       "from": [
+        0,
+        40,
+        0
+       ],
+       "at": 2,
+       "tool": {
+        "r": 1.8,
+        "len": 30
+       }
+      }
+     ],
+     "do": [
+      "Push the M4 nut into the hex pocket in one lug.",
+      "Run the M4×20 in from the other lug, just until it catches."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "view": [
+      1,
+      0.7,
+      0.8
+     ]
+    },
+    {
+     "title": "Clamp onto the strip",
+     "add": [
+      {
+       "sub": "clamp",
+       "from": [
+        0,
+        0,
+        50
+       ]
+      },
+      {
+       "p": "Thruster clamp screw M4×10",
+       "g": "Thruster",
+       "from": [
+        0,
+        0,
+        70
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.8,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Set the ring over the big hole, with the split toward the front.",
+      "Fit the 4 screws."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "view": [
+      0.7,
+      0.9,
+      0.9
+     ],
+     "zoom": 0.5
+    },
+    {
+     "title": "Thruster",
+     "add": [
+      {
+       "p": "RV-05",
+       "g": "Thruster",
+       "from": [
+        0,
+        0,
+        110
+       ]
+      }
+     ],
+     "focus": [
+      {
+       "p": "Thruster clamp screw M4×20",
+       "g": "Thruster"
+      }
+     ],
+     "do": [
+      "Lower the thruster through the ring. It must blow up, away from the hull.",
+      "Set the height so its top stands 35 mm above the strip.",
+      "Tighten the clamp screw. Leave the cable on top."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "warn": "Measure the thruster first. The ring is made for Ø97 mm.",
+     "view": [
+      0.7,
+      0.9,
+      0.8
+     ],
+     "zoom": 0.3
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "title": "Brush units",
+   "group": "Brush units",
+   "base": [
+    "C"
+   ],
+   "intro": "Two identical units. The pictures show both, so build them side by side.",
+   "steps": [
+    {
+     "title": "Carriages",
+     "sub": "unit",
+     "subTitle": "Brush units ×2",
+     "add": [
+      {
+       "p": "BR-02"
+      },
+      {
+       "p": "M4 heat-set insert",
+       "from": [
+        0,
+        0,
+        35
+       ],
+       "at": 1
+      },
+      {
+       "p": "BR-04",
+       "from": [
+        0,
+        0,
+        60
+       ],
+       "at": 2
+      }
+     ],
+     "do": [
+      "Melt 4 M4 inserts into the top of each carriage.",
+      "Glue 2 guide rods into each carriage, flush with the underside."
+     ],
+     "tools": [
+      "Soldering iron, M4 tip",
+      "Epoxy"
+     ],
+     "warn": "The rods must be parallel. While the glue is wet, push them up into the strip's bushings from below and let it set there.",
+     "view": [
+      -0.6,
+      -1,
+      0.8
+     ]
+    },
+    {
+     "title": "Brush caps",
+     "sub": "bcap",
+     "subTitle": "Brush pod caps ×2",
+     "add": [
+      {
+       "p": "TM-14"
+      },
+      {
+       "p": "Brush cap bearing 608 rear",
+       "from": [
+        0,
+        0,
+        70
+       ],
+       "at": 1
+      },
+      {
+       "p": "Brush cap bearing 608 front",
+       "from": [
+        0,
+        0,
+        -32
+       ],
+       "at": 2
+      },
+      {
+       "p": "Shaft seal",
+       "from": [
+        0,
+        0,
+        -50
+       ],
+       "at": 3
+      }
+     ],
+     "do": [
+      "Same as the drive pods. Press one 608 in through the open cage.",
+      "Turn over: the second 608 to the bottom of the pocket, then the seal, spring side out."
+     ],
+     "tools": [
+      "Vise",
+      "Socket 21–22 mm"
+     ],
+     "warn": "Push on the outer ring only. Bearing before seal.",
+     "view": [
+      -0.7,
+      -1,
+      -0.45
+     ]
+    },
+    {
+     "title": "Stub shafts",
+     "sub": "bcap",
+     "add": [
+      {
+       "p": "Brush stub shaft",
+       "from": [
+        0,
+        0,
+        -80
+       ]
+      }
+     ],
+     "do": [
+      "Grease the seal lip. Push the 65.5 mm shaft in through the seal and both bearings, turning it.",
+      "Stop when 21 mm sticks out of the flange. Check that it spins freely."
+     ],
+     "warn": "Not 70 mm long, as older drawings say: it would hit the motor shaft.",
+     "view": [
+      -0.7,
+      -1,
+      -0.45
+     ]
+    },
+    {
+     "title": "Brush motor plates",
+     "sub": "bmotor",
+     "subTitle": "Brush motors ×2",
+     "add": [
+      {
+       "p": "TM-16"
+      },
+      {
+       "p": "M3 heat-set insert",
+       "from": {
+        "radial": "TM-16",
+        "axis": 2,
+        "d": 28
+       },
+       "at": 1
+      }
+     ],
+     "do": [
+      "Melt 3 M3 inserts into the rim of each motor plate, just below flush."
+     ],
+     "tools": [
+      "Soldering iron, M3 tip"
+     ],
+     "view": [
+      -0.6,
+      -1,
+      0.6
+     ]
+    },
+    {
+     "title": "Brush motors",
+     "sub": "bmotor",
+     "add": [
+      {
+       "p": "JGB37-520",
+       "from": [
+        0,
+        0,
+        60
+       ],
+       "at": 0
+      },
+      {
+       "p": "M3×8 socket head",
+       "from": [
+        0,
+        0,
+        -40
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.5,
+        "len": 60
+       },
+       "ignore": [
+        "JGB37"
+       ]
+      },
+      {
+       "p": "Shaft coupler",
+       "from": [
+        0,
+        0,
+        -45
+       ],
+       "at": 2,
+       "ignore": [
+        "JGB37"
+       ]
+      }
+     ],
+     "do": [
+      "Solder the cable to each motor. Use the faster ~200 rpm ones.",
+      "Motor against the flat side of the plate, 3 short M3 screws into the deep recesses.",
+      "Slide a coupler onto each shaft, 6 mm side first, both clamps loose."
+     ],
+     "tools": [
+      "Soldering iron",
+      "Hex key 2.5 mm"
+     ],
+     "warn": "Check the label. The slow motors belong in the tracks.",
+     "view": [
+      -0.6,
+      -1,
+      -0.5
+     ]
+    },
+    {
+     "title": "Motors into the cages",
+     "sub": "bcap",
+     "add": [
+      {
+       "sub": "bmotor",
+       "from": [
+        0,
+        0,
+        110
+       ],
+       "ignore": [
+        "Brush stub"
+       ]
+      },
+      {
+       "p": "M3×8 countersunk",
+       "from": {
+        "radial": "TM-16",
+        "axis": 2,
+        "d": 45
+       },
+       "at": 1,
+       "tool": {
+        "r": 1.2,
+        "len": 40
+       }
+      }
+     ],
+     "do": [
+      "Slide each motor in from the open end until it stops. Turn it until the inserts line up.",
+      "Fit 3 countersunk screws per motor from the side, flush or lower.",
+      "Through the windows: coupler against the bearing, then tighten both clamps."
+     ],
+     "tools": [
+      "Hex key 2 mm",
+      "Hex key for the coupler"
+     ],
+     "warn": "Do this before the cap goes on the carriage. A guide rod blocks one of these screws afterwards.",
+     "view": [
+      0.7,
+      -1,
+      0.6
+     ]
+    },
+    {
+     "title": "Caps onto the carriages",
+     "sub": "unit",
+     "add": [
+      {
+       "sub": "bcap",
+       "from": [
+        0,
+        0,
+        75
+       ]
+      },
+      {
+       "p": "Carriage screw M4×10",
+       "from": [
+        0,
+        0,
+        110
+       ],
+       "at": 1,
+       "tool": {
+        "r": 1.8,
+        "len": 70
+       }
+      }
+     ],
+     "do": [
+      "Lower the cap onto the carriage, shaft through the big hole. The two holes that sit further out go to the same side as the inserts that do.",
+      "Centre the shaft in the hole by eye and fit the 4 screws."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "view": [
+      -0.6,
+      -1,
+      0.6
+     ]
+    },
+    {
+     "title": "Hex couplers",
+     "sub": "unit",
+     "add": [
+      {
+       "p": "BR-06",
+       "from": [
+        0,
+        0,
+        -35
+       ],
+       "ignore": [
+        "Brush stub"
+       ]
+      }
+     ],
+     "do": [
+      "Fit a hex coupler on each stub shaft, 10 mm deep. Tighten its set screw.",
+      "Leave the brushes off for now."
+     ],
+     "tools": [
+      "Hex key for the coupler"
+     ],
+     "tip": "File a small flat for the set screw. The brush pulls on it every time the direction changes.",
+     "view": [
+      -0.6,
+      -1,
+      -0.5
+     ]
+    },
+    {
+     "title": "Brush O-rings and tubes",
+     "sub": "unit",
+     "add": [
+      {
+       "p": "O-ring",
+       "z": [
+        30,
+        50
+       ],
+       "from": [
+        0,
+        0,
+        75
+       ],
+       "flex": true
+      },
+      {
+       "p": "Brush pod tube",
+       "from": [
+        0,
+        0,
+        145
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Roll 2 greased O-rings into the grooves of each cap.",
+      "Thread the cable through the 135.5 mm tube and push the tube down to the flange."
+     ],
+     "warn": "Leave the rear caps off. With the gland on, the pod won't fit through the strip.",
+     "view": [
+      -0.6,
+      -1,
+      0.6
+     ]
+    },
+    {
+     "title": "Tube screws and springs",
+     "sub": "unit",
+     "add": [
+      {
+       "p": "Tube screw",
+       "z": [
+        25,
+        40
+       ],
+       "from": {
+        "radial": "TM-16",
+        "axis": 2,
+        "d": 35
+       },
+       "at": 0,
+       "tool": {
+        "r": 1.5,
+        "len": 25
+       },
+       "ignore": [
+        "Pod tube",
+        "Brush pod tube"
+       ]
+      },
+      {
+       "p": "BR-05",
+       "from": [
+        0,
+        0,
+        75
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Drill Ø3.2 through the tube, 3.5 mm above the flange, on both sides. Fit 2 self-tapping screws per tube.",
+      "Drop a spring over each guide rod."
+     ],
+     "tools": [
+      "Drill 3.2 mm",
+      "Screwdriver"
+     ],
+     "view": [
+      -0.6,
+      -1,
+      0.6
+     ]
+    },
+    {
+     "title": "Brush units into the frame",
+     "add": [
+      {
+       "sub": "unit",
+       "from": [
+        0,
+        0,
+        -150
+       ]
+      },
+      {
+       "p": "Shaft collar",
+       "from": [
+        0,
+        0,
+        45
+       ],
+       "at": 1
+      }
+     ],
+     "do": [
+      "Tip the frame onto its front end plate. Push a unit through from the hull side: the tube through the big hole, the rods through the bushings.",
+      "Press it against the springs and fit a collar on the end of each rod, flush with the end.",
+      "Do the same on the other side."
+     ],
+     "tools": [
+      "Hex key for the collars"
+     ],
+     "warn": "The unit must slide up 15 mm and spring back without sticking.",
+     "view": [
+      -0.6,
+      -1,
+      0.5
+     ]
+    },
+    {
+     "title": "Brush rear caps",
+     "sub": "brear",
+     "subTitle": "Brush rear caps ×2",
+     "add": [
+      {
+       "p": "TM-10"
+      },
+      {
+       "p": "O-ring",
+       "z": [
+        145,
+        162
+       ],
+       "from": [
+        0,
+        0,
+        -35
+       ],
+       "at": 1,
+       "flex": true
+      },
+      {
+       "p": "Cable gland",
+       "from": [
+        35,
+        0,
+        0
+       ],
+       "at": 2,
+       "ignore": [
+        "TM-10"
+       ]
+      }
+     ],
+     "do": [
+      "A greased O-ring in each groove.",
+      "Screw the glands in, cap nuts loose."
+     ],
+     "view": [
+      0.7,
+      -1,
+      -0.4
+     ]
+    },
+    {
+     "title": "Close the brush pods",
+     "add": [
+      {
+       "sub": "brear",
+       "from": [
+        0,
+        0,
+        60
+       ]
+      },
+      {
+       "p": "Tube screw",
+       "z": [
+        150,
+        165
+       ],
+       "from": {
+        "radial": "TM-16",
+        "axis": 2,
+        "d": 35
+       },
+       "at": 1,
+       "tool": {
+        "r": 1.5,
+        "len": 25
+       },
+       "ignore": [
+        "Pod tube",
+        "Brush pod tube"
+       ]
+      }
+     ],
+     "do": [
+      "Cable out through the gland, cap down until its rim touches the tube, gland pointing to the front.",
+      "Drill Ø3.2, 3.5 mm below the tube end, 2 places. Fit 2 self-tapping screws.",
+      "Tighten the gland nuts."
+     ],
+     "tools": [
+      "Drill 3.2 mm",
+      "Screwdriver",
+      "Wrench for the gland"
+     ],
+     "view": [
+      0.6,
+      -1,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "title": "Electronics box",
+   "group": "Electronics",
+   "intro": "Built on the bench, lid side up. Wiring diagram: docs/electronics.md.",
+   "steps": [
+    {
+     "title": "Power tray",
+     "sub": "tray",
+     "subTitle": "Electronics tray",
+     "add": [
+      {
+       "p": "RV-09A"
+      },
+      {
+       "p": "IO board",
+       "from": [
+        55,
+        0,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "Power board",
+       "from": [
+        55,
+        0,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "Fuse block",
+       "from": [
+        55,
+        0,
+        0
+       ],
+       "at": 2
+      },
+      {
+       "p": "Thruster ESC",
+       "from": [
+        55,
+        0,
+        0
+       ],
+       "at": 2
+      }
+     ],
+     "do": [
+      "Melt 4 M3 inserts into the ends of the two walls.",
+      "Screw the IO board and the power board onto their posts, 4 × M3×6 self-tapping each.",
+      "Fasten the fuse block, ESC and shunt to the hole rail with M3×8."
+     ],
+     "tools": [
+      "Soldering iron, M3 tip",
+      "Screwdriver",
+      "Hex key 2.5 mm"
+     ],
+     "note": "These small screws aren't in the 3D model.",
+     "view": [
+      1,
+      -0.5,
+      0.6
+     ]
+    },
+    {
+     "title": "Camera deck",
+     "sub": "deck",
+     "subTitle": "Camera deck",
+     "add": [
+      {
+       "p": "RV-09B"
+      },
+      {
+       "p": "Raspberry Pi 5",
+       "from": [
+        50,
+        0,
+        0
+       ],
+       "at": 1
+      },
+      {
+       "p": "Forward camera",
+       "from": [
+        45,
+        0,
+        0
+       ],
+       "at": 2
+      }
+     ],
+     "do": [
+      "Pi 5 onto its posts, 4 × M2.5×6, Ethernet end toward the cable slot.",
+      "Forward camera on the flat tower, hull camera on the 45° face, 4 × M2×5 each.",
+      "The 2 LEDs with their heatsinks go into the round shrouds."
+     ],
+     "tools": [
+      "Screwdriver",
+      "Hex key 2 mm"
+     ],
+     "warn": "Connect the camera ribbons to the Pi before the deck goes in.",
+     "note": "The hull camera, LEDs and small screws aren't in the 3D model.",
+     "view": [
+      1,
+      -0.5,
+      0.6
+     ]
+    },
+    {
+     "title": "Drill the box and fit the tray",
+     "add": [
+      {
+       "p": "RV-04",
+       "ghost": true
+      },
+      {
+       "sub": "tray",
+       "from": [
+        120,
+        0,
+        0
+       ],
+       "at": 1,
+       "flex": true
+      }
+     ],
+     "do": [
+      "Drill the gland holes: motor cables in the two end walls, tether and thruster in the top wall. None in the lid.",
+      "Fit the glands with their lock nuts inside.",
+      "Lower the tray in and fix it with 4 M3 screws into the box's brass inserts."
+     ],
+     "tools": [
+      "Step drill",
+      "Hex key 2.5 mm"
+     ],
+     "warn": "Test the closed, empty box under water first, with paper inside. Dry paper means it's tight.",
+     "view": [
+      1,
+      -0.6,
+      0.6
+     ]
+    },
+    {
+     "title": "Fit the deck",
+     "add": [
+      {
+       "sub": "deck",
+       "from": [
+        120,
+        0,
+        0
+       ],
+       "flex": true
+      }
+     ],
+     "do": [
+      "Connect the tray to the deck: 5 V and the Pico's USB cable.",
+      "Set the deck on the tray walls and fix it with 4 × M3×8.",
+      "Leave the lid off until all cables are in."
+     ],
+     "tools": [
+      "Hex key 2.5 mm"
+     ],
+     "view": [
+      1,
+      -0.6,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "title": "Put the rover together",
+   "group": "Mounting hardware",
+   "base": [
+    "C",
+    "D"
+   ],
+   "intro": "The modules slide in from the sides and take 4 screws each.",
+   "steps": [
+    {
+     "title": "Right module",
+     "add": [
+      {
+       "chapter": "A",
+       "from": [
+        0,
+        170,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Stand the frame on blocks, about 60 mm up, so there's room for the tracks and your hand.",
+      "Lead the cable in first. Slide the right module in level from the side, motor pod at the rear.",
+      "The two keys under the shelves drop into the notches in the plate's top edge. Stop when the plate meets the bottom ears."
+     ],
+     "warn": "If the round pod flange catches on the rear key, file the key a little more (step C1). Don't force it.",
+     "view": [
+      -0.7,
+      0.9,
+      0.7
+     ],
+     "known": [
+      [
+       "TM-14 Pod front cap",
+       "RV-01 End plate (rear)",
+       "Flange r37 passes 0.9 mm into the shelf key (D060). The guide has the key filed down in C1 until RV-01 is changed."
+      ]
+     ]
+    },
+    {
+     "title": "Right module: top screws",
+     "add": [
+      {
+       "p": "Module lock screw M4×12",
+       "y": [
+        100,
+        200
+       ],
+       "from": [
+        0,
+        0,
+        60
+       ],
+       "tool": {
+        "r": 1.8,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Fit 2 × M4×12 straight down through the shelves into the lock bosses.",
+      "Leave them a turn loose until the bottom screws are in."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "warn": "M4×12 here. The shorter M4×10 go at the bottom.",
+     "view": [
+      -0.7,
+      -0.9,
+      0.6
+     ],
+     "zoom": 0.15
+    },
+    {
+     "title": "Right module: bottom screws",
+     "add": [
+      {
+       "p": "Ear screw M4×10",
+       "y": [
+        100,
+        200
+       ],
+       "from": [
+        0,
+        -45,
+        0
+       ],
+       "at": 0,
+       "tool": {
+        "r": 1.8,
+        "len": 18
+       }
+      }
+     ],
+     "do": [
+      "Fit 2 × M4×10 from inside, through the ears at the bottom of the end plates. Reach them from underneath.",
+      "Now tighten all 4 screws."
+     ],
+     "tools": [
+      "L-shaped 3 mm hex key"
+     ],
+     "warn": "Don't skip these. Without them the module tips when the rover turns.",
+     "view": [
+      -0.5,
+      -0.8,
+      -0.9
+     ],
+     "zoom": 0.15
+    },
+    {
+     "title": "Left module",
+     "add": [
+      {
+       "chapter": "B",
+       "from": [
+        0,
+        -170,
+        0
+       ]
+      }
+     ],
+     "do": [
+      "Same from the other side.",
+      "The two rear caps end 5 mm apart. They must not touch."
+     ],
+     "view": [
+      -0.7,
+      -0.9,
+      0.7
+     ],
+     "known": [
+      [
+       "TM-14 Pod front cap",
+       "RV-01 End plate (rear)",
+       "Flange r37 passes 0.9 mm into the shelf key (D060). The guide has the key filed down in C1 until RV-01 is changed."
+      ]
+     ]
+    },
+    {
+     "title": "Left module: top screws",
+     "add": [
+      {
+       "p": "Module lock screw M4×12",
+       "y": [
+        -200,
+        -100
+       ],
+       "from": [
+        0,
+        0,
+        60
+       ],
+       "tool": {
+        "r": 1.8,
+        "len": 60
+       }
+      }
+     ],
+     "do": [
+      "Fit 2 × M4×12 straight down through the shelves into the lock bosses.",
+      "Leave them a turn loose until the bottom screws are in."
+     ],
+     "tools": [
+      "Hex key 3 mm"
+     ],
+     "view": [
+      -0.7,
+      0.9,
+      0.6
+     ],
+     "zoom": 0.15,
+     "warn": "M4×12 here. The shorter M4×10 go at the bottom."
+    },
+    {
+     "title": "Left module: bottom screws",
+     "add": [
+      {
+       "p": "Ear screw M4×10",
+       "y": [
+        -200,
+        -100
+       ],
+       "from": [
+        0,
+        45,
+        0
+       ],
+       "at": 0,
+       "tool": {
+        "r": 1.8,
+        "len": 18
+       }
+      }
+     ],
+     "do": [
+      "Fit 2 × M4×10 from inside, through the ears at the bottom of the end plates. Reach them from underneath.",
+      "Now tighten all 4 screws."
+     ],
+     "tools": [
+      "L-shaped 3 mm hex key"
+     ],
+     "warn": "Don't skip these. Without them the module tips when the rover turns.",
+     "view": [
+      -0.5,
+      0.8,
+      -0.9
+     ],
+     "zoom": 0.15
+    },
+    {
+     "title": "Electronics box on the front shelf",
+     "add": [
+      {
+       "chapter": "E",
+       "from": [
+        0,
+        0,
+        120
+       ]
+      }
+     ],
+     "do": [
+      "Set the box on the front shelf on its long side, clear lid facing forward."
+     ],
+     "warn": "The bracket that holds the box (RV-07) isn't designed yet. Strap it down for dry tests only. Don't put the rover in water like this.",
+     "view": [
+      0.9,
+      -0.8,
+      0.7
+     ]
+    },
+    {
+     "title": "Connect the cables",
+     "focus": [
+      {
+       "p": "RV-04",
+       "g": "Electronics"
+      },
+      {
+       "p": "Cable gland",
+       "g": "Right track module"
+      },
+      {
+       "p": "Cable gland",
+       "g": "Left track module"
+      },
+      {
+       "p": "Cable gland",
+       "g": "Brush units"
+      }
+     ],
+     "do": [
+      "Left drive and left brush through the left end wall, right ones through the right.",
+      "Tether power, Ethernet and thruster through the top.",
+      "Wire everything to the pin map in docs/electronics.md, with the fuses out.",
+      "Tighten the glands, add a desiccant bag, close the lid."
+     ],
+     "warn": "Leave slack for the brushes: they move up 15 mm. Keep all cables away from the tracks and the thruster inlet.",
+     "tip": "Label both ends of every cable.",
+     "view": [
+      0.8,
+      -0.8,
+      1
+     ]
+    },
+    {
+     "title": "Brushes",
+     "add": [
+      {
+       "p": "BR-01",
+       "g": "Brush units",
+       "from": [
+        0,
+        0,
+        -80
+       ],
+       "ignore": [
+        "BR-06"
+       ]
+      }
+     ],
+     "do": [
+      "Lay the rover on its back on something soft that keeps the pods off the bench.",
+      "Push a brush shank into each hex coupler and tighten the set screw."
+     ],
+     "tools": [
+      "Hex key for the coupler"
+     ],
+     "warn": "Fit these last. Everything before this needs access from below. Tether power off.",
+     "view": [
+      -0.7,
+      -0.9,
+      -0.7
+     ]
+    },
+    {
+     "title": "Final check",
+     "do": [
+      "Tracks turn, nothing rubs, both brushes push up and spring back.",
+      "Go over every screw once more.",
+      "Follow docs/land-test.md on dry land before any water.",
+      "Then trim the foam in a tub until the rover just floats (docs/buoyancy.md)."
+     ],
+     "warn": "Leak-test each motor pod in a bucket before you dive with it.",
+     "view": [
+      -0.8,
+      -1,
+      0.7
+     ]
+    }
+   ]
+  }
+ ]
+}
